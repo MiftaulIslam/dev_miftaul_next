@@ -32,7 +32,7 @@ const settings = {
   totalProjects: 7,
   yearsOfExperience: 3,
   availability: "Open to Opportunities",
-  designations: ["Full Stack Developer", "Software Engineer", "Solution Architect"],
+  designations: ["Full Stack AI Engineer", "Software Engineer", "Solution Architect"],
   shortSummary:
     "I build high-performance **full stack applications** from elegant ***React interfaces*** to scalable ***Node.js / NestJS backends***.",
   primaryAvatar: "/ariyan_2.jpg",
@@ -49,7 +49,7 @@ const settings = {
   happyClients: 5,
   currentlyFocusedOn: ["NestJS Microservices", "AWS Architecture", "Golang", "System Design"],
   detailedSummary:
-    "I'm a Full Stack Developer with **3+ years** of experience crafting high-performance web applications and scalable backend systems.\n\nCurrently building ***enterprise SaaS*** at **Web Makers LTD** while taking on select freelance projects. I care deeply about **clean architecture, developer experience**, and shipping things that matter to users.",
+    "I'm a Full Stack AI Engineer with **3+ years** of experience crafting high-performance web applications and scalable backend systems.\n\nCurrently building ***enterprise SaaS*** at **Web Makers LTD** while taking on select freelance projects. I care deeply about **clean architecture, developer experience**, and shipping things that matter to users.",
 };
 
 const stackCategories = [
@@ -203,7 +203,7 @@ const projects = [
 
 const experiences = [
   {
-    title: "Full Stack Developer",
+    title: "Software Engineer",
     company: "Web Makers LTD",
     location: "Mohammadpur, Dhaka, Bangladesh",
     duration: "June 2025 - Present",
@@ -225,8 +225,8 @@ const experiences = [
     duration: "Feb 2025 - June 2025",
     type: "Contractual",
     description: [
-      "Developed **3+ sub-projects** related to the core insurance application.",
-      "Improved application performance by **40%** through optimisation.",
+      "Developed **2+ sub-projects** related to the core insurance application.",
+      "Reduced initial load time from **4.2s to 1.1s** (74%) with infinite scroll and virtualization.",
       "Built responsive UIs with **pixel-perfect design implementation**.",
       "Collaborated with **2+ developers** on robust application delivery.",
     ],

@@ -6,10 +6,10 @@ import { cn } from "@/lib/cn";
 type Tone = "info" | "success" | "warning" | "danger";
 
 const styles: Record<Tone, { box: string; icon: typeof Info }> = {
-  info: { box: "border-dash-accent/35 bg-dash-accent-soft text-[#c7d8ff]", icon: Info },
-  success: { box: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200", icon: CheckCircle2 },
-  warning: { box: "border-amber-400/30 bg-amber-400/10 text-amber-200", icon: AlertTriangle },
-  danger: { box: "border-red-400/35 bg-red-500/10 text-red-200", icon: XCircle },
+  info: { box: "border-dash-accent/35 bg-dash-accent-soft text-dash-accent", icon: Info },
+  success: { box: "border-emerald-400/30 bg-emerald-400/10 text-dash-success", icon: CheckCircle2 },
+  warning: { box: "border-amber-400/30 bg-amber-400/10 text-dash-warning", icon: AlertTriangle },
+  danger: { box: "border-red-400/35 bg-red-500/10 text-dash-danger", icon: XCircle },
 };
 
 /** Inline status message. Errors use role="alert" so screen readers announce them. */

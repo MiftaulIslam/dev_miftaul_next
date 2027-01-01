@@ -30,8 +30,8 @@ function ResumeHeading({ entry }: { entry: ResumeEntry }) {
 
 function ResumeEntryBlock({ entry }: { entry: ResumeEntry }) {
   return (
-    <div className="mt-3 first:mt-0">
-      <div className="flex items-baseline justify-between gap-4">
+    <div className="mt-3 break-inside-avoid first:mt-0">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <ResumeHeading entry={entry} />
         {entry.date ? (
           <p className="shrink-0 text-[14px] text-[#111111]">{entry.date}</p>
@@ -51,7 +51,7 @@ function ResumeEntryBlock({ entry }: { entry: ResumeEntry }) {
 
 export default function ResumeDocument() {
   const basePaperClass =
-    "mx-auto w-full max-w-[1200px] bg-white px-[78px] py-[40px] text-[#111111] shadow-[0_16px_42px_rgba(15,23,42,0.16)] print:max-w-none print:min-h-[297mm] print:shadow-none print:p-4";
+    "mx-auto w-full max-w-[1200px] bg-white px-5 py-7 sm:px-[78px] sm:py-[40px] text-[#111111] shadow-[0_16px_42px_rgba(15,23,42,0.16)] print:max-w-none print:p-0 print:shadow-none";
 
   return (
     <div id="cv-print-root" className="space-y-8 print:space-y-0">

@@ -1,5 +1,5 @@
-import StacksPanel from "@/components/dashboard/panels/StacksPanel";
+import SkillsPanel from "@/components/dashboard/panels/SkillsPanel";
 
-export default function DashboardSkillsPage() {
-  return <StacksPanel />;
+export default function DashboardSkillsV2Page() {
+  return <SkillsPanel />;
 }

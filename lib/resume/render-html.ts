@@ -70,15 +70,6 @@ export function renderResumeHtml() {
           color: #111111;
           font-family: Arial, Helvetica, sans-serif;
         }
-        .page {
-          width: 210mm;
-          min-height: 297mm;
-          margin: 0 auto;
-          padding: 14mm 16mm;
-          page-break-after: always;
-        }
-        .page:last-child { page-break-after: auto; }
-
         h1 {
           margin: 0;
           color: #365fa9;
@@ -109,6 +100,7 @@ export function renderResumeHtml() {
           color: #365fa9;
           font-size: 20px;
           line-height: 1.2;
+          break-after: avoid;
         }
         .section p, .section li {
           font-size: 16px;
@@ -117,6 +109,7 @@ export function renderResumeHtml() {
         }
         .entry {
           margin-top: 11px;
+          break-inside: avoid;
         }
         .entry-head {
           display: flex;
@@ -155,7 +148,7 @@ export function renderResumeHtml() {
       </style>
     </head>
     <body>
-      <section class="page">
+      <main>
         <header>
           <h1>${escapeHtml(resumeContent.name)}</h1>
           <p class="title">${escapeHtml(resumeContent.title)}</p>
@@ -181,22 +174,20 @@ export function renderResumeHtml() {
           <h2>Experience</h2>
           ${experiences}
         </section>
-      </section>
 
-      <section class="page">
-        <section class="section" style="margin-top:0;">
+        <section class="section">
           <h2>Projects</h2>
           ${projects}
         </section>
 
-        <section class="section" style="margin-top: 28px;">
+        <section class="section" style="break-inside: avoid;">
           <h2>Education</h2>
           <p class="edu-degree">${escapeHtml(resumeContent.education.degree)}</p>
           <p><strong>Major:</strong> ${escapeHtml(resumeContent.education.major)}</p>
           <p>${escapeHtml(resumeContent.education.institute)}</p>
           <p>${escapeHtml(resumeContent.education.duration)}</p>
         </section>
-      </section>
+      </main>
     </body>
   </html>
   `;

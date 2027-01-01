@@ -20,7 +20,7 @@ export type ResumeSkillLine = {
 
 export const resumeContent = {
   name: "Miftaul Islam Shuvro",
-  title: "Full Stack Developer",
+  title: "Full Stack AI Engineer",
   location: "Dhaka, Bangladesh",
   phone: "01303-380036",
   email: "miftaulislam005@gmail.com",
@@ -32,7 +32,7 @@ export const resumeContent = {
   ] as ResumeContactLink[],
   languages: "English(Conversional), Bangla(Native)",
   summary:
-    "Full-Stack Developer with 3+ years architecting scalable SaaS applications and leading high-performing teams. Specialized in system design, RBAC, and serverless architectures following clean architecture and design patterns.",
+    "Full Stack AI Engineer with 3+ years architecting scalable SaaS applications and leading high-performing teams. Specialized in system design, RBAC, and serverless architectures following clean architecture and design patterns.",
   skills: [
     {
       level: "Advance",
@@ -43,7 +43,7 @@ export const resumeContent = {
   ] as ResumeSkillLine[],
   experiences: [
     {
-      headingPrefix: "Full Stack Engineer, ",
+      headingPrefix: "Software Engineer, ",
       headingEmphasis: "Web Makers Ltd.",
       date: "June 2025 - Present(Full-time)",
       link: "https://webmakerslimited.com/",

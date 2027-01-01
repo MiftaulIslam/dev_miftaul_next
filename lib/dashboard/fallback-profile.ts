@@ -1,5 +1,4 @@
 import type { PortfolioSettings } from "@/lib/dashboard/types";
-import { DEFAULT_SITE_VERSION } from "@/lib/siteVersion";
 
 export const fallbackProfile: PortfolioSettings = {
   id: 1,
@@ -7,7 +6,7 @@ export const fallbackProfile: PortfolioSettings = {
   totalProjects: 7,
   yearsOfExperience: 3,
   availability: "Open to Opportunities",
-  designations: ["Full Stack Developer", "Software Engineer", "Solution Architect"],
+  designations: ["Full Stack AI Engineer", "Software Engineer", "Solution Architect"],
   shortSummary:
     "I build high-performance full stack applications from elegant React interfaces to scalable Node.js / NestJS backends.",
   primaryAvatar: "/ariyan_2.jpg",
@@ -24,9 +23,7 @@ export const fallbackProfile: PortfolioSettings = {
   happyClients: 5,
   currentlyFocusedOn: ["NestJS Microservices", "AWS Architecture", "Golang", "System Design"],
   detailedSummary:
-    "I'm a Full Stack Developer with 3+ years of experience crafting high-performance web applications and scalable backend systems.\n\nCurrently building enterprise SaaS at Web Makers LTD while taking on select freelance projects. I care deeply about clean architecture, developer experience, and shipping things that matter to users.",
-  siteVersion: DEFAULT_SITE_VERSION,
-  introEnabled: true,
+    "I'm a Full Stack AI Engineer with 3+ years of experience crafting high-performance web applications and scalable backend systems.\n\nCurrently building enterprise SaaS at Web Makers LTD while taking on select freelance projects. I care deeply about clean architecture, developer experience, and shipping things that matter to users.",
   updatedAt: new Date().toISOString(),
 };
 

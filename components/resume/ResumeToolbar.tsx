@@ -12,7 +12,7 @@ export default function ResumeToolbar() {
       <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-md border border-slate-400/70 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
+          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-400/70 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
         >
           <ArrowLeft className="h-4 w-4" />
           Cancel
@@ -22,19 +22,19 @@ export default function ResumeToolbar() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-md border border-slate-400/70 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-400/70 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
           >
             <Printer className="h-4 w-4" />
             Print
           </button>
 
           <a
-            href="/miftaul.pdf"
+            href="/api/resume/pdf?download=1"
             download="Miftaul_Islam_Shuvro_Resume.pdf"
-            className="inline-flex items-center gap-2 rounded-md border border-blue-700 bg-blue-700 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-blue-600"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-blue-700 bg-blue-700 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-blue-600"
           >
             <Download className="h-4 w-4" />
-            Download PDF
+            Download <span className="max-sm:sr-only">PDF</span>
           </a>
         </div>
       </div>

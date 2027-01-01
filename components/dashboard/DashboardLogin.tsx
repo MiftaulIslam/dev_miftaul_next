@@ -43,10 +43,10 @@ export default function DashboardLogin() {
   });
 
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-dash-bg px-5 py-12 [color-scheme:dark]">
+    <div className="flex min-h-[100dvh] items-center justify-center bg-dash-bg px-5 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-6 flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-lg bg-dash-accent text-white">
+          <span className="grid size-10 place-items-center rounded-lg bg-dash-accent text-dash-on-accent">
             <LockKeyhole className="size-5" aria-hidden />
           </span>
           <div>
@@ -67,7 +67,7 @@ export default function DashboardLogin() {
             />
 
             {error ? (
-              <p role="alert" className="flex items-center gap-2 rounded-lg border border-red-400/35 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+              <p role="alert" className="flex items-center gap-2 rounded-lg border border-red-400/35 bg-red-500/10 px-3 py-2 text-sm text-dash-danger">
                 <ShieldAlert className="size-4 shrink-0" aria-hidden />
                 {error}
               </p>

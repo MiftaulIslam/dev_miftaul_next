@@ -57,7 +57,7 @@ export function ImageUpload({ label, value, onChange, hint, compact }: ImageUplo
               src={value}
               alt=""
               fill
-              className="object-cover"
+              className="object-contain"
               sizes={compact ? "80px" : "240px"}
               unoptimized={value.startsWith("/uploads/")}
             />
@@ -76,7 +76,7 @@ export function ImageUpload({ label, value, onChange, hint, compact }: ImageUplo
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={busy}
-              className="h-8 rounded-lg border border-dash-border-strong bg-dash-raised px-3 text-[13px] font-medium text-dash-fg transition-colors hover:bg-[#1f2430] disabled:opacity-50"
+              className="h-8 rounded-lg border border-dash-border-strong bg-dash-raised px-3 text-[13px] font-medium text-dash-fg transition-colors hover:bg-[#26241f] disabled:opacity-50"
             >
               {value ? "Replace" : "Upload"}
             </button>

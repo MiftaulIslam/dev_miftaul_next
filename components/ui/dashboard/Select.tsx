@@ -16,7 +16,7 @@ export function Select({ className, label, hint, error, children, ...props }: Se
       <select
         {...props}
         aria-invalid={error ? true : undefined}
-        className={cn(fieldClass, "h-9 cursor-pointer [color-scheme:dark]", className)}
+        className={cn(fieldClass, "h-9 cursor-pointer", className)}
       >
         {children}
       </select>

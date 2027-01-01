@@ -6,7 +6,6 @@ import { Controller, useFieldArray, useForm, useWatch, type UseFormRegisterRetur
 
 import { requestJson } from "@/components/dashboard/api";
 import { Alert } from "@/components/ui/dashboard/Alert";
-import { Badge } from "@/components/ui/dashboard/Badge";
 import { Button } from "@/components/ui/dashboard/Button";
 import { Card } from "@/components/ui/dashboard/Card";
 import { ImageUpload } from "@/components/ui/dashboard/ImageUpload";
@@ -17,8 +16,8 @@ import { fieldClass, hintClass, labelClass } from "@/components/ui/dashboard/fie
 import { cn } from "@/lib/cn";
 import { renderSummaryWithHighlights } from "@/lib/dashboard/render-summary-highlights";
 import type { PortfolioSettings } from "@/lib/dashboard/types";
-import { coerceSiteVersion, DEFAULT_SITE_VERSION, type SiteVersion } from "@/lib/siteVersion";
 
+/** Phone, sub avatar, banner and focus list have no place on the site: they are loaded and saved unchanged, without a field. */
 type SettingsFormValues = {
   name: string;
   totalProjects: number;
@@ -36,8 +35,6 @@ type SettingsFormValues = {
   happyClients: number;
   currentlyFocusedOn: Array<{ value: string }>;
   detailedSummary: string;
-  siteVersion: SiteVersion;
-  introEnabled: "on" | "off";
 };
 
 function toFormValues(data: PortfolioSettings): SettingsFormValues {
@@ -62,8 +59,6 @@ function toFormValues(data: PortfolioSettings): SettingsFormValues {
       ? data.currentlyFocusedOn.map((value) => ({ value }))
       : [{ value: "" }],
     detailedSummary: data.detailedSummary,
-    siteVersion: coerceSiteVersion(data.siteVersion),
-    introEnabled: data.introEnabled === false ? "off" : "on",
   };
 }
 
@@ -89,61 +84,7 @@ function fromFormValues(values: SettingsFormValues) {
       .map((item) => item.value.trim())
       .filter(Boolean),
     detailedSummary: values.detailedSummary.trim(),
-    siteVersion: coerceSiteVersion(values.siteVersion),
-    introEnabled: values.introEnabled !== "off",
   };
-}
-
-const SITE_VERSION_OPTIONS: Array<{ value: SiteVersion; title: string; description: string }> = [
-  {
-    value: "v1",
-    title: "v1 — Original site",
-    description: "Shows the original design, built from “Projects v1” and “Skills v1”.",
-  },
-  {
-    value: "v2",
-    title: "v2 — Redesigned site",
-    description: "Shows the redesign, built from the Projects and Skills pages above.",
-  },
-];
-
-const INTRO_OPTIONS: Array<{ value: "on" | "off"; title: string; description: string }> = [
-  { value: "on", title: "Play the intro", description: "Plays once per browser session." },
-  { value: "off", title: "Skip the intro", description: "Visitors go straight to the page." },
-];
-
-/** Selectable option card backed by a native radio input. */
-function RadioCard({
-  registration,
-  value,
-  title,
-  description,
-  badge,
-}: {
-  registration: UseFormRegisterReturn;
-  value: string;
-  title: string;
-  description: string;
-  badge?: ReactNode;
-}) {
-  return (
-    <label
-      className={cn(
-        "flex cursor-pointer items-start gap-3 rounded-lg border border-dash-border-strong bg-dash-field p-4 transition-colors",
-        "hover:bg-dash-raised has-[:checked]:border-dash-accent has-[:checked]:bg-dash-accent-soft",
-        "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-dash-accent/60",
-      )}
-    >
-      <input type="radio" value={value} {...registration} className="mt-0.5 size-4 shrink-0 accent-dash-accent focus:outline-none" />
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-medium text-dash-fg">{title}</span>
-          {badge}
-        </span>
-        <span className="mt-1 block text-[13px] leading-relaxed text-dash-muted">{description}</span>
-      </span>
-    </label>
-  );
 }
 
 /** Long-text field with a Write / Preview switch for the **highlight** syntax. */
@@ -249,8 +190,6 @@ export default function SettingsPanel() {
   const [error, setError] = useState("");
   const [loadError, setLoadError] = useState("");
   const [loading, setLoading] = useState(true);
-  /** Version currently stored on the server, i.e. what visitors see right now. */
-  const [liveVersion, setLiveVersion] = useState<SiteVersion | null>(null);
   const [shortSummaryPreview, setShortSummaryPreview] = useState(false);
   const [detailedSummaryPreview, setDetailedSummaryPreview] = useState(false);
 
@@ -272,25 +211,20 @@ export default function SettingsPanel() {
       happyClients: 0,
       currentlyFocusedOn: [{ value: "" }],
       detailedSummary: "",
-      siteVersion: DEFAULT_SITE_VERSION,
-      introEnabled: "on",
     },
   });
 
   const designationFields = useFieldArray({ control: form.control, name: "designations" });
   const socialsFields = useFieldArray({ control: form.control, name: "socials" });
-  const focusedFields = useFieldArray({ control: form.control, name: "currentlyFocusedOn" });
 
   const shortSummaryLive = useWatch({ control: form.control, name: "shortSummary" });
   const detailedSummaryLive = useWatch({ control: form.control, name: "detailedSummary" });
-  const selectedVersion = useWatch({ control: form.control, name: "siteVersion" });
 
   const load = useCallback(async () => {
     try {
       const data = await requestJson<PortfolioSettings>("/api/dashboard/settings");
       const values = toFormValues(data);
       form.reset(values);
-      setLiveVersion(values.siteVersion);
       setLoadError("");
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : "Failed to load settings.");
@@ -320,7 +254,6 @@ export default function SettingsPanel() {
       });
       // Re-baseline so "Unsaved changes" tracks edits made after this save.
       form.reset(values);
-      setLiveVersion(payload.siteVersion);
       setStatus("All changes saved.");
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Failed to save settings.");
@@ -328,14 +261,13 @@ export default function SettingsPanel() {
   });
 
   const { isSubmitting, isDirty, errors } = form.formState;
-  const versionChanging = liveVersion !== null && selectedVersion !== liveVersion;
   const ready = !loading && !loadError;
 
   return (
     <form onSubmit={onSubmit}>
       <PageHeader
-        title="Settings"
-        description="Your profile details and the site-wide options every visitor gets."
+        title="Profile"
+        description="Your name, bio, contact details, stats and portrait. Headings and sections are under Site content."
       />
 
       {loading ? <SettingsSkeleton /> : null}
@@ -357,48 +289,6 @@ export default function SettingsPanel() {
 
       {ready ? (
         <div className="space-y-6">
-          <Card
-            title="Site"
-            subtitle="Applies to every visitor as soon as you save."
-          >
-            <fieldset>
-              <legend className={labelClass}>Site version</legend>
-              <p className={cn("mt-0.5", hintClass)}>Decides which design the public site shows.</p>
-              <div className="mt-3 grid gap-3 md:grid-cols-2">
-                {SITE_VERSION_OPTIONS.map((option) => (
-                  <RadioCard
-                    key={option.value}
-                    registration={form.register("siteVersion")}
-                    value={option.value}
-                    title={option.title}
-                    description={option.description}
-                    badge={option.value === liveVersion ? <Badge tone="success">Live now</Badge> : null}
-                  />
-                ))}
-              </div>
-            </fieldset>
-            {versionChanging ? (
-              <Alert tone="warning" title={`Switching every visitor to ${selectedVersion}`} className="mt-4">
-                Saving changes replaces the {liveVersion} site with {selectedVersion} for everyone, immediately.
-              </Alert>
-            ) : null}
-
-            <fieldset className="mt-6 border-t border-dash-border pt-5">
-              <legend className={labelClass}>Intro animation</legend>
-              <div className="mt-3 grid gap-3 md:grid-cols-2">
-                {INTRO_OPTIONS.map((option) => (
-                  <RadioCard
-                    key={option.value}
-                    registration={form.register("introEnabled")}
-                    value={option.value}
-                    title={option.title}
-                    description={option.description}
-                  />
-                ))}
-              </div>
-            </fieldset>
-          </Card>
-
           <Card title="Profile" subtitle="Who you are, as shown in the hero and about sections.">
             <div className="grid gap-4 md:grid-cols-2">
               <Input
@@ -415,7 +305,7 @@ export default function SettingsPanel() {
               />
 
               <div className="md:col-span-2">
-                <ListLabel hint="Rotating titles, e.g. Full stack developer.">Designations</ListLabel>
+                <ListLabel hint="Used for your job title in search results and on the About page. The title in the navbar is under Site content.">Designations</ListLabel>
                 <div className="space-y-2">
                   {designationFields.fields.map((field, index) => (
                     <div key={field.id} className="flex gap-2">
@@ -462,43 +352,16 @@ export default function SettingsPanel() {
                 liveValue={detailedSummaryLive}
                 registration={form.register("detailedSummary")}
               />
-
-              <div className="md:col-span-2">
-                <ListLabel>Currently focused on</ListLabel>
-                <div className="space-y-2">
-                  {focusedFields.fields.map((field, index) => (
-                    <div key={field.id} className="flex gap-2">
-                      <div className="min-w-0 flex-1">
-                        <Input
-                          aria-label={`Focus item ${index + 1}`}
-                          placeholder="e.g. Distributed systems"
-                          {...form.register(`currentlyFocusedOn.${index}.value`)}
-                        />
-                      </div>
-                      <RemoveButton
-                        label={`Remove focus item ${index + 1}`}
-                        onClick={() => focusedFields.remove(index)}
-                        disabled={focusedFields.fields.length === 1}
-                      />
-                    </div>
-                  ))}
-                </div>
-                <Button size="sm" variant="ghost" className="mt-2" onClick={() => focusedFields.append({ value: "" })}>
-                  <Plus />
-                  Add focus item
-                </Button>
-              </div>
             </div>
           </Card>
 
           <Card title="Contact & socials">
             <div className="grid gap-4 md:grid-cols-2">
               <Input label="Email" type="email" placeholder="you@domain.com" {...form.register("email")} />
-              <Input label="Phone" type="tel" placeholder="+1 …" {...form.register("phone")} />
               <Input label="Location" placeholder="City, Country" {...form.register("location")} />
 
               <div className="md:col-span-2">
-                <ListLabel hint="Icon name such as github, linkedin or mail, plus the full URL. Rows missing either are skipped.">
+                <ListLabel hint="Shown in the hero, the contact section and the footer. Icon names: github, linkedin, leetcode, facebook, x, youtube, mail. Rows missing a name or a link are skipped.">
                   Social links
                 </ListLabel>
                 <div className="space-y-2">
@@ -571,35 +434,9 @@ export default function SettingsPanel() {
                 name="primaryAvatar"
                 control={form.control}
                 render={({ field }) => (
-                  <ImageUpload label="Primary avatar" value={field.value} onChange={field.onChange} hint="Main portrait in the hero." />
+                  <ImageUpload label="Primary avatar" value={field.value} onChange={field.onChange} hint="Portrait in the About section." />
                 )}
               />
-              <Controller
-                name="subAvatar"
-                control={form.control}
-                render={({ field }) => (
-                  <ImageUpload
-                    label="Secondary avatar"
-                    value={field.value}
-                    onChange={field.onChange}
-                    hint="Second portrait, e.g. in the about section."
-                  />
-                )}
-              />
-              <div className="md:col-span-2">
-                <Controller
-                  name="bannerImage"
-                  control={form.control}
-                  render={({ field }) => (
-                    <ImageUpload
-                      label="Banner image"
-                      value={field.value}
-                      onChange={field.onChange}
-                      hint="Wide image for sections that use a banner."
-                    />
-                  )}
-                />
-              </div>
             </div>
           </Card>
 

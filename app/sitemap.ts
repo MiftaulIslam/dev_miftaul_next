@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getReelProjects } from "@/lib/projects/v2.server";
+import { getPortfolioProjects } from "@/lib/projects/server";
+import { loadContent, loadPages, loadPosts } from "@/lib/site-data";
 import { absoluteUrl, projectUrl, SITE_URL } from "@/lib/seo";
+import { servicePath } from "@/lib/site-pages";
 
 /** Hourly: a project added in the dashboard reaches the sitemap within the hour. */
 export const revalidate = 3600;
@@ -11,16 +13,19 @@ export const revalidate = 3600;
  * the field.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await getReelProjects();
+  const [projects, pages, posts, content] = await Promise.all([getPortfolioProjects(), loadPages(), loadPosts(), loadContent()]);
 
   return [
-    { url: `${SITE_URL}/` },
-    { url: `${SITE_URL}/work` },
+    ...pages.map((page) => ({ url: `${SITE_URL}${page.href}` })),
+    ...content.services.offerings.map((service) => ({
+      url: absoluteUrl(servicePath(service)),
+      images: service.image ? [absoluteUrl(service.image)] : undefined,
+    })),
     ...projects.map((project) => ({
       url: projectUrl(project),
       images: project.plate.src ? [absoluteUrl(project.plate.src)] : undefined,
     })),
-    { url: `${SITE_URL}/skills` },
+    ...posts.map((post) => ({ url: `${SITE_URL}/blog/${post.slug}` })),
     { url: `${SITE_URL}/resume` },
   ];
 }

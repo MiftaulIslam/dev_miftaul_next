@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Briefcase, Film, Inbox, Layers, Layers3, NotepadText, Star, Wrench, Hammer, ArrowRight } from "lucide-react";
+import { ArrowRight, Film, Inbox, Layers, NotepadText, Star, Wrench } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { requestJson } from "@/components/dashboard/api";
@@ -11,7 +11,6 @@ import { Badge } from "@/components/ui/dashboard/Badge";
 import { Button } from "@/components/ui/dashboard/Button";
 import { Card } from "@/components/ui/dashboard/Card";
 import { PageHeader } from "@/components/ui/dashboard/PageHeader";
-import { SectionTitle } from "@/components/ui/dashboard/SectionTitle";
 import { Skeleton } from "@/components/ui/dashboard/Skeleton";
 import { StatCard } from "@/components/ui/dashboard/StatCard";
 import type { DashboardOverview, PortfolioSettings } from "@/lib/dashboard/types";
@@ -29,18 +28,12 @@ type Stat = {
 
 /** Current content, linked to the page that manages it (hrefs match DashboardShell). */
 const primaryStats: Stat[] = [
-  { key: "v2Projects", label: "Projects", href: "/dashboard/projects-v2", icon: Film },
-  { label: "Skills", href: "/dashboard/skills-v2", icon: Layers, hint: "Manage sections and items" },
+  { key: "projects", label: "Projects", href: "/dashboard/projects", icon: Film },
+  { key: "skills", label: "Skills", href: "/dashboard/skills", icon: Layers },
   { key: "experiences", label: "Experience", href: "/dashboard/experience", icon: Wrench },
   { key: "blogPosts", label: "Blog posts", href: "/dashboard/blog", icon: NotepadText },
   { key: "reviews", label: "Reviews", href: "/dashboard/reviews", icon: Star },
-  { key: "messages", label: "Messages", href: "/dashboard/messages", icon: Inbox },
-];
-
-const legacyStats: Stat[] = [
-  { key: "projects", label: "Projects v1", href: "/dashboard/projects", icon: Briefcase },
-  { key: "skills", label: "Stack categories", href: "/dashboard/skills", icon: Layers3 },
-  { key: "stackTools", label: "Tools in stacks", href: "/dashboard/skills", icon: Hammer },
+  { key: "messages", label: "Unread messages", href: "/dashboard/messages", icon: Inbox },
 ];
 
 function formatDateTime(value: string) {
@@ -123,7 +116,7 @@ export default function OverviewPanel() {
         <h2 id="overview-content" className="sr-only">
           Content
         </h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {primaryStats.map((stat) => (
             <StatCard
               key={stat.href}
@@ -137,44 +130,15 @@ export default function OverviewPanel() {
         </div>
       </section>
 
-      <section>
-        <SectionTitle
-          title="Legacy v1"
-          subtitle="Older content kept for reference. The live site uses the pages above."
-        />
-        <ul className="grid gap-2 sm:grid-cols-3">
-          {legacyStats.map((stat) => {
-            const Icon = stat.icon;
-            const value = valueFor(stat);
-            return (
-              <li key={stat.label}>
-                <Link
-                  href={stat.href}
-                  className="flex items-center gap-3 rounded-lg border border-dash-border px-3 py-2.5 text-sm text-dash-fg-2 transition-colors hover:bg-dash-raised hover:text-dash-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dash-accent/60"
-                >
-                  <Icon className="size-4 shrink-0 text-dash-muted" aria-hidden />
-                  <span className="min-w-0 flex-1 truncate">{stat.label}</span>
-                  {value === null ? (
-                    <Skeleton className="h-5 w-6" />
-                  ) : (
-                    <span className="font-medium text-dash-fg tabular-nums">{value}</span>
-                  )}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
       <Card
         title="Profile"
-        subtitle="From Settings. This is what visitors see in the hero and about sections."
+        subtitle="This is what visitors see in the hero and about sections."
         headerSlot={
           <Link
             href="/dashboard/settings"
             className="inline-flex items-center gap-1.5 rounded-md text-[13px] font-medium text-dash-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dash-accent/60"
           >
-            Edit in Settings
+            Edit profile
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         }
