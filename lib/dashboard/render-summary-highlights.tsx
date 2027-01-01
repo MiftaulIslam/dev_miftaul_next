@@ -1,9 +1,9 @@
-﻿import type { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 /**
  * Renders summary text with markers:
- * - `***text***` => blue/black gradient glow highlight
- * - `**text**` => white/black gradient glow highlight
+ * - `***text***` => accent colour
+ * - `**text**` => bold
  */
 export function renderSummaryWithHighlights(text: string): ReactNode {
   if (!text.trim()) {
@@ -25,12 +25,7 @@ export function renderSummaryWithHighlights(text: string): ReactNode {
       nodes.push(
         <span
           key={`triple-${key++}`}
-          className="scroll-highlight-token scroll-highlight-token-blue"
-          style={{
-            backgroundSize: "100% 100%",
-            color: "#93c5fd",
-            textShadow: "0 0 14px rgba(96,165,250,0.35)",
-          }}
+          className="font-medium text-accent"
         >
           {match[1]}
         </span>,
@@ -39,12 +34,7 @@ export function renderSummaryWithHighlights(text: string): ReactNode {
       nodes.push(
         <span
           key={`double-${key++}`}
-          className="scroll-highlight-token scroll-highlight-token-white"
-          style={{
-            backgroundSize: "100% 100%",
-            color: "#f8fafc",
-            textShadow: "0 0 12px rgba(255,255,255,0.22)",
-          }}
+          className="font-semibold text-ink"
         >
           {match[2]}
         </span>,
@@ -58,5 +48,5 @@ export function renderSummaryWithHighlights(text: string): ReactNode {
     nodes.push(<span key={`plain-${key++}`}>{text.slice(lastIndex)}</span>);
   }
 
-  return <span className="whitespace-pre-wrap leading-relaxed text-dash-fg-2">{nodes}</span>;
+  return <span className="whitespace-pre-wrap">{nodes}</span>;
 }

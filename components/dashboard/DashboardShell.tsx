@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpenText,
-  BriefcaseBusiness,
   ExternalLink,
   Film,
   Layers,
@@ -16,18 +15,19 @@ import {
   Menu,
   MessageSquareMore,
   Settings,
-  Sparkles,
+  LayoutTemplate,
   Wrench,
   X,
   type LucideIcon,
 } from "lucide-react";
 
 import { requestJson } from "@/components/dashboard/api";
+import ThemeToggle from "@/components/site/ThemeToggle";
 import { cn } from "@/lib/cn";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
-/** Grouped by what the owner is doing, with the frozen v1 editors set apart. */
+/** Grouped by what the owner is doing. */
 const NAV: { heading: string; items: NavItem[] }[] = [
   {
     heading: "Inbox",
@@ -40,21 +40,17 @@ const NAV: { heading: string; items: NavItem[] }[] = [
   {
     heading: "Portfolio",
     items: [
-      { href: "/dashboard/projects-v2", label: "Projects", icon: Film },
-      { href: "/dashboard/skills-v2", label: "Skills", icon: Layers },
+      { href: "/dashboard/projects", label: "Projects", icon: Film },
+      { href: "/dashboard/skills", label: "Skills", icon: Layers },
       { href: "/dashboard/experience", label: "Experience", icon: Wrench },
       { href: "/dashboard/blog", label: "Blog", icon: BookOpenText },
     ],
   },
   {
     heading: "Site",
-    items: [{ href: "/dashboard/settings", label: "Settings", icon: Settings }],
-  },
-  {
-    heading: "Legacy (v1 site)",
     items: [
-      { href: "/dashboard/projects", label: "Projects v1", icon: BriefcaseBusiness },
-      { href: "/dashboard/skills", label: "Skills v1", icon: Sparkles },
+      { href: "/dashboard/content", label: "Site content", icon: LayoutTemplate },
+      { href: "/dashboard/settings", label: "Profile", icon: Settings },
     ],
   },
 ];
@@ -96,11 +92,12 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="flex h-14 items-center gap-2.5 border-b border-dash-border px-4">
-        <span className="grid size-7 place-items-center rounded-md bg-dash-accent text-xs font-bold text-white">M</span>
+        <span className="grid size-7 place-items-center rounded-md bg-dash-accent text-xs font-bold text-dash-on-accent">M</span>
         <div className="min-w-0 leading-tight">
           <p className="text-sm font-semibold text-dash-fg">Portfolio admin</p>
-          <p className="text-xs text-dash-muted">miftaul.dev</p>
+          <p className="text-xs text-dash-muted">miftaul.com</p>
         </div>
+        <ThemeToggle className="ml-auto grid size-9 place-items-center rounded-lg text-dash-muted hover:bg-dash-raised hover:text-dash-fg max-lg:mr-9" />
       </div>
 
       <nav aria-label="Dashboard" className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
@@ -160,7 +157,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex h-[100dvh] overflow-hidden bg-dash-bg text-dash-fg antialiased [color-scheme:dark]">
+    <div className="flex h-[100dvh] overflow-hidden bg-dash-bg text-dash-fg antialiased">
       {/* Desktop sidebar */}
       <aside className="hidden w-60 shrink-0 border-r border-dash-border bg-dash-sidebar lg:block">{sidebar}</aside>
 

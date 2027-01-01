@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   // Lets parallel local sessions build side by side (e.g. NEXT_DIST_DIR=.next-perf)
   // without overwriting the .next a running `next start` serves from.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // The packaged Chrome is read from disk at runtime, where file tracing cannot see it.
+  outputFileTracingIncludes: {
+    "/api/resume/pdf": ["./node_modules/@sparticuz/chromium/bin/**/*"],
+  },
   images: {
     remotePatterns: [
       {
@@ -20,10 +24,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Kept out of search indexes: API JSON, the dashboard, and the /devxp scratch page.
+  // The project list lives at /work.
+  async redirects() {
+    return [{ source: "/projects", destination: "/work", permanent: true }];
+  },
+  // Kept out of search indexes: API JSON, the dashboard.
   async headers() {
     const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
-    return ["/api/:path*", "/dashboard", "/dashboard/:path*", "/devxp"].map((source) => ({
+    return ["/api/:path*", "/dashboard", "/dashboard/:path*"].map((source) => ({
       source,
       headers: noindex,
     }));

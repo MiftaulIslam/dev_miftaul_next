@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import ResumeDocument from "@/components/resume/ResumeDocument";
 import ResumeToolbar from "@/components/resume/ResumeToolbar";
-import ResumeIntroReset from "@/components/resume/ResumeIntroReset";
 import { jsonLd, loadProfile, pageMetadata, personNode, PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Resume — Full Stack Developer",
+  title: "Resume: Full Stack AI Engineer",
   description:
-    "Resume of Miftaul Islam Shuvro, full stack developer in Dhaka — roles at Web Makers Ltd. and Solution Insurance Group, plus CreBrains, Meetyy and Axivo.",
+    "Resume of Miftaul Islam Shuvro, full stack AI engineer in Dhaka: roles at Web Makers Ltd. and Solution Insurance Group, plus CreBrains, Meetyy and Axivo.",
   path: "/resume",
   type: "profile",
 });
@@ -33,8 +31,7 @@ export default async function ResumePage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-200 print:bg-white">
-      <ResumeIntroReset />
+    <main className="min-h-screen bg-slate-200 text-slate-900 [color-scheme:light] print:bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }}

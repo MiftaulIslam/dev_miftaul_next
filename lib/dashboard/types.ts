@@ -1,5 +1,3 @@
-import type { SiteVersion } from "@/lib/siteVersion";
-
 export interface SocialLink {
   iconName: string;
   link: string;
@@ -23,30 +21,7 @@ export interface PortfolioSettings {
   happyClients: number;
   currentlyFocusedOn: string[];
   detailedSummary: string;
-  /** Which homepage build every visitor is served. Chosen in the dashboard. */
-  siteVersion: SiteVersion;
-  /**
-   * Whether the first-visit intro animation plays at all. Independent of the
-   * once-per-session rule: this switches the intro off for everyone.
-   */
-  introEnabled: boolean;
   updatedAt: string;
-}
-
-export interface StackTool {
-  id: number;
-  categoryId: number;
-  name: string;
-  color: string;
-  iconName: string;
-}
-
-export interface StackCategory {
-  id: number;
-  key: string;
-  label: string;
-  accent: string;
-  tools: StackTool[];
 }
 
 /**
@@ -57,7 +32,7 @@ export interface StackCategory {
  * or a bar — it drives icon size and ordering only. There is deliberately no
  * `years` field.
  */
-export interface V2SkillItem {
+export interface SkillItem {
   id: number;
   sectionId: number;
   name: string;
@@ -74,7 +49,7 @@ export interface V2SkillItem {
  * Distinct from `StackCategory`, which models the flat v1 chip list and carries
  * no prose. `layer` is the short word the reel prints on its slate line.
  */
-export interface V2SkillSection {
+export interface SkillSection {
   id: number;
   key: string;
   title: string;
@@ -83,24 +58,7 @@ export interface V2SkillSection {
   layer: string;
   accent: string;
   sortOrder: number;
-  skills: V2SkillItem[];
-}
-
-export interface ProjectRecord {
-  id: number;
-  title: string;
-  subtitle: string;
-  role: string;
-  description: string[];
-  image: string;
-  images: string[];
-  tech: string[];
-  github: string;
-  demo: string;
-  featured: boolean;
-  accent: string;
-  tag: string;
-  sortOrder: number;
+  skills: SkillItem[];
 }
 
 export interface ExperienceRecord {
@@ -150,54 +108,42 @@ export interface MessageRecord {
 
 export interface DashboardOverview {
   projects: number;
-  /** Rows in `v2_projects` — the reel, counted separately from the v1 cards. */
-  v2Projects: number;
   reviews: number;
   experiences: number;
   skills: number;
   blogPosts: number;
-  stackTools: number;
+  /** Unread only. */
   messages: number;
   lastUpdated: string | null;
 }
 
 /* ── v2 projects ──────────────────────────────────────────────────────────── */
 
-/** One heading-plus-paragraphs block of a v2 project's case body. */
-export interface V2ProjectCaseBlock {
+/** A project as the dashboard edits it. `lib/projects/map.ts` turns it into what the site shows. */
+export interface ProjectRecord {
   id: number;
-  heading: string;
-  /** Paragraphs. Read and written together, so stored as one JSONB array. */
-  body: string[];
-  sortOrder: number;
-}
-
-/**
- * A v2 reel project as it lives in the database.
- *
- * Flat where the frontend shape (`ReelProject` in `types/projects.ts`) is
- * nested — `plate` and `links` are columns here and objects there — because a
- * dashboard form edits fields, not object graphs. `lib/projects/v2.ts` is the
- * one place that converts between the two.
- */
-export interface V2ProjectRecord {
-  id: number;
-  /** Stable public slug: the /work/[slug] route param and the drawing seed. */
+  /** The /work/[slug] address. */
   slug: string;
+  /** On the homepage too. Every project is on /work. */
+  onHome: boolean;
   name: string;
   year: string;
   discipline: string;
   role: string;
   problem: string;
   outcome: string;
-  tech: string[];
+  builtWith: string;
+  /** Off: the site shows a lock in place of `builtWith`, and never receives the text. */
+  showBuiltWith: boolean;
   accent: string;
+  /** The card image and the first slide of the case study. */
   plateSrc: string;
   plateCaption: string;
-  /** CSS object-position for the capture. Empty means "50% 50%". */
+  /** CSS object-position. Empty means "50% 0%". */
   plateFocus: string;
+  /** The slides after the plate. */
+  gallery: { image: string; caption: string }[];
   linkLive: string;
   linkSource: string;
-  sortOrder: number;
-  cases: V2ProjectCaseBlock[];
+  cases: { heading: string; body: string[] }[];
 }

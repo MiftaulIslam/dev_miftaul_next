@@ -11,8 +11,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-dash-accent text-white hover:bg-dash-accent-hover border border-transparent",
-  secondary: "bg-dash-raised text-dash-fg hover:bg-[#1f2430] border border-dash-border-strong",
+  primary: "bg-dash-accent text-dash-on-accent hover:bg-dash-accent-hover border border-transparent",
+  secondary: "bg-dash-raised text-dash-fg hover:bg-[#26241f] border border-dash-border-strong",
   ghost: "bg-transparent text-dash-fg-2 hover:bg-dash-raised hover:text-dash-fg border border-transparent",
   danger: "bg-[#dc2626] text-white hover:bg-[#ef4444] border border-transparent",
 };

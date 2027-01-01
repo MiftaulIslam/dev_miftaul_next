@@ -275,6 +275,28 @@ async function run() {
     CREATE INDEX IF NOT EXISTS idx_v2_project_cases_project_id ON v2_project_cases(project_id);
   `;
 
+  // The redesigned site's projects, one JSON document each (shape: ProjectRecord in
+  // lib/dashboard/types.ts). Separate from `v2_projects`, which the previous site still reads.
+  await sql`
+    CREATE TABLE IF NOT EXISTS portfolio_projects (
+      id SERIAL PRIMARY KEY,
+      slug TEXT NOT NULL UNIQUE,
+      data JSONB NOT NULL DEFAULT '{}'::jsonb,
+      on_home BOOLEAN NOT NULL DEFAULT FALSE,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `;
+
+  // Editable copy for the public site: one JSON document, shaped by lib/site-content.ts.
+  await sql`
+    CREATE TABLE IF NOT EXISTS site_content (
+      id INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+      data JSONB NOT NULL DEFAULT '{}'::jsonb,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `;
+
   console.log("Database migration complete.");
 }
 
