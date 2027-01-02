@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
 import { requireDashboardAuth } from "@/lib/dashboard/api-auth";
@@ -7,8 +8,9 @@ type ReviewPayload = {
   id?: number;
   clientName?: string;
   clientRole?: string;
+  company?: string;
+  photo?: string;
   quote?: string;
-  rating?: number;
   featured?: boolean;
 };
 
@@ -18,12 +20,14 @@ function normalizeId(value: unknown) {
 }
 
 function normalizePayload(payload: ReviewPayload) {
-  const rating = Number(payload.rating);
+  const photo = payload.photo?.trim() ?? "";
   return {
     clientName: payload.clientName?.trim() ?? "",
     clientRole: payload.clientRole?.trim() ?? "",
+    company: payload.company?.trim() ?? "",
+    // next/image fails the whole page on a host it does not know, so only our own uploads pass.
+    photo: /^\/(?!\/)|^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\/uploads\//.test(photo) ? photo : "",
     quote: payload.quote?.trim() ?? "",
-    rating: Number.isFinite(rating) ? Math.max(1, Math.min(5, rating)) : 5,
     featured: Boolean(payload.featured),
   };
 }
@@ -48,12 +52,13 @@ export async function POST(request: Request) {
   const normalized = normalizePayload(payload);
   if (!normalized.clientName || !normalized.quote) {
     return NextResponse.json(
-      { error: "clientName and quote are required." },
+      { error: "Name and quote are required." },
       { status: 400 },
     );
   }
 
   const created = await createReview(normalized);
+  revalidatePath("/");
   return NextResponse.json(created);
 }
 
@@ -73,6 +78,7 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "Review not found." }, { status: 404 });
   }
 
+  revalidatePath("/");
   return NextResponse.json(updated);
 }
 
@@ -87,6 +93,7 @@ export async function DELETE(request: Request) {
   }
 
   await deleteReview(id);
+  revalidatePath("/");
   return NextResponse.json({ success: true });
 }
 

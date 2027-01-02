@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, Download, Printer } from "lucide-react";
 
-export default function ResumeToolbar() {
+export default function ResumeToolbar({ version }: { version: string }) {
   return (
     <div
       data-resume-toolbar
@@ -29,7 +29,7 @@ export default function ResumeToolbar() {
           </button>
 
           <a
-            href="/api/resume/pdf?download=1"
+            href={`/api/resume/pdf?download=1&v=${version}`}
             download="Miftaul_Islam_Shuvro_Resume.pdf"
             className="inline-flex min-h-11 items-center gap-2 rounded-md border border-blue-700 bg-blue-700 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-blue-600"
           >

@@ -126,7 +126,8 @@ export default function ProjectGrid({ projects, headingLevel: Title = "h3", filt
         className="drawer"
         // The dialog itself is only hit outside its panel: on the backdrop.
         onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
-        onClose={() => open && location.pathname === pathOf(open) && history.back()}
+        // React also passes up the close event of the picture viewer inside.
+        onClose={(event) => event.target === event.currentTarget && open && location.pathname === pathOf(open) && history.back()}
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-4 border-b border-line py-3 pl-5 pr-3 sm:pl-10 sm:pr-5">

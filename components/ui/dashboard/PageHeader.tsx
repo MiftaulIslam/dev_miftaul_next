@@ -20,7 +20,7 @@ export function PageHeader({
         {description ? <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-dash-fg-2">{description}</p> : null}
         {meta ? <div className="mt-2 text-xs text-dash-muted">{meta}</div> : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex flex-wrap items-center gap-2 max-sm:w-full">{actions}</div> : null}
     </header>
   );
 }

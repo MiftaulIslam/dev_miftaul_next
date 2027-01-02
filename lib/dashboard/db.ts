@@ -2,6 +2,8 @@ import "server-only";
 
 import { getSql } from "@/lib/db";
 import { fallbackProfile } from "@/lib/dashboard/fallback-profile";
+import { normalizeCv, type CvData, type CvRecord, type CvRole } from "@/lib/resume/cv";
+import { DEFAULT_CV } from "@/lib/resume/default-cv";
 import { normalizeContent, type SiteContent } from "@/lib/site-content";
 import type {
   BlogRecord,
@@ -115,8 +117,9 @@ function mapReview(row: Row): ReviewRecord {
     id: parseNumber(row.id),
     clientName: parseString(row.client_name),
     clientRole: parseString(row.client_role),
+    company: parseString(row.company),
+    photo: parseString(row.photo),
     quote: parseString(row.quote),
-    rating: parseNumber(row.rating, 5),
     featured: parseBoolean(row.featured),
     updatedAt: toIsoDate(row.updated_at),
   };
@@ -543,8 +546,8 @@ export async function listReviews() {
 export async function createReview(input: ReviewInput) {
   const sql = getSql();
   const rows = await sql`
-    INSERT INTO reviews (client_name, client_role, quote, rating, featured, updated_at)
-    VALUES (${input.clientName}, ${input.clientRole}, ${input.quote}, ${input.rating}, ${input.featured}, NOW())
+    INSERT INTO reviews (client_name, client_role, company, photo, quote, featured, updated_at)
+    VALUES (${input.clientName}, ${input.clientRole}, ${input.company}, ${input.photo}, ${input.quote}, ${input.featured}, NOW())
     RETURNING *
   `;
   return mapReview(rows[0] as Row);
@@ -557,8 +560,9 @@ export async function updateReview(id: number, input: ReviewInput) {
     SET
       client_name = ${input.clientName},
       client_role = ${input.clientRole},
+      company = ${input.company},
+      photo = ${input.photo},
       quote = ${input.quote},
-      rating = ${input.rating},
       featured = ${input.featured},
       updated_at = NOW()
     WHERE id = ${id}
@@ -773,4 +777,85 @@ export async function saveSiteContent(content: SiteContent): Promise<SiteContent
     RETURNING data
   `;
   return normalizeContent(rows[0]?.data);
+}
+
+// ── CVs ─────────────────────────────────────────────────────────────────────
+
+const mapCv = (row: Row): CvRecord => ({
+  id: parseNumber(row.id),
+  name: parseString(row.name),
+  live: parseBoolean(row.is_live),
+  updatedAt: toIsoDate(row.updated_at),
+  data: normalizeCv(row.data) ?? DEFAULT_CV,
+});
+
+export async function listCvs(): Promise<CvRecord[]> {
+  const sql = getSql();
+  const rows = await sql`SELECT * FROM cvs ORDER BY is_live DESC, updated_at DESC`;
+  return (rows as Row[]).map(mapCv);
+}
+
+export async function getLiveCv(): Promise<CvData | null> {
+  const sql = getSql();
+  const rows = await sql`SELECT * FROM cvs WHERE is_live`;
+  return rows[0] ? mapCv(rows[0] as Row).data : null;
+}
+
+/** The first CV saved goes live, since the site was showing the built-in one. */
+export async function createCv(name: string, data: CvData): Promise<CvRecord> {
+  const sql = getSql();
+  const rows = await sql`
+    INSERT INTO cvs (name, data, is_live)
+    VALUES (${name}, ${JSON.stringify(data)}::jsonb, NOT EXISTS (SELECT 1 FROM cvs WHERE is_live))
+    RETURNING *
+  `;
+  return mapCv(rows[0] as Row);
+}
+
+export async function updateCv(id: number, name: string, data: CvData): Promise<CvRecord | null> {
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE cvs SET name = ${name}, data = ${JSON.stringify(data)}::jsonb, updated_at = NOW() WHERE id = ${id} RETURNING *
+  `;
+  return rows[0] ? mapCv(rows[0] as Row) : null;
+}
+
+export async function setLiveCv(id: number): Promise<boolean> {
+  const sql = getSql();
+  // Two statements, because the one-live index is checked row by row.
+  const [, rows] = await sql.transaction([
+    sql`UPDATE cvs SET is_live = FALSE WHERE is_live AND EXISTS (SELECT 1 FROM cvs WHERE id = ${id})`,
+    sql`UPDATE cvs SET is_live = TRUE WHERE id = ${id} RETURNING id`,
+  ]);
+  return rows.length > 0;
+}
+
+/** The live CV can't be deleted. */
+export async function deleteCv(id: number): Promise<boolean> {
+  const sql = getSql();
+  const rows = await sql`DELETE FROM cvs WHERE id = ${id} AND NOT is_live RETURNING id`;
+  return rows.length > 0;
+}
+
+/**
+ * Jobs edited in the CV editor, in their new order. Only the fields a CV shows are written,
+ * and nothing is deleted. A job with an id below 1 is new; returns what its id became.
+ */
+export async function saveCvRoles(roles: CvRole[]): Promise<Map<number, number>> {
+  const sql = getSql();
+  const created = new Map<number, number>();
+  for (const [index, role] of roles.entries()) {
+    if (role.id < 1) {
+      const record = await createExperience({ ...role, location: "", tech: [], current: false, accent: "#3b82f6", sortOrder: index + 1 });
+      created.set(role.id, record.id);
+      continue;
+    }
+    await sql`
+      UPDATE experiences SET
+        title = ${role.title}, company = ${role.company}, duration = ${role.duration}, type = ${role.type},
+        description = ${JSON.stringify(role.description)}::jsonb, sort_order = ${index + 1}, updated_at = NOW()
+      WHERE id = ${role.id}
+    `;
+  }
+  return created;
 }

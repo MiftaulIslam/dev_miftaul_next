@@ -4,6 +4,10 @@ import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import Carousel from "@/components/site/Carousel";
 import type { PortfolioProject } from "@/types/projects";
 
+/** Numbers stand out, so a reader who only skims still sees them. */
+const withNumbers = (text: string) =>
+  text.split(/(\$?\d+(?:[.,]\d+)*[+%]?)/).map((part, i) => (i % 2 ? <strong key={i} className="font-bold text-ink">{part}</strong> : part));
+
 /** The whole case study, for the drawer and for /work/[slug]. */
 export default function CaseStudy({ project, as: Title }: { project: PortfolioProject; as: "h1" | "h2" }) {
   const Heading = Title === "h1" ? "h2" : "h3";
@@ -37,13 +41,19 @@ export default function CaseStudy({ project, as: Title }: { project: PortfolioPr
         ))}
       </dl>
 
-      <div className="mt-12 space-y-12">
+      <div className="mt-4 divide-y divide-line">
         {[{ heading: "The problem", body: [project.problem] }, ...project.case].map((block) => (
-          <section key={block.heading}>
-            <Heading className="max-w-2xl text-balance text-2xl font-bold tracking-tight">{block.heading}</Heading>
-            {block.body.map((paragraph) => (
-              <p key={paragraph} className="mt-4 max-w-2xl text-[17px] leading-[1.8] text-ink-2">{paragraph}</p>
-            ))}
+          <section key={block.heading} className="grid gap-x-8 gap-y-3 py-7 sm:grid-cols-[9rem_1fr]">
+            <Heading className="text-lg font-bold tracking-tight">{block.heading}</Heading>
+            {block.body.length > 1 ? (
+              <ul className="max-w-2xl space-y-3">
+                {block.body.map((point) => (
+                  <li key={point} className="relative pl-5 leading-relaxed text-ink-2 before:absolute before:left-0 before:top-[0.6em] before:size-1.5 before:rounded-full before:bg-accent">{withNumbers(point)}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="max-w-2xl leading-relaxed text-ink-2">{withNumbers(block.body.join(" "))}</p>
+            )}
           </section>
         ))}
       </div>

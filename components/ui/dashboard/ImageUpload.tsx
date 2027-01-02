@@ -59,7 +59,7 @@ export function ImageUpload({ label, value, onChange, hint, compact }: ImageUplo
               fill
               className="object-contain"
               sizes={compact ? "80px" : "240px"}
-              unoptimized={value.startsWith("/uploads/")}
+              unoptimized={value.startsWith("/uploads/") || /\.svg$/i.test(value)}
             />
           ) : (
             <Upload className={cn("text-dash-muted", compact ? "h-6 w-6" : "h-9 w-9")} />
