@@ -9,8 +9,8 @@ import { DEFAULT_CV } from "@/lib/resume/default-cv";
 
 const FALLBACK_ROLES: CvRole[] = resumeContent.experiences.map((job, index) => {
   const [title, company] = `${job.headingPrefix}${job.headingEmphasis ?? ""}`.split(", ");
-  const [, duration = "", type = ""] = job.date?.match(/^(.*) \((.*)\)$/) ?? [];
-  return { id: index + 1, title, company, duration, type, description: job.bullets };
+  const [, duration = "", type = ""] = job.date?.match(/^(.*?)(?: \((.*)\))?$/) ?? [];
+  return { id: index + 1, title, company, location: job.location ?? "", duration, type, description: job.bullets };
 });
 
 /** The CV on /resume with the website's jobs. A database failure falls back to the copy in the code. */

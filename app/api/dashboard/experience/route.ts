@@ -20,6 +20,7 @@ type ExperiencePayload = {
   tech?: string[];
   current?: boolean;
   accent?: string;
+  logo?: string;
   sortOrder?: number;
 };
 
@@ -46,6 +47,7 @@ function normalizePayload(payload: ExperiencePayload) {
     tech: normalizeStringArray(payload.tech),
     current: Boolean(payload.current),
     accent: payload.accent?.trim() ?? "#3b82f6",
+    logo: typeof payload.logo === "string" ? payload.logo.trim() : "",
     sortOrder: Number.isFinite(Number(payload.sortOrder)) ? Number(payload.sortOrder) : undefined,
   };
 }

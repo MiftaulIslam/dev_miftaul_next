@@ -23,7 +23,7 @@ export const fallbackProfile: PortfolioSettings = {
   happyClients: 5,
   currentlyFocusedOn: ["NestJS Microservices", "AWS Architecture", "Golang", "System Design"],
   detailedSummary:
-    "I'm a Full Stack AI Engineer with 3+ years of experience crafting high-performance web applications and scalable backend systems.\n\nCurrently building enterprise SaaS at Web Makers LTD while taking on select freelance projects. I care deeply about clean architecture, developer experience, and shipping things that matter to users.",
+    "I'm a Full Stack AI Engineer with 3+ years of experience crafting high-performance web applications and scalable backend systems.\n\nCurrently building commercial real estate software at CreBrains while taking on select freelance projects. I care deeply about clean architecture, developer experience, and shipping things that matter to users.",
   updatedAt: new Date().toISOString(),
 };
 

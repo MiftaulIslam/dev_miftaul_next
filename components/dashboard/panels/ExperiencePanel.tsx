@@ -13,6 +13,7 @@ import { ColorPicker } from "@/components/ui/dashboard/ColorPicker";
 import { ConfirmDialog } from "@/components/ui/dashboard/ConfirmDialog";
 import { Dialog } from "@/components/ui/dashboard/Dialog";
 import { EmptyState } from "@/components/ui/dashboard/EmptyState";
+import { ImageUpload } from "@/components/ui/dashboard/ImageUpload";
 import { Input } from "@/components/ui/dashboard/Input";
 import { PageHeader } from "@/components/ui/dashboard/PageHeader";
 import { ListSkeleton } from "@/components/ui/dashboard/Skeleton";
@@ -30,6 +31,7 @@ type ExperienceForm = {
   techLines: { value: string }[];
   current: boolean;
   accent: string;
+  logo: string;
   sortOrder: number;
 };
 
@@ -45,6 +47,7 @@ function toFormValues(experience?: ExperienceRecord): ExperienceForm {
       techLines: lineFieldsFromStrings([]),
       current: false,
       accent: "#3b82f6",
+      logo: "",
       sortOrder: 0,
     };
   }
@@ -60,6 +63,7 @@ function toFormValues(experience?: ExperienceRecord): ExperienceForm {
     techLines: lineFieldsFromStrings(experience.tech),
     current: experience.current,
     accent: experience.accent,
+    logo: experience.logo,
     sortOrder: experience.sortOrder,
   };
 }
@@ -116,6 +120,7 @@ export default function ExperiencePanel() {
         tech: stringsFromLineFields(values.techLines),
         current: values.current,
         accent: values.accent.trim(),
+        logo: values.logo,
         sortOrder: Number(values.sortOrder) || 0,
       };
       await requestJson("/api/dashboard/experience", {
@@ -335,6 +340,12 @@ export default function ExperiencePanel() {
               </span>
             </label>
           </div>
+
+          <Controller
+            name="logo"
+            control={form.control}
+            render={({ field }) => <ImageUpload label="Company logo, optional" value={field.value} onChange={field.onChange} hint="A square picture. Without one the site shows the first letter." compact />}
+          />
 
           <fieldset className="border-t border-dash-border pt-5">
             <legend className={labelClass}>Highlights</legend>

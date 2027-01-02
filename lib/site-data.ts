@@ -16,9 +16,10 @@ async function safe<T>(read: () => Promise<T>, fallback: T): Promise<T> {
 }
 
 export const loadContent = cache(() => safe(getSiteContent, DEFAULT_CONTENT));
-export const loadPosts = cache(async () => (await safe(listBlogs, [])).filter((post) => post.published));
+/** Published posts, newest first. One dated in the future waits for its day. */
+export const loadPosts = cache(async () => (await safe(listBlogs, [])).filter((post) => post.published && new Date(post.publishedAt || 0) <= new Date()));
 export const loadExperiences = () => safe(listExperiences, []);
-export const loadReviews = async () => (await safe(listReviews, [])).filter((review) => review.featured);
+export const loadReviews = cache(async () => (await safe(listReviews, [])).filter((review) => review.featured));
 export const loadSkills = () => listSkillSectionsSafe();
 
 export const GALLERIES = {
@@ -27,13 +28,15 @@ export const GALLERIES = {
   achievements: { key: "achievements", label: "Achievements" },
 } as const;
 
-/** Every page to link to. One with nothing published stays out of the navigation and the sitemap. */
+/** Every page to link to, in menu order. One with nothing published stays out of the navigation and the sitemap. */
 export async function loadPages() {
-  const [content, posts] = await Promise.all([loadContent(), loadPosts()]);
-  const pages: NavPage[] = [...PAGES];
+  const [content, posts, reviews] = await Promise.all([loadContent(), loadPosts(), loadReviews()]);
+  const pages: NavPage[] = PAGES.slice(0, -1);
+  if (reviews.length) pages.push({ href: "/reviews", label: "Reviews", icon: "quote", section: "recommendations" });
+  if (posts.length) pages.push({ href: "/blog", label: "Blog", icon: "pen", section: "blog" });
+  pages.push(PAGES[PAGES.length - 1]);
   if (content.content.items.length) pages.push({ href: "/content", label: "Contents", icon: "video" });
   if (content.travel.items.length) pages.push({ href: "/travel-story", label: "Travel Story", icon: "compass" });
-  if (posts.length) pages.push({ href: "/blog", label: "Blog", icon: "file" });
   if (content.achievements.items.length) pages.push({ href: "/achievements", label: "Achievements", icon: "trophy" });
   return pages;
 }
