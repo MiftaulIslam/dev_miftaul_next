@@ -407,36 +407,49 @@ export function ContactBand({ content }: { content: SiteContent }) {
   );
 }
 
+function ReviewCard({ review, className }: { review: ReviewRecord; className?: string }) {
+  return (
+    <figure className={cn("flex flex-col rounded-xl border border-line bg-card p-5 sm:p-8", className)}>
+      <Quote className="size-6 text-accent" aria-hidden />
+      <blockquote className="mb-8 mt-4 whitespace-pre-line leading-relaxed text-ink-2">{rich(review.quote)}</blockquote>
+      <figcaption className="mt-auto flex items-center gap-4">
+        {review.photo ? (
+          <Image src={review.photo} alt="" width={56} height={56} unoptimized={/\.svg$/i.test(review.photo)} className="size-14 shrink-0 rounded-full object-cover" />
+        ) : (
+          <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-tint font-semibold text-accent">
+            {review.clientName.split(/\s+/).map((word) => word[0]).slice(0, 2).join("").toUpperCase()}
+          </span>
+        )}
+        <span className="min-w-0">
+          <span className="block font-semibold">{review.clientName}</span>
+          <span className="block text-sm text-ink-3">{[review.clientRole, review.company].filter(Boolean).join(", ")}</span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Scrolls once there are enough reviews to fill the row, so nobody appears twice side by side. Fewer stand still. */
 export function Recommendations({ content, reviews }: { content: SiteContent; reviews: ReviewRecord[] }) {
   if (!reviews.length) return null;
-  // Four cards are always wider than the row, so short lists repeat up to that.
-  const cards = Array.from({ length: Math.ceil(4 / reviews.length) }, () => reviews).flat();
   return (
     <Section id="recommendations">
       <SectionHeading {...content.recommendations} />
-      <div className="mt-9">
-        <Marquee speed={cards.length * 10}>
-          {cards.map((review, i) => (
-            <figure key={i} aria-hidden={i >= reviews.length || undefined} className="mr-4 flex w-[min(78vw,400px)] shrink-0 flex-col rounded-xl border border-line bg-card p-5 sm:mr-6 sm:p-8">
-              <Quote className="size-6 text-accent" aria-hidden />
-              <blockquote className="mb-8 mt-4 whitespace-pre-line leading-relaxed text-ink-2">{rich(review.quote)}</blockquote>
-              <figcaption className="mt-auto flex items-center gap-4">
-                {review.photo ? (
-                  <Image src={review.photo} alt="" width={56} height={56} unoptimized={/\.svg$/i.test(review.photo)} className="size-14 shrink-0 rounded-full object-cover" />
-                ) : (
-                  <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-tint font-semibold text-accent">
-                    {review.clientName.split(/\s+/).map((word) => word[0]).slice(0, 2).join("").toUpperCase()}
-                  </span>
-                )}
-                <span className="min-w-0">
-                  <span className="block font-semibold">{review.clientName}</span>
-                  <span className="block text-sm text-ink-3">{[review.clientRole, review.company].filter(Boolean).join(", ")}</span>
-                </span>
-              </figcaption>
-            </figure>
+      {reviews.length < 4 ? (
+        <div className="mt-12 grid gap-4 sm:gap-6 lg:auto-cols-fr lg:grid-flow-col">
+          {reviews.map((review) => (
+            <ReviewCard key={review.id} review={review} />
           ))}
-        </Marquee>
-      </div>
+        </div>
+      ) : (
+        <div className="mt-9">
+          <Marquee speed={reviews.length * 10}>
+            {reviews.map((review) => (
+              <ReviewCard key={review.id} review={review} className="mr-4 w-[min(78vw,400px)] shrink-0 sm:mr-6" />
+            ))}
+          </Marquee>
+        </div>
+      )}
     </Section>
   );
 }
