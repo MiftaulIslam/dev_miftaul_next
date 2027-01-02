@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import ResumeDocument from "@/components/resume/ResumeDocument";
+import CvDocument, { fontHref, pageSize } from "@/components/resume/CvDocument";
 import ResumeToolbar from "@/components/resume/ResumeToolbar";
+import { loadLiveCv } from "@/lib/resume/load";
 import { jsonLd, loadProfile, pageMetadata, personNode, PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/seo";
 
 export const revalidate = 60;
@@ -14,7 +15,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function ResumePage() {
-  const profile = await loadProfile();
+  const [profile, { cv, roles, version }] = await Promise.all([loadProfile(), loadLiveCv()]);
+  const font = fontHref(cv.style);
+  const { mm } = pageSize(cv.style);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -36,9 +39,13 @@ export default async function ResumePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }}
       />
-      <ResumeToolbar />
-      <div className="px-4 py-6 print:p-0">
-        <ResumeDocument />
+      {font ? <link rel="stylesheet" href={font} precedence="default" /> : null}
+      <style>{`@page{size:${mm.width}mm ${mm.height}mm;margin:${mm.y}mm ${mm.x}mm}`}</style>
+      <ResumeToolbar version={version} />
+      <div className="cv-fluid px-4 py-6 print:p-0">
+        <div id="cv-print-root" className="mx-auto w-full max-w-[1200px] bg-white px-5 py-7 shadow-[0_16px_42px_rgba(15,23,42,0.16)] sm:px-[78px] sm:py-[40px] print:max-w-none print:p-0 print:shadow-none">
+          <CvDocument cv={cv} roles={roles} />
+        </div>
       </div>
     </main>
   );

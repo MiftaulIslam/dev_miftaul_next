@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MessageSquarePlus, MessageSquareQuote, Pencil, Star, Trash2 } from "lucide-react";
-import { useForm } from "react-hook-form";
+import Image from "next/image";
+import { Copy, MessageSquarePlus, MessageSquareQuote, Pencil, Trash2, UserRound } from "lucide-react";
+import { Controller, useForm } from "react-hook-form";
 
 import { requestJson } from "@/components/dashboard/api";
 import { Alert } from "@/components/ui/dashboard/Alert";
@@ -12,6 +13,7 @@ import { Card } from "@/components/ui/dashboard/Card";
 import { ConfirmDialog } from "@/components/ui/dashboard/ConfirmDialog";
 import { Dialog } from "@/components/ui/dashboard/Dialog";
 import { EmptyState } from "@/components/ui/dashboard/EmptyState";
+import { ImageUpload } from "@/components/ui/dashboard/ImageUpload";
 import { Input } from "@/components/ui/dashboard/Input";
 import { PageHeader } from "@/components/ui/dashboard/PageHeader";
 import { ListSkeleton } from "@/components/ui/dashboard/Skeleton";
@@ -22,8 +24,9 @@ type ReviewForm = {
   id?: number;
   clientName: string;
   clientRole: string;
+  company: string;
+  photo: string;
   quote: string;
-  rating: number;
   featured: boolean;
 };
 
@@ -32,9 +35,10 @@ function toFormValues(review?: ReviewRecord): ReviewForm {
     return {
       clientName: "",
       clientRole: "",
+      company: "",
+      photo: "",
       quote: "",
-      rating: 5,
-      featured: false,
+      featured: true,
     };
   }
 
@@ -42,8 +46,9 @@ function toFormValues(review?: ReviewRecord): ReviewForm {
     id: review.id,
     clientName: review.clientName,
     clientRole: review.clientRole,
+    company: review.company,
+    photo: review.photo,
     quote: review.quote,
-    rating: review.rating,
     featured: review.featured,
   };
 }
@@ -83,9 +88,10 @@ export default function ReviewsPanel() {
     void load();
   }, []);
 
-  const openCreate = () => {
+  /** With a record, starts from a copy of it. The copy is hidden so the same quote never shows twice by accident. */
+  const openCreate = (copyOf?: ReviewRecord) => {
     setEditingId(null);
-    form.reset(toFormValues());
+    form.reset(copyOf ? { ...toFormValues(copyOf), id: undefined, featured: false } : toFormValues());
     setError("");
     setFormError("");
     setStatus("");
@@ -117,8 +123,9 @@ export default function ReviewsPanel() {
         id: values.id,
         clientName: values.clientName.trim(),
         clientRole: values.clientRole.trim(),
+        company: values.company.trim(),
+        photo: values.photo,
         quote: values.quote.trim(),
-        rating: Number(values.rating) || 5,
         featured: values.featured,
       };
       await requestJson("/api/dashboard/reviews", {
@@ -159,16 +166,16 @@ export default function ReviewsPanel() {
     <div className="space-y-6">
       <PageHeader
         title="Reviews"
-        description="Client quotes and ratings. Featured reviews can appear on the landing page."
+        description="What clients and teammates say about you. The ones marked as shown appear on the home page, above the contact form."
         meta={
           loading && !records.length ? null : (
             <span className="tabular-nums">
-              {records.length} total · {featuredCount} featured
+              {records.length} total · {featuredCount} on the website
             </span>
           )
         }
         actions={
-          <Button onClick={openCreate}>
+          <Button onClick={() => openCreate()}>
             <MessageSquarePlus aria-hidden />
             Add review
           </Button>
@@ -198,9 +205,9 @@ export default function ReviewsPanel() {
           <EmptyState
             icon={MessageSquareQuote}
             title="No reviews yet"
-            description="Add a client testimonial to show social proof on your site."
+            description="Add what a client or teammate said about working with you."
             action={
-              <Button onClick={openCreate}>
+              <Button onClick={() => openCreate()}>
                 <MessageSquarePlus aria-hidden />
                 Add review
               </Button>
@@ -215,29 +222,28 @@ export default function ReviewsPanel() {
                 key={record.id}
                 className="flex flex-wrap items-start gap-x-4 gap-y-3 px-5 py-4 transition-colors hover:bg-dash-raised sm:flex-nowrap"
               >
+                {record.photo ? (
+                  <Image src={record.photo} alt="" width={44} height={44} unoptimized={/\.svg$/i.test(record.photo) || record.photo.startsWith("/uploads/")} className="size-11 shrink-0 rounded-full object-cover" />
+                ) : (
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-dash-raised text-dash-muted">
+                    <UserRound className="size-5" />
+                  </span>
+                )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <p className="font-medium text-dash-fg">{record.clientName}</p>
                     {record.featured ? (
                       <Badge tone="accent">
-                        <Star aria-hidden />
-                        Featured
+                        On the website
                       </Badge>
                     ) : null}
                   </div>
-                  <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-dash-muted">
-                    <span>{record.clientRole || "Client"}</span>
-                    <span aria-hidden>·</span>
-                    <span className="tabular-nums">
-                      <span className="sr-only">Rating </span>
-                      {record.rating}/5
-                    </span>
-                  </p>
+                  <p className="mt-0.5 text-xs text-dash-muted">{[record.clientRole, record.company].filter(Boolean).join(", ") || "No role yet"}</p>
                   <p className="mt-2 line-clamp-2 max-w-prose text-sm leading-relaxed text-dash-fg-2">
                     &ldquo;{record.quote}&rdquo;
                   </p>
                 </div>
-                <div className="flex shrink-0 gap-1">
+                <div className="flex w-full shrink-0 justify-end gap-1 sm:w-auto">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -246,6 +252,15 @@ export default function ReviewsPanel() {
                   >
                     <Pencil aria-hidden />
                     <span className="hidden sm:inline">Edit</span>
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => openCreate(record)}
+                    aria-label={`Duplicate review from ${record.clientName}`}
+                  >
+                    <Copy aria-hidden />
+                    <span className="hidden sm:inline">Duplicate</span>
                   </Button>
                   <Button
                     variant="ghost"
@@ -268,34 +283,32 @@ export default function ReviewsPanel() {
         open={dialogOpen}
         onClose={closeDialog}
         title={editingId ? "Edit review" : "New review"}
-        description="Quote, attribution, and optional featured flag."
+        description="Use real words from a real person who agreed to be quoted."
         size="lg"
       >
         <form className="space-y-4" onSubmit={onSubmit}>
           {formError ? <Alert tone="danger">{formError}</Alert> : null}
+          <Controller
+            control={form.control}
+            name="photo"
+            render={({ field }) => <ImageUpload label="Photo, optional" value={field.value} onChange={field.onChange} hint="Without one the site shows their initials." compact />}
+          />
           <div className="grid gap-4 md:grid-cols-2">
             <Input
-              label="Client name"
+              label="Name"
               placeholder="Jane Doe"
-              error={errors.clientName ? "Client name is required." : undefined}
+              error={errors.clientName ? "A name is required." : undefined}
               {...form.register("clientName", { required: true, validate: notBlank })}
             />
-            <Input label="Role / company" placeholder="CTO at Acme Inc." {...form.register("clientRole")} />
-            <Input
-              label="Rating (1–5)"
-              type="number"
-              min={1}
-              max={5}
-              placeholder="5"
-              {...form.register("rating", { valueAsNumber: true })}
-            />
+            <Input label="Role" placeholder="CTO" {...form.register("clientRole")} />
+            <Input label="Company" placeholder="Acme Inc." {...form.register("company")} />
             <label className="flex cursor-pointer items-center gap-2 self-end rounded-lg border border-dash-border-strong bg-dash-field px-3 py-2 text-sm text-dash-fg-2 md:h-9 md:py-0">
               <input
                 type="checkbox"
                 {...form.register("featured")}
                 className="size-4 cursor-pointer accent-dash-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dash-accent/60"
               />
-              Featured on site
+              Show on the website
             </label>
           </div>
           <Textarea

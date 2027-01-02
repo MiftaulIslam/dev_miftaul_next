@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, CalendarDays, Handshake, Layers, Mail, MapPin, Plus, Quote, Users } from "lucide-react";
@@ -167,19 +166,30 @@ export function SkillRows({ content, sections }: { content: SiteContent; section
           .map((section, i) => (
             <div key={section.id} className="reveal grid items-center gap-x-8 gap-y-1 lg:grid-cols-[150px_minmax(0,1fr)]">
               <h3 className="text-lg font-semibold tracking-tight">{section.title}</h3>
-              <Marquee speed={34 + (i % 3) * 8} reverse={i % 2 === 1}>
-                {/* Short lists repeat so one copy is always wider than the row. */}
-                {[0, 1, 2].map((copy) => (
-                  <ul key={copy} className="flex" aria-hidden={copy > 0 || undefined}>
-                    {section.skills.map((skill) => (
-                      <li key={skill.id} className="chip mr-3 flex items-center gap-3 whitespace-nowrap rounded-xl px-5 py-3 font-semibold">
-                        <SkillIcon src={skill.icon} />
-                        {skill.name}
-                      </li>
-                    ))}
-                  </ul>
+              {/* Phones get every skill at once. A moving row hides most of them on a narrow screen. */}
+              <ul className="mt-2 flex flex-wrap gap-2 md:hidden">
+                {section.skills.map((skill) => (
+                  <li key={skill.id} className="chip flex items-center gap-2 rounded-lg py-1.5 pl-2 pr-3 text-sm font-semibold [&>span]:size-6">
+                    <SkillIcon src={skill.icon} />
+                    {skill.name}
+                  </li>
                 ))}
-              </Marquee>
+              </ul>
+              <div className="min-w-0 max-md:hidden">
+                <Marquee speed={34 + (i % 3) * 8} reverse={i % 2 === 1}>
+                  {/* Short lists repeat so one copy is always wider than the row. */}
+                  {[0, 1, 2].map((copy) => (
+                    <ul key={copy} className="flex" aria-hidden={copy > 0 || undefined}>
+                      {section.skills.map((skill) => (
+                        <li key={skill.id} className="chip mr-3 flex items-center gap-3 whitespace-nowrap rounded-xl px-5 py-3 font-semibold">
+                          <SkillIcon src={skill.icon} />
+                          {skill.name}
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </Marquee>
+              </div>
             </div>
           ))}
       </div>
@@ -257,7 +267,7 @@ export function Experience({ roles, heading }: { roles: ExperienceRecord[]; head
               {role.title} <span className="text-ink-3">· {role.type} ·</span> <span className="font-medium text-accent">{role.duration}</span>
             </p>
             <div className="mt-5">
-              <Points items={heading ? role.description.slice(0, 2) : role.description} render={rich} />
+              <Points items={role.description} render={rich} />
             </div>
           </li>
         ))}
@@ -398,25 +408,32 @@ export function ContactBand({ content }: { content: SiteContent }) {
 }
 
 export function Recommendations({ content, reviews }: { content: SiteContent; reviews: ReviewRecord[] }) {
-  if (!content.recommendations.visible || !reviews.length) return null;
+  if (!reviews.length) return null;
+  // Four cards are always wider than the row, so short lists repeat up to that.
+  const cards = Array.from({ length: Math.ceil(4 / reviews.length) }, () => reviews).flat();
   return (
     <Section id="recommendations">
       <SectionHeading {...content.recommendations} />
-      <div className="mt-12">
-        <Marquee speed={60}>
-          {[0, 1, 2].map((copy) => (
-            <Fragment key={copy}>
-              {reviews.map((review) => (
-                <figure key={review.id} aria-hidden={copy > 0 || undefined} className="flex w-[min(80vw,400px)] shrink-0 flex-col border-l border-line px-6">
-                  <Quote className="size-5 text-ink-3" aria-hidden />
-                  <blockquote className="mb-6 mt-4 leading-relaxed text-ink/85">{rich(review.quote)}</blockquote>
-                  <figcaption className="mt-auto">
-                    <span className="block font-semibold">{review.clientName}</span>
-                    <span className="font-mono text-xs text-ink-3">{review.clientRole}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </Fragment>
+      <div className="mt-9">
+        <Marquee speed={cards.length * 10}>
+          {cards.map((review, i) => (
+            <figure key={i} aria-hidden={i >= reviews.length || undefined} className="mr-4 flex w-[min(78vw,400px)] shrink-0 flex-col rounded-xl border border-line bg-card p-5 sm:mr-6 sm:p-8">
+              <Quote className="size-6 text-accent" aria-hidden />
+              <blockquote className="mb-8 mt-4 whitespace-pre-line leading-relaxed text-ink-2">{rich(review.quote)}</blockquote>
+              <figcaption className="mt-auto flex items-center gap-4">
+                {review.photo ? (
+                  <Image src={review.photo} alt="" width={56} height={56} unoptimized={/\.svg$/i.test(review.photo)} className="size-14 shrink-0 rounded-full object-cover" />
+                ) : (
+                  <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-tint font-semibold text-accent">
+                    {review.clientName.split(/\s+/).map((word) => word[0]).slice(0, 2).join("").toUpperCase()}
+                  </span>
+                )}
+                <span className="min-w-0">
+                  <span className="block font-semibold">{review.clientName}</span>
+                  <span className="block text-sm text-ink-3">{[review.clientRole, review.company].filter(Boolean).join(", ")}</span>
+                </span>
+              </figcaption>
+            </figure>
           ))}
         </Marquee>
       </div>

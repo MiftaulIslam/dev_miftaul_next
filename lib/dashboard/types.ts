@@ -89,8 +89,11 @@ export interface ReviewRecord {
   id: number;
   clientName: string;
   clientRole: string;
+  company: string;
+  /** An uploaded picture, or empty for initials. */
+  photo: string;
   quote: string;
-  rating: number;
+  /** Shown on the home page. */
   featured: boolean;
   updatedAt: string;
 }

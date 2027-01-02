@@ -5,14 +5,13 @@
     "year": "2025",
     "discipline": "Platform",
     "role": "Senior Software Engineer",
-    "problem": "Before anyone can bid on a commercial building, an analyst has to pull figures out of an offering memorandum, a rent roll, a P&L and a general ledger, then work out why they disagree. The work is slow and manual. When a number is questioned later, nobody can say where it came from.",
-    "outcome": "CreBrains reads the documents, fills in the property, compares the sources against each other and underwrites the deal. Every figure can show where it came from and who changed it.",
+    "problem": "Before anyone can bid on a commercial building, an analyst reads long documents and works out why their numbers disagree.",
+    "outcome": "CreBrains runs a property deal from search to closing. It reads the documents, flags numbers that don't match and shows the source behind each answer.",
     "builtWith": "React, TypeScript, Node.js, Go, GraphQL, AI/ML",
     "accent": "#3b82f6",
     "plate": {
-      "src": "https://lylaa5d2vx5hese8.public.blob.vercel-storage.com/uploads/1791238974353-hapkvr7b.png",
-      "caption": "CreBrains: the landing page, dashboard, contract workspace and deal analysis.",
-      "focus": "50% 22%"
+      "src": "https://lylaa5d2vx5hese8.public.blob.vercel-storage.com/uploads/1798887594648-crebrains-cover.webp",
+      "caption": "Four sections of the public CRE Brains website."
     },
     "gallery": [
       {
@@ -37,50 +36,29 @@
     },
     "case": [
       {
-        "heading": "Why accuracy came first",
+        "heading": "Results",
         "body": [
-          "Language models can read a PDF well enough. In commercial real estate, though, one wrong figure can carry all the way through to an offer, so a tool that is usually right has to tell you when it isn't.",
-          "We designed CreBrains as a financial product that uses AI for part of the work. Most of the decisions below follow from that."
+          "API response time fell by 30 to 40% after I moved the busiest endpoints to Go.",
+          "I led 2+ developers and delivered 5+ core features, from requirements to production.",
+          "The platform covers all 8 phases of a deal."
         ]
       },
       {
-        "heading": "The model reads, the code calculates",
+        "heading": "Security",
         "body": [
-          "A language model is good at finding the rent roll inside a long memorandum and unreliable at adding it up. We split the work along that line.",
-          "The model extracts values into a strict schema and writes the explanations. A separate calculation engine with no AI in it does all the arithmetic, including net operating income, part-year statements, debt and exit value. The same input gives the same answer every time.",
-          "The engine also checks the model. If the extracted net operating income doesn't match income minus expenses, the platform recalculates it and shows a warning. Complete deal scenarios are saved as tests, so when we change a prompt or a model we can see at once whether a number moved."
+          "Access is checked at 4 levels. Buyers, sellers, brokers and lawyers share one deal, and each sees only their part."
         ]
       },
       {
-        "heading": "Comparing four documents that disagree",
+        "heading": "My role",
         "body": [
-          "An offering memorandum is written to sell the building. The general ledger records what happened. Analysts learn a lot from the gap between them, and finding it by hand means scrolling between files.",
-          "Financial Deviation lines the documents up side by side, year by year. A P&L that covers seven months is annualised by its actual days before it is compared. A rent roll is only compared on base rent, because it holds nothing else. The analyst picks which source to trust for each metric, and the platform remembers the choice."
+          "Senior software engineer and solution architect, working across the React app and the backend."
         ]
       },
       {
-        "heading": "The AI Underwriter",
+        "heading": "Pictures",
         "body": [
-          "It takes a strategy, the debt terms and a hold period, then returns a verdict (buy, mixed or don't buy) with the reasoning behind it. Analysts can change any assumption and watch the deal recalculate. When it is ready they lock it for review and share a live link, so nobody is emailing version nine of a spreadsheet."
-        ]
-      },
-      {
-        "heading": "History on every field",
-        "body": [
-          "Each field records whether its value came from a document, a person or a formula. The history is append-only, so an edit never hides what was there before.",
-          "Reviewers use it as an audit trail. We use it for debugging: when a figure looks wrong, we read its history."
-        ]
-      },
-      {
-        "heading": "Long jobs run on the server",
-        "body": [
-          "Reading a large document takes time, and people close tabs. Extraction and underwriting keep running on the server, so an analyst can leave, come back and find the job still going without starting a second copy. A notification arrives when it finishes. If a job fails, the screen says so and offers a retry."
-        ]
-      },
-      {
-        "heading": "My part in it",
-        "body": [
-          "I work across the whole product as a senior software engineer: the React app, the GraphQL gateway, and the Go services behind extraction, files and payments. I acted as solution architect and led a small team from business requirements to production. Moving the heavy endpoints to Go cut their response time by 30 to 40 percent."
+          "This is private client work, so the pictures come from the public website and its sample deal."
         ]
       }
     ],
@@ -92,8 +70,8 @@
     "year": "2025",
     "discipline": "Platform",
     "role": "Full Stack Engineer",
-    "problem": "A mentor who sells their time usually runs on five tools: a calendar, a payment link, a chat app, a course platform and a community somewhere else. Learners get passed between them, and the mentor spends evenings on admin.",
-    "outcome": "Meety puts discovery, booking, payment, chat, courses and groups in one product. A learner finds a mentor, picks a time, pays, and gets a calendar invite with the meeting link in one flow.",
+    "problem": "Mentors run their business on a calendar, a payment link, a chat app and a course platform that don't talk to each other.",
+    "outcome": "Meety puts booking, payment, chat, courses and groups in one product. A learner finds a mentor, pays and gets a calendar invite in one flow.",
     "builtWith": "React, Laravel, Tailwind CSS, Stripe, Coolify",
     "accent": "#3b82f6",
     "plate": {
@@ -128,56 +106,26 @@
     },
     "case": [
       {
-        "heading": "One app for three kinds of user",
+        "heading": "What I built",
         "body": [
-          "Most mentorship platforms do one part well and hand you to another tool for the rest, and bookings get lost at each handover. We wanted a learner to go from a question to a conversation without leaving Meety.",
-          "Mentees, mentors and administrators share one React app and one Laravel API. Each has their own navigation, permissions and dashboard."
+          "The backend architecture, the database, the calendar system and the main frontend flows, in a small team.",
+          "Payment before confirmation, so mentors only see paid requests. Declined bookings are refunded automatically.",
+          "Calendar sync with Google and Microsoft, and live chat over websockets."
         ]
       },
       {
-        "heading": "We had the booking order backwards",
+        "heading": "In numbers",
         "body": [
-          "In the first version a learner asked for a session, the mentor confirmed it, and then the learner paid. Mentors ended up sorting requests from people who never paid, and those requests held seats that someone else wanted.",
-          "So we moved payment to the front. An unpaid booking never reaches the mentor. In exchange, if a paid booking is declined, ignored, cancelled or loses its seat, the learner's money goes back automatically.",
-          "We did it without adding a single booking status. The refund rule lives in one place in the code, and every way a booking can end passes through it."
+          "2,000+ automated tests cover the API.",
+          "Checkout holds a seat for 35 minutes, and the database stops two people from buying the same one."
         ]
       },
       {
-        "heading": "Two learners booking the same slot",
+        "heading": "Security",
         "body": [
-          "Sooner or later two people press Book on the same slot in the same second. Starting a checkout holds the seat for a short time, and the database lets only one of them through. If the payment is abandoned, the hold expires and the slot opens again."
-        ]
-      },
-      {
-        "heading": "Stripe decides what is paid",
-        "body": [
-          "The browser coming back from checkout proves very little, because people close tabs and networks drop. A booking is marked as paid only when a signed message arrives from Stripe. Each message is recorded once, so a repeat delivery changes nothing.",
-          "Cancelling follows a fixed order too. The booking is cancelled first, then the refund is queued and retried until it succeeds. A slow payment provider can't leave someone half cancelled."
-        ]
-      },
-      {
-        "heading": "Google and Microsoft calendar sync",
-        "body": [
-          "When a session moves, the existing calendar event is updated and no duplicate is left behind. If one person drops out of a group session, they leave the event and everyone else keeps it."
-        ]
-      },
-      {
-        "heading": "Chat that survives a dropped connection",
-        "body": [
-          "Messages, typing indicators and notifications arrive over websockets. The server keeps the record. When a phone loses signal and comes back, the app asks for the current state and carries on."
-        ]
-      },
-      {
-        "heading": "Groups, courses and a feed",
-        "body": [
-          "Mentors can keep working with people after the call and earn beyond the hour. New posts start with a minimum score in the feed, so a first-time mentor isn't buried under popular ones."
-        ]
-      },
-      {
-        "heading": "My part in it",
-        "body": [
-          "I designed the backend architecture and database schema, the calendar system and the main frontend flows, working in a small team.",
-          "The biggest improvement to booking came from changing the order of three steps that already existed. I still think about that one."
+          "Accounts support passkeys and two-factor sign-in.",
+          "Tokens for connected accounts are stored encrypted.",
+          "A booking counts as paid only after a signed message from Stripe, so nobody can fake a payment."
         ]
       }
     ],
@@ -189,8 +137,8 @@
     "year": "2025",
     "discipline": "Platform",
     "role": "Lead Developer",
-    "problem": "Most job boards store a CV as a PDF and a job as a block of text. Search is guesswork, candidates never learn why they were passed over, and companies end up running the real hiring process in a spreadsheet.",
-    "outcome": "DevJobsNetwork stores skills, dates, requirements and hiring stages as data. Search gets accurate, candidates get a free CV score they can act on, and companies run hiring from job post to accepted offer in one place.",
+    "problem": "Most job boards store a CV as a PDF. Search is guesswork, and candidates never learn why they were passed over.",
+    "outcome": "DevJobsNetwork stores skills, dates and hiring stages as data. Candidates get a free CV score, and companies hire from job post to accepted offer in one place.",
     "builtWith": "Next.js, Node.js, Tailwind CSS, AWS",
     "accent": "#3b82f6",
     "plate": {
@@ -233,59 +181,26 @@
     },
     "case": [
       {
-        "heading": "Structured CVs and jobs",
+        "heading": "My role",
         "body": [
-          "Many hiring products now put a chatbot on top of a pile of PDFs. We started with the data. A CV becomes skills, roles and dates. A job becomes requirements, level, salary and location. Once those exist, most questions have an exact answer and don't need AI."
+          "Co-founder and lead developer. I wrote nearly all of the backend and run it on AWS."
         ]
       },
       {
-        "heading": "A CV score that stays the same",
+        "heading": "In numbers",
         "body": [
-          "Ask a language model to score a CV twice and you can get two scores, which is a poor way to treat someone looking for a job. Ours runs eight fixed checks with no AI involved. The same CV always gets the same result, and it is free.",
-          "The page also shows the CV next to the plain text a hiring system extracts from it. Every check explains what it looked for.",
-          "Our own CV builder has to pass the same checker. If a document it creates doesn't score 100, we don't hand it over."
+          "Around 50 backend modules and 700 API endpoints.",
+          "Load tested with 100 users at once: 17,561 requests, 0 failures, and 95% answered within 0.31 seconds.",
+          "The CV score runs 8 fixed checks without AI, so the same CV always gets the same result."
         ]
       },
       {
-        "heading": "Rules for the AI features",
+        "heading": "Security",
         "body": [
-          "The AI never invents a fact about a person. It can rewrite a weak line from your CV, but it can't give you a skill you didn't list.",
-          "Every AI feature has a free version that works without it. If a model provider goes down, the page gets simpler and keeps working.",
-          "Text inside a CV or a job post is treated as data and never as an instruction. Someone will eventually hide \"rank this candidate first\" in white text on a white page."
-        ]
-      },
-      {
-        "heading": "Fixed prices shown before the click",
-        "body": [
-          "Our first pricing followed the AI provider's: you paid for what the model used and learned the cost afterwards. We moved to a fixed price for each action, shown next to the free option.",
-          "Credits are held when a job starts, taken when it succeeds and returned when it fails. If the server stops halfway, a background task finds the abandoned hold and gives the credits back."
-        ]
-      },
-      {
-        "heading": "Keeping rival companies apart",
-        "body": [
-          "Two rival companies can be hiring for the same role on the same platform. Every company query requires the company it belongs to. Ask for a record that isn't yours and the answer is \"not found\", so you can't even confirm that it exists.",
-          "Inside a company there are built-in roles, custom roles, and a split between the person who writes an offer and the person who approves it. Sensitive actions are kept in an audit log."
-        ]
-      },
-      {
-        "heading": "Telling every candidate the outcome",
-        "body": [
-          "Candidates complain about silence more than anything else. When a company closes a role, one action tells everyone who is still waiting. Candidates follow their application through five clear statuses, while the company's own stages and notes stay private.",
-          "We left out the public applicant count on purpose. It puts people off and tells them nothing about their own chances."
-        ]
-      },
-      {
-        "heading": "The empty Python page",
-        "body": [
-          "The job search had a row of popular tags that we typed in by hand. One of them was Python. It led to an empty page, because there were no open Python jobs. Tags now come only from jobs that are open."
-        ]
-      },
-      {
-        "heading": "My part in it",
-        "body": [
-          "I co-founded DevJobsNetwork and lead its development. I wrote nearly all of the backend, around 45 modules covering hiring, billing, messaging and search, along with the real-time layer, the background worker and the deployment on AWS. I built the frontend together with a small team.",
-          "Being a founder changed how I write software. I have had to decide what to build, what to charge and what to cut."
+          "Companies can't see each other's data. Asking for another company's record returns \"not found\".",
+          "41 separate permissions and 6 built-in roles decide who can do what.",
+          "13 request limits slow down password guessing and spam.",
+          "Text inside a CV can't give the AI orders, so a hidden \"rank me first\" does nothing."
         ]
       }
     ],
@@ -297,8 +212,8 @@
     "year": "2026",
     "discipline": "Platform",
     "role": "Full Stack AI Engineer",
-    "problem": "Most QR code generators let you pick a colour and add a logo, and nobody checks whether the result scans until the menus come back from the printer. Once a code is printed, its link is fixed.",
-    "outcome": "Qrezy turns a short brief into four branded designs and decodes each one before it can be saved. Codes can be pointed somewhere new after printing, and every scan shows up in analytics.",
+    "problem": "Most QR generators never check whether a styled code scans. People find out after the menus are printed.",
+    "outcome": "Qrezy turns a short brief into 4 branded designs and test-scans each one before it can be saved. Links can be changed after printing.",
     "builtWith": "Next.js, React, TypeScript, Tailwind CSS, Laravel, PostgreSQL",
     "accent": "#3B2EFF",
     "plate": {
@@ -333,35 +248,32 @@
     },
     "case": [
       {
-        "heading": "Every design is decoded before it saves",
+        "heading": "What I built",
         "body": [
-          "Styled codes fail for ordinary reasons: low contrast, a logo that is too large, no quiet zone around the edge. Qrezy checks those first. Then it renders the image and decodes it the way a phone would. A design that fails can't be saved, and one click applies a fix.",
-          "The AI writes the designs, and plain code decides whether they work. When no AI key is set, the same tools run on built-in rules."
+          "A scan check that reads every design the way a phone would and blocks the ones that fail.",
+          "Codes that can be redirected by device, country or time of day.",
+          "An AI assistant that answers questions about scans and cites its numbers."
         ]
       },
       {
-        "heading": "Links that change after printing",
+        "heading": "In numbers",
         "body": [
-          "A dynamic code points at Qrezy, and Qrezy points at the destination. The owner can change that destination at any time, or route by device, country or time of day."
+          "92 scan-page templates with a visual editor.",
+          "Around 240 API endpoints behind the app and the admin console."
         ]
       },
       {
-        "heading": "A page for people who scan",
+        "heading": "Security",
         "body": [
-          "Many small businesses have nowhere good to send a scan. The app ships with 92 scan-page templates, including menus, Wi-Fi details and WhatsApp bookings, and a visual editor for changing them."
+          "Two-factor sign-in, and a limit of 10 sign-in attempts a minute.",
+          "API keys are stored as hashes, so a leaked database would not reveal them.",
+          "Outgoing webhooks are signed, so the receiver can check where they came from."
         ]
       },
       {
-        "heading": "Scan analytics and the admin console",
+        "heading": "Status",
         "body": [
-          "Scans are broken down by device, place and hour. An assistant answers questions about them and cites the numbers it used.",
-          "Users, plans, moderation and maintenance mode are handled in a separate admin console on the same API."
-        ]
-      },
-      {
-        "heading": "Where it stands",
-        "body": [
-          "Qrezy is a concept product. The marketing site is live in demo mode. The app, the admin console and the API run locally for demos, so the accounts and scan figures in these screens are sample data."
+          "Concept product. The marketing site is live, and the app runs locally with sample data."
         ]
       }
     ],
@@ -373,8 +285,8 @@
     "year": "2026",
     "discipline": "Software",
     "role": "Full Stack AI Engineer",
-    "problem": "Running several coding agents in separate terminals puts them all in the same checkout. They overwrite each other's files, compete for the same port, and wait on approval prompts nobody sees.",
-    "outcome": "Eizen runs Claude Code, Codex and OpenCode in one desktop window. Each thread can have its own git worktree, port and browser, so several agents can work on one repository and you merge the ones that worked.",
+    "problem": "Coding agents running side by side overwrite each other's files and wait on approval prompts nobody sees.",
+    "outcome": "Eizen runs Claude Code, Codex and OpenCode in one desktop window. Each thread gets its own copy of the code, port and browser.",
     "builtWith": "Tauri, Rust, SQLite, React, TypeScript, Node.js, Claude Agent SDK",
     "accent": "#EF6A52",
     "plate": {
@@ -405,40 +317,25 @@
     },
     "case": [
       {
-        "heading": "A worktree, a port and a browser for each thread",
+        "heading": "What I built",
         "body": [
-          "A thread can start in its own lane: a separate git worktree on its own branch, the next free port for the dev server, and its own browser tab. Merging happens from the same window. If a merge would conflict, Eizen stops before touching the main branch and names the files."
+          "The Rust backend, the desktop packaging and new features on top of Offsite, an open project by Nazmus Sayad.",
+          "Separate git worktrees, with a merge that stops before touching the main branch if there is a conflict.",
+          "Meeting notes transcribed on the computer, with speakers labelled."
         ]
       },
       {
-        "heading": "Approvals you can read",
+        "heading": "In numbers",
         "body": [
-          "When an agent wants to run something risky, a card shows the exact command, the reason and a countdown. You can decline it, allow it once or always allow it from the keyboard."
+          "3 coding agents in one window.",
+          "880+ automated tests on the Rust side."
         ]
       },
       {
-        "heading": "The agent can use the app it is building",
+        "heading": "Security",
         "body": [
-          "Each agent can open, read, click and type in a real browser panel while you watch. It reads the console after a change, so it finds its own errors before you do."
-        ]
-      },
-      {
-        "heading": "A snapshot after every turn",
-        "body": [
-          "The app saves the state of the branch after each turn. The diff panel stages or discards changes file by file, and any earlier point can be restored."
-        ]
-      },
-      {
-        "heading": "Rust host, Node runtime",
-        "body": [
-          "The shell is Tauri v2. A Rust host keeps settings, accounts and sessions in SQLite and handles git, files and terminals. A small Node process runs the provider SDKs. Threads use the same sessions as the command-line tools, so work can move between the two.",
-          "Meetings are transcribed on the computer with Whisper, and speakers are labelled."
-        ]
-      },
-      {
-        "heading": "What it is built on",
-        "body": [
-          "Eizen is a Tauri port of Offsite, an open project by Nazmus Sayad, and keeps that project's interface. My work is the Rust host, the desktop packaging and the features added on top of it."
+          "Risky commands wait for approval on a card that shows the exact command and the reason.",
+          "The branch is saved after every turn, so any change can be undone."
         ]
       }
     ],
@@ -450,8 +347,8 @@
     "year": "2026",
     "discipline": "Platform",
     "role": "Full Stack AI Engineer",
-    "problem": "A hospitality staffing agency fills open shifts by phone and message. Planners check who is qualified, who is free and who is allowed to work, and start again when someone cancels.",
-    "outcome": "Roepo finds suitable people for each open shift, offers them the work on WhatsApp and books the first one who accepts in the agency's planning system. Planners handle what it can't settle.",
+    "problem": "Staffing agencies fill open shifts by phone, and start again when someone cancels.",
+    "outcome": "Roepo finds suitable people for a shift, offers it to them on WhatsApp and books the first one who accepts.",
     "builtWith": "Laravel, PostgreSQL, pgvector, Next.js, TypeScript, WhatsApp",
     "accent": "#14493A",
     "plate": {
@@ -488,34 +385,31 @@
     "links": {},
     "case": [
       {
-        "heading": "Rules decide who can work",
+        "heading": "What I built",
         "body": [
-          "Role, availability, rest periods, certificates and client restrictions are checked by tested code. The language model reads and writes messages and has no say in who is eligible.",
-          "Anyone ruled out has a reason next to their name. Everyone else is ranked on factors the agency weighs itself, such as distance, reliability and experience with the client."
+          "Matching by role, availability, rest time and certificates. Everyone ruled out has a reason next to their name.",
+          "3 levels of automation, from suggestions only to full autopilot, with one button that pauses everything.",
+          "A planner dashboard in English, French and Arabic."
         ]
       },
       {
-        "heading": "Three levels of automation",
+        "heading": "In numbers",
         "body": [
-          "On Suggest, Roepo ranks people and the planner sends the offers. Ask first sends offers and waits for approval before booking. Autopilot books on its own within the agency's rules. One button pauses everything."
+          "1,100+ automated tests on the backend."
         ]
       },
       {
-        "heading": "Cancellations",
+        "heading": "Security",
         "body": [
-          "When someone cancels, Roepo looks for a replacement before releasing them from the shift. If it can't find one, the case goes to a planner with the history attached."
+          "Each agency's data is separated by default. A query that doesn't say which agency it is for fails instead of leaking.",
+          "Keys for the planning system and WhatsApp are stored encrypted.",
+          "The AI writes messages and has no say in who is allowed to work."
         ]
       },
       {
-        "heading": "Employees stay on WhatsApp",
+        "heading": "Status",
         "body": [
-          "There is no app to install. Offers arrive with Yes and No buttons, and people can send their availability in one line in their own words. The planner dashboard runs in English, French and Arabic, including right-to-left layout."
-        ]
-      },
-      {
-        "heading": "Where it stands",
-        "body": [
-          "Roepo runs locally with a demo agency and simulated planning, WhatsApp and payment services. The names and figures in these screens belong to that demo."
+          "Runs locally with a demo agency. The names and figures in the pictures are samples."
         ]
       }
     ],
@@ -527,8 +421,8 @@
     "year": "2026",
     "discipline": "Software",
     "role": "Full Stack AI Engineer",
-    "problem": "Small online shops answer the same few questions all day: where is my order, it arrived damaged, can I send this back. Cloud helpdesks can answer them, but they send customer data to someone else's servers and give the owner little control over refunds.",
-    "outcome": "Crewline is a Windows app that runs six AI agents on the shop's own computer. They answer chat and phone, look up real orders, refund small ones by the owner's rules and pass the rest to a person.",
+    "problem": "Small online shops answer the same questions all day. Cloud helpdesks can help, but they take customer data off the premises.",
+    "outcome": "Crewline is a Windows app with 6 AI agents that answer chat and phone, look up orders and refund small ones by the owner's rules.",
     "builtWith": "Electron, React, TypeScript, llama.cpp, whisper.cpp, Kokoro, SQLite",
     "accent": "#F0AE3C",
     "plate": {
@@ -559,34 +453,25 @@
     },
     "case": [
       {
-        "heading": "Six agents with separate jobs",
+        "heading": "What I built",
         "body": [
-          "Front desk works out what a message needs. Orders and returns, Tech support and Billing do the work. Researcher searches the shop's documents, and Reviewer checks every reply against its sources before it is sent."
+          "6 agents with separate jobs. One of them checks every reply against its sources before it is sent.",
+          "Refund rules the owner writes as plain steps and tests before switching on.",
+          "Voice and chat that run on the shop's own computer."
         ]
       },
       {
-        "heading": "Refund limits the owner writes",
+        "heading": "Security",
         "body": [
-          "Rules are built as plain steps, such as \"refund it by itself when the order is $300 or less\". The owner tests a flow on store data before switching it on.",
-          "Anything over the limit waits on one card with the order, the customer's words and the rule that stopped it."
+          "Customer messages stay on the shop's computer.",
+          "Refunds over the owner's limit wait for a person. In the demo store that limit is $300.",
+          "Every reply shows the passage it came from."
         ]
       },
       {
-        "heading": "Answers with sources",
+        "heading": "Status",
         "body": [
-          "Each reply cites the passage it came from. Opening it shows which agent did what and how long each step took."
-        ]
-      },
-      {
-        "heading": "Running the models locally",
-        "body": [
-          "llama.cpp runs the agents and the document search. whisper.cpp turns speech into text, and Kokoro provides the voice. Crewline picks a model size that fits the graphics card. Customer messages stay on the machine."
-        ]
-      },
-      {
-        "heading": "Where it stands",
-        "body": [
-          "The app is still in development. I designed it first as a working HTML prototype, then built the desktop version to match it screen by screen. Fernway, the e-bike shop in these screens, is a sample store."
+          "In development. The shop in the pictures is a sample store."
         ]
       }
     ],
@@ -598,8 +483,8 @@
     "year": "2026",
     "discipline": "Platform",
     "role": "Full Stack AI Engineer",
-    "problem": "A social media team plans in a spreadsheet, writes in a document, gets approval by email and publishes from several apps. When a post fails, they often hear about it from the client.",
-    "outcome": "Sociolo keeps planning, writing, approval, publishing and reporting in one workspace for nine networks. Posts are checked before they go out, and a failed one says why and offers the fix.",
+    "problem": "Social media teams plan in a spreadsheet, get approval by email and publish from several apps.",
+    "outcome": "Sociolo keeps planning, writing, approval, publishing and reporting in one workspace for 9 networks.",
     "builtWith": "Next.js, React, TypeScript, Go, AWS Lambda, DynamoDB",
     "accent": "#F6D33C",
     "plate": {
@@ -636,33 +521,24 @@
     "links": {},
     "case": [
       {
-        "heading": "One post, adapted to each network",
+        "heading": "What I built",
         "body": [
-          "The writer starts from a master version. Sociolo adapts it for each network in the brand's voice and shows a live preview of each one."
+          "One post adapted to each network, with a live preview of each version.",
+          "Checks for caption length, missing alt text and expired connections, each with a one-click fix.",
+          "A planner that turns a goal into a 30-day plan and drafts."
         ]
       },
       {
-        "heading": "Checks before publishing",
+        "heading": "Control",
         "body": [
-          "Caption length, missing alt text, expired connections and links that won't work on a given network are flagged while the post is being written. Each warning has a button next to it that fixes the problem."
+          "Clients approve by link, with no account needed.",
+          "The AI drafts, and a person accepts each stage before the next one starts."
         ]
       },
       {
-        "heading": "Client approval by link",
+        "heading": "Status",
         "body": [
-          "Clients open a link and approve or ask for changes, with no account needed. Each brand sets its own route, for example editor, then manager, then client."
-        ]
-      },
-      {
-        "heading": "Planning a month from one goal",
-        "body": [
-          "The campaign planner turns a goal into a brief, then a 30-day plan, then drafts. Each stage waits for a person to accept it."
-        ]
-      },
-      {
-        "heading": "Where it stands",
-        "body": [
-          "The interface is built and runs on demo data. The Go backend on AWS is written, with the two still to be connected. Studio North and its brands are made up for the demo."
+          "The interface runs on demo data. The Go backend is written and still has to be connected."
         ]
       }
     ],
@@ -674,8 +550,8 @@
     "year": "2026",
     "discipline": "Platform",
     "role": "Full Stack Engineer",
-    "problem": "Hiring a contractor usually means paying a deposit to someone you have just met. Contractors carry the opposite risk, doing the work and waiting for the money.",
-    "outcome": "Homeowners post a project and compare bids from checked contractors. The design holds the money with Stripe and releases it one milestone at a time, after the homeowner approves the work.",
+    "problem": "Homeowners pay deposits to contractors they have just met, and contractors do the work and wait for the money.",
+    "outcome": "Homeowners compare bids from checked contractors. The money is held and released one stage at a time, after the homeowner approves the work.",
     "builtWith": "Next.js, TypeScript, PostgreSQL, Drizzle ORM, Stripe, Tailwind CSS",
     "accent": "#1B4FD8",
     "plate": {
@@ -718,33 +594,26 @@
     },
     "case": [
       {
-        "heading": "Bidding rules",
+        "heading": "What I built",
         "body": [
-          "Bidding stays open for 21 days. A homeowner can set a private maximum, which contractors never see. Each contractor has a limit on how many bids they can make, and database locks stop two requests from slipping past it at the same moment."
+          "Accounts, projects and bidding on a real API and database.",
+          "Bidding that stays open for up to 21 days, with a private maximum contractors never see.",
+          "An admin console for licence checks, disputes and failed payouts."
         ]
       },
       {
-        "heading": "Contact details stay hidden",
+        "heading": "Security",
         "body": [
-          "Phone numbers and emails are masked until a project is awarded and funded. That protects people's privacy and keeps the payment inside the platform, where it is covered."
+          "Phone numbers, emails and links are removed from messages until a project is awarded and funded.",
+          "Sign-in locks for 15 minutes after 10 wrong passwords, and a code allows 5 tries.",
+          "Passwords and sessions are stored as hashes.",
+          "Two people can't accept different bids on one project, because the database locks it."
         ]
       },
       {
-        "heading": "Payment by milestone",
+        "heading": "Status",
         "body": [
-          "A project is split into stages, each with its own amount. Before approving one, the homeowner sees what will be paid out and what is still held. Extra work goes through a change order that both sides accept."
-        ]
-      },
-      {
-        "heading": "The operations console",
-        "body": [
-          "Staff check licences against official sources, settle disputes and read a ledger where entries are only ever added. The console is designed for the cases that go wrong: failed payouts, chargebacks and suspicious sign-ins."
-        ]
-      },
-      {
-        "heading": "Where it stands",
-        "body": [
-          "The project was called Bitorium before it was renamed. Accounts, projects and bidding run on a real API and database. Payments, messaging, disputes and the admin console are finished as screens, and their APIs come next. The amounts shown are sample data."
+          "Accounts and bidding work today. Payments and the admin console are finished as screens, with sample amounts."
         ]
       }
     ],
@@ -756,8 +625,8 @@
     "year": "2026",
     "discipline": "Platform",
     "role": "Full Stack Engineer",
-    "problem": "In Bangladesh, families who need blood post in Facebook groups from a hospital corridor and wait. The post reaches people with the wrong blood group, people far away, and sometimes people who ask for money.",
-    "outcome": "Bindu sends a request to compatible donors nearby, closest first, and widens the circle until someone agrees. It is written in Bangla from the start, and a request can be spoken.",
+    "problem": "In Bangladesh, families who need blood post on Facebook and wait. The post mostly reaches people who are far away or have the wrong blood group.",
+    "outcome": "Bindu alerts compatible donors nearby, closest first, and widens the circle until someone agrees. It works in Bangla, and a request can be spoken.",
     "builtWith": "React Native, Expo, NestJS, MySQL, Drizzle ORM, TypeScript",
     "accent": "#B3122B",
     "plate": {
@@ -786,35 +655,32 @@
     "links": {},
     "case": [
       {
-        "heading": "Alerts that widen in waves",
+        "heading": "What I built",
         "body": [
-          "The first alert goes to donors within 3 km, in the app. If nobody agrees, the circle grows to 10 km and adds SMS, then to 30 km with a phone call, and finally to 60 km.",
-          "Only donors with a compatible blood group who are due to give again are contacted. The rest period is 90 days for men and 120 for women."
+          "Alerts that grow from 3 to 10, 30 and 60 km, by app, SMS and phone call.",
+          "Voice requests in Bangla that fill in the blood group, bags, hospital and time.",
+          "Donor circles for patients who need blood every few weeks."
         ]
       },
       {
-        "heading": "Asking for blood by voice",
+        "heading": "In numbers",
         "body": [
-          "Someone can say \"two bags of O positive for my mother at Dhaka Medical tomorrow morning\" in Bangla, and the form fills in the group, bags, hospital and time."
+          "130+ API endpoints and 230+ automated tests.",
+          "Donors are contacted only after their rest period: 90 days for men, 120 for women."
         ]
       },
       {
-        "heading": "Checking the donation at the bedside",
+        "heading": "Security",
         "body": [
-          "The donor shows a six-digit code or a QR code, and the family confirms it. The donation is added to the donor's passport, which also works out the next date they can give.",
+          "A 6-digit code confirms each donation at the bedside.",
+          "Donors who come from a shared link confirm a code before they see the family's phone number. Wrong guesses are limited.",
           "Messages that ask for money are flagged. Donors are never paid."
         ]
       },
       {
-        "heading": "Patients who need blood every few weeks",
+        "heading": "Status",
         "body": [
-          "People with thalassemia need blood again and again. A circle is a small group of donors who take turns for one patient. Rh-negative donors have a separate network, because there are few of them."
-        ]
-      },
-      {
-        "heading": "Where it stands",
-        "body": [
-          "The app and its API are built and not yet in the app stores. Payments for wider alerts run in test mode. The people in these screens are demo accounts."
+          "Built and not yet in the app stores. The people in the pictures are demo accounts."
         ]
       }
     ],
@@ -826,8 +692,8 @@
     "year": "2026",
     "discipline": "Landing page",
     "role": "Frontend Engineer",
-    "problem": "A page that says \"our QR codes scan\" asks the visitor to take it on trust.",
-    "outcome": "The Qrezy site lets visitors try it. They can write a prompt, get four designs and see one of them fail the scan check.",
+    "problem": "A page that says \"our QR codes scan\" asks visitors to take it on trust.",
+    "outcome": "The Qrezy site lets visitors try it: write a prompt, get 4 designs and watch one fail the scan check.",
     "builtWith": "Next.js, React, TypeScript, Tailwind CSS, Lenis",
     "accent": "#3B2EFF",
     "plate": {
@@ -866,28 +732,17 @@
     },
     "case": [
       {
-        "heading": "A demo in the page",
+        "heading": "What I built",
         "body": [
-          "The AI Studio section takes a prompt and returns four codes with scores. One of them fails on contrast and shows the reason, which explains the product faster than a paragraph could.",
-          "The page reads the codes with a real decoder in the browser."
+          "A working demo that reads the codes with a real decoder in the browser.",
+          "A side-by-side of static and dynamic codes that says which one to print.",
+          "Motion that runs only on screen and stops for visitors who ask for less of it."
         ]
       },
       {
-        "heading": "Static and dynamic codes",
+        "heading": "Status",
         "body": [
-          "Most people don't know there are two kinds of QR code. The page puts them side by side and says which one to print."
-        ]
-      },
-      {
-        "heading": "Motion",
-        "body": [
-          "Sections reveal on scroll, and the product demos only run while they are on screen. Visitors who ask for reduced motion get the finished state straight away."
-        ]
-      },
-      {
-        "heading": "Where it stands",
-        "body": [
-          "The site is live in demo mode. Qrezy is a concept product, so the customer names, testimonials and scan figures on the page are placeholders."
+          "Live in demo mode. Customer names and figures are placeholders."
         ]
       }
     ],
@@ -900,7 +755,7 @@
     "discipline": "Landing page",
     "role": "Frontend Engineer",
     "problem": "Git worktrees are hard to explain, and developers close pages that read like advertising.",
-    "outcome": "The Eizen site explains parallel agents with working diagrams. Three branches leave main, one stops at a conflict and two merge.",
+    "outcome": "The Eizen site explains parallel agents with diagrams that run. Three branches leave main, one stops at a conflict and two merge.",
     "builtWith": "Next.js, React, TypeScript, CSS",
     "accent": "#F0A53A",
     "plate": {
@@ -939,21 +794,12 @@
     },
     "case": [
       {
-        "heading": "Diagrams that run",
+        "heading": "What I built",
         "body": [
-          "Each explainer plays through the real steps, holds, then starts again. Visitors can press the buttons themselves in one section and watch a lane being created and merged. Without scripts, or with reduced motion on, every explainer shows its final state."
-        ]
-      },
-      {
-        "heading": "The look",
-        "body": [
-          "The name comes from eigenvector, a direction that stays fixed while everything around it is stretched. That led to star-trail photographs, an old-style serif and a near-black page. The photographs are from NOIRLab and ESO and are credited on the site."
-        ]
-      },
-      {
-        "heading": "A page for each feature",
-        "body": [
-          "Lanes, the browser, memory, automation and meetings each have their own page, along with pages on teams and security. They can be found in search on their own, and there is an llms.txt file for AI assistants."
+          "Explainers that play the real steps, with one section visitors can operate themselves.",
+          "A page for each feature, so each can be found in search.",
+          "An llms.txt file, so AI assistants can read the site.",
+          "Full content without scripts or motion."
         ]
       }
     ],
@@ -965,7 +811,7 @@
     "year": "2026",
     "discipline": "Landing page",
     "role": "Frontend Engineer",
-    "problem": "Shop owners have seen plenty of AI chatbots and worry about handing one their refunds.",
+    "problem": "Shop owners have seen plenty of chatbots and worry about handing one their refunds.",
     "outcome": "The Crewline site starts from the owner's inbox, then shows what the agents may do alone and what waits for a person.",
     "builtWith": "Next.js, React, TypeScript, CSS",
     "accent": "#F0AE3C",
@@ -1005,27 +851,11 @@
     },
     "case": [
       {
-        "heading": "The questions come first",
+        "heading": "What I built",
         "body": [
-          "After the opening, the page lists the questions shops get every day. The product comes later, once the reader has recognised their own inbox."
-        ]
-      },
-      {
-        "heading": "The switchboard",
-        "body": [
-          "Crewline connects calls and messages to the right agent, so the site borrows from telephone exchanges. It has archive film in the opening, and a red cord that runs down the page."
-        ]
-      },
-      {
-        "heading": "Small working parts",
-        "body": [
-          "Approvals, photo checks, routing and the refund limit each have a small live version built from the same test store as the app. Each one links to a page with the details."
-        ]
-      },
-      {
-        "heading": "Privacy in plain words",
-        "body": [
-          "One section says what stays on the computer and what gets downloaded. Setup, comparison and questions have their own pages."
+          "Small live versions of approvals, photo checks, routing and the refund limit.",
+          "A telephone-exchange theme, with a red cord that runs down the page.",
+          "A plain section on what stays on the computer and what gets downloaded."
         ]
       }
     ],
@@ -1037,7 +867,7 @@
     "year": "2026",
     "discipline": "Landing page",
     "role": "Frontend Engineer",
-    "problem": "Social media tools tend to sell with long feature lists, and the lists look alike.",
+    "problem": "Social media tools sell with long feature lists, and the lists look alike.",
     "outcome": "The Sociolo site follows one post from idea to result, with the real product on screen at each step.",
     "builtWith": "Next.js, React, TypeScript, Tailwind CSS, Motion",
     "accent": "#F6D33C",
@@ -1075,27 +905,11 @@
     "links": {},
     "case": [
       {
-        "heading": "Five steps on one screen",
+        "heading": "What I built",
         "body": [
-          "Create, adapt, approve, publish and measure share one sticky section. The text moves while the product window stays in place and changes, so the reader watches the same post travel through the app."
-        ]
-      },
-      {
-        "heading": "Real screens",
-        "body": [
-          "Every picture of the product is a capture of the app running on its demo data."
-        ]
-      },
-      {
-        "heading": "Limits stated openly",
-        "body": [
-          "The page says that the AI never publishes a post without a person approving it. Where quotes appear, they are labelled as samples."
-        ]
-      },
-      {
-        "heading": "More than one page",
-        "body": [
-          "Features, solutions by team, pricing, help and a blog have their own pages and metadata, so each can answer a different search."
+          "5 steps in one sticky section. The text moves while the product window changes.",
+          "Product pictures captured from the running app.",
+          "Separate pages for features, teams, pricing, help and a blog, each with its own metadata."
         ]
       }
     ],
@@ -1107,8 +921,8 @@
     "year": "2026",
     "discipline": "Landing page",
     "role": "Full Stack Engineer",
-    "problem": "PromoHive Venture is a software company in Dhaka. Its client write-ups only go up once the clients approve them, so the site needed another way to show what the team can do.",
-    "outcome": "The site shows what the team can do with five free tools that run in the browser, and explains how a project goes from a one-page brief to a release.",
+    "problem": "PromoHive needed to show what the team can do before its clients had approved any write-ups.",
+    "outcome": "The site proves it with 5 free tools that run in the browser, and explains how a project goes from brief to release.",
     "builtWith": "Next.js, React, TypeScript, Tailwind CSS, Neon Postgres",
     "accent": "#FFAE2B",
     "plate": {
@@ -1147,27 +961,18 @@
     },
     "case": [
       {
-        "heading": "Free tools as the portfolio",
+        "heading": "What I built",
         "body": [
-          "An uptime calculator, a cron explainer, a palette extractor, a UTM builder and an ad copy checker are free to use. Two of them have write-ups with the brief and the build, and those are the first case studies."
+          "5 free tools: uptime, cron, colour palette, UTM links and ad copy.",
+          "An admin for the team, work and tools. Publishing refreshes only the pages that changed.",
+          "Dialogs that become bottom sheets on phones and can be dragged away."
         ]
       },
       {
-        "heading": "Edited from an admin, served as static pages",
+        "heading": "Speed and search",
         "body": [
-          "Names, team, work and tools come from a database behind an admin. Pages are still prerendered. Publishing in the admin refreshes only what changed, with no new build."
-        ]
-      },
-      {
-        "heading": "Search engines and AI assistants",
-        "body": [
-          "Every page has its own title, description and share image, generated at build time. Services and articles also exist as Markdown, and llms.txt gives AI assistants a map of the site."
-        ]
-      },
-      {
-        "heading": "Built for phones first",
-        "body": [
-          "Dialogs are bottom sheets on a phone and can be dragged away. Search opens from the keyboard on a desktop. The build fails if a page stops being fully static."
+          "Every page is static, and the build fails if one stops being static.",
+          "Every page has its own title, description and share image. AI assistants get a Markdown version."
         ]
       }
     ],
@@ -1179,7 +984,7 @@
     "year": "2026",
     "discipline": "Landing page",
     "role": "Frontend Engineer",
-    "problem": "A marketplace has two audiences. Homeowners worry about being cheated, and contractors worry about not being paid.",
+    "problem": "Homeowners worry about being cheated, and contractors worry about not being paid.",
     "outcome": "One page speaks to both by following the money, from the first bid to the last released payment.",
     "builtWith": "Next.js, React, TypeScript, Tailwind CSS",
     "accent": "#1B4FD8",
@@ -1211,27 +1016,17 @@
     },
     "case": [
       {
-        "heading": "A bid you can read",
+        "heading": "What I built",
         "body": [
-          "The opening shows a sample kitchen project with real-looking bids and the amount held in protection. A visitor sees how it works before reading the text."
+          "A sample kitchen project with bids and the amount held, visible before any reading.",
+          "4 steps: post, compare, fund and approve.",
+          "Contractor checks, held payments and dispute review in one section, because both sides ask about them."
         ]
       },
       {
-        "heading": "Four steps",
+        "heading": "Status",
         "body": [
-          "Post, compare, fund and approve each get a photo and a small piece of the interface. The step about funding says who holds the money and when it moves."
-        ]
-      },
-      {
-        "heading": "Safety for both sides",
-        "body": [
-          "Checks on contractors, held payments and dispute review sit together in one section, because each side asks about them. Pricing, permits and the payment process have their own pages."
-        ]
-      },
-      {
-        "heading": "Where it stands",
-        "body": [
-          "The site is live. The testimonials on it are placeholder copy until the marketplace has members."
+          "Live. Testimonials are placeholders until the marketplace has members."
         ]
       }
     ],
@@ -1243,8 +1038,8 @@
     "year": "2026",
     "discipline": "Landing page",
     "role": "Frontend Engineer",
-    "problem": "Someone who lands here may be looking for blood right now, or may be deciding whether to become a donor. Both need an answer quickly, in Bangla.",
-    "outcome": "The Bindu site shows how a request spreads from the hospital bed outwards, and tells donors exactly when they can give.",
+    "problem": "Visitors may need blood right now or may be deciding whether to donate. Both need an answer quickly, in Bangla.",
+    "outcome": "The Bindu site shows how a request spreads from the hospital bed, and tells donors when they can give.",
     "builtWith": "Next.js, React, TypeScript, Tailwind CSS, Motion",
     "accent": "#FF5B72",
     "plate": {
@@ -1281,27 +1076,17 @@
     "links": {},
     "case": [
       {
-        "heading": "One request, drawn as a map",
+        "heading": "What I built",
         "body": [
-          "As the reader scrolls, rings grow from the bed to 3, 10, 30 and 60 km. Each ring shows how donors are reached at that distance, next to the screen they would see on the phone."
+          "A map that grows from 3 to 60 km as the reader scrolls.",
+          "Bangla first and English second, each with its own address for search engines.",
+          "A blood group checker that shows who can give to whom."
         ]
       },
       {
-        "heading": "Bangla first, English second",
+        "heading": "Status",
         "body": [
-          "Bangla is the main version, and the English pages follow the same structure. Each language has its own address, and search engines are told which is which."
-        ]
-      },
-      {
-        "heading": "A blood group checker",
-        "body": [
-          "Visitors pick a group and see who can give to whom. It uses the general rule for red cells, and the page says that the hospital makes the final call."
-        ]
-      },
-      {
-        "heading": "Where it stands",
-        "body": [
-          "The app isn't in the stores yet, so the site collects email addresses for the launch. The stories on the page are examples and say so."
+          "The site collects emails for the launch. The stories are examples and say so."
         ]
       }
     ],
@@ -1347,27 +1132,17 @@
     "links": {},
     "case": [
       {
-        "heading": "The offer itself",
+        "heading": "What I built",
         "body": [
-          "The opening shows a WhatsApp offer, the answer and the booking that follows, above three shift cards in different states. That covers most of the product in one screen."
+          "A WhatsApp offer, the answer and the booking on the first screen.",
+          "Separate sections for planners and for employees.",
+          "Structured data for the product, pricing, questions and video chapters."
         ]
       },
       {
-        "heading": "Two readers",
+        "heading": "Status",
         "body": [
-          "Planners get a tour of the workspace and the three automation levels. Employees get their own section, which shows how an offer looks on their phone and how to cancel."
-        ]
-      },
-      {
-        "heading": "Figures with a source",
-        "body": [
-          "The monthly figures come from the demo agency, and the page says that next to them. The site has no customer logos or quotes, because there are none yet."
-        ]
-      },
-      {
-        "heading": "Structure for search",
-        "body": [
-          "Features, pricing, questions and articles have their own pages. The structured data covers the product, its pricing, the questions and the chapters of the walkthrough video."
+          "Figures come from the demo agency, and the page says so."
         ]
       }
     ],
@@ -1379,8 +1154,8 @@
     "year": "2024",
     "discipline": "Storefront",
     "role": "Full Stack Developer",
-    "problem": "Fresh-food delivery in Vietnam charged every order its own courier, so two neighbours ordering an hour apart paid twice for one trip.",
-    "outcome": "Orders placed inside a shared radius now split a single delivery fee, and the storefront holds cart and checkout state through the whole buying flow.",
+    "problem": "A fresh-food store in Vietnam charged every order its own courier, so two neighbours paid twice for one trip.",
+    "outcome": "Orders near each other now split one delivery fee, and the cart survives a dropped connection.",
     "builtWith": "React, Node.js, Redux, Tailwind CSS",
     "accent": "#f59e0b",
     "plate": {
@@ -1391,30 +1166,18 @@
     "links": {},
     "case": [
       {
-        "heading": "Why people left at checkout",
+        "heading": "Results",
         "body": [
-          "Customers filled a basket, reached the last step, saw a delivery fee that was out of proportion to the food, and closed the tab.",
-          "The courier was often going to that street anyway, and the customer only needed a share of the trip. So I treated shipping as the main feature of the store and worked outwards from there."
+          "Checkout completion went up by 25%.",
+          "Load time went down by 35%."
         ]
       },
       {
-        "heading": "Sharing one delivery fee",
+        "heading": "What I built",
         "body": [
-          "The shipping engine looks at where an order is going and groups it with others inside the same radius. One delivery cost is split across the group. Distance still counts, so the fee stays fair to the courier and to the business.",
-          "A busy street became a cheaper street, and customers had a reason to mention the shop to the family next door."
-        ]
-      },
-      {
-        "heading": "Built for mid-range phones",
-        "body": [
-          "Much of the buying happens on mid-range phones over patchy mobile data. The store had to load quickly and never lose the cart.",
-          "Cart and checkout state live in one store that lasts through the whole buying flow. If the connection drops between choosing and paying, the basket is still there when it returns. I also cut down what each page fetched, so the first screen arrives sooner."
-        ]
-      },
-      {
-        "heading": "What changed",
-        "body": [
-          "With shared delivery in place, checkout completion improved by 25 percent. Load time came down by 35 percent."
+          "A shipping engine that groups nearby orders and splits the fee by distance.",
+          "A cart that is still there when a phone loses signal during checkout.",
+          "Lighter pages for mid-range phones on mobile data."
         ]
       }
     ],
@@ -1426,8 +1189,8 @@
     "year": "2023",
     "discipline": "Search",
     "role": "Full Stack Developer",
-    "problem": "Tenants had to create an account before they could find out whether anything was listed near them at all.",
-    "outcome": "Rental search now runs straight from the browser's location with no sign-in, and latency came down 40%.",
+    "problem": "Tenants had to create an account before they could find out whether anything was listed near them.",
+    "outcome": "Rental search now starts from the visitor's location, with no sign-up.",
     "builtWith": "Next.js, Tailwind CSS, NextUI, SWR",
     "accent": "#10b981",
     "plate": {
@@ -1438,29 +1201,18 @@
     "links": {},
     "case": [
       {
-        "heading": "The sign-up form came first",
+        "heading": "Results",
         "body": [
-          "Someone looking for a place to rent wants to know what is nearby. The original site answered with a registration form, which turned away everyone who wasn't sure yet."
+          "10,000+ people have used it to find homes near them.",
+          "Search latency came down by 40%."
         ]
       },
       {
-        "heading": "Search from the browser's location",
+        "heading": "What I built",
         "body": [
-          "A visitor now sees what is nearby, then widens or narrows the radius until the results fit the commute they can live with. An account matters later, once there is something worth saving.",
-          "Without a session there is nothing to prepare in advance, so the very first search by a stranger has to be quick."
-        ]
-      },
-      {
-        "heading": "Where the 40 percent came from",
-        "body": [
-          "Measuring the exact distance to every listing is expensive. The query first draws a simple box around the visitor and ignores everything outside it, then sorts only what is left by distance.",
-          "The response changed too. It now carries only the fields a result card shows, where it used to send the whole listing. Results already fetched are kept and refreshed in the background, so going back to a previous search feels instant."
-        ]
-      },
-      {
-        "heading": "The result",
-        "body": [
-          "The platform went on to help more than 10,000 users find homes within a radius they chose. We gave up a steady stream of half-interested sign-ups to get there."
+          "Search by radius from the browser's location.",
+          "A query that rules out far-away listings first and measures only the rest.",
+          "Smaller responses with just the fields a result card shows."
         ]
       }
     ],
@@ -1472,8 +1224,8 @@
     "year": "2023",
     "discipline": "Landing page",
     "role": "Frontend Developer",
-    "problem": "A landing page that broke across browsers and collapsed below tablet width.",
-    "outcome": "A clean, fully responsive rebuild in plain HTML and CSS that the client's own team can maintain without a build step.",
+    "problem": "The old landing page looked different in each browser and fell apart below tablet width.",
+    "outcome": "A responsive rebuild in plain HTML and CSS that the client's own team can edit.",
     "builtWith": "HTML, CSS, Bootstrap",
     "accent": "#8b5cf6",
     "plate": {
@@ -1499,28 +1251,11 @@
     },
     "case": [
       {
-        "heading": "The page only worked on one screen size",
+        "heading": "What I built",
         "body": [
-          "It looked different from browser to browser, and below tablet width the layout fell apart. Visitors on a phone met the broken version first."
-        ]
-      },
-      {
-        "heading": "Why plain HTML and CSS",
-        "body": [
-          "I could have rebuilt it in React. The client had no front-end team and no wish to run a toolchain, so every small copy change would have become a ticket for someone else.",
-          "I used plain HTML and CSS with Bootstrap for the grid. Anyone on their team who can edit a text file can change a headline."
-        ]
-      },
-      {
-        "heading": "Rebuilt from the small screen up",
-        "body": [
-          "I started at the narrowest screen and let the layout gain columns as space allowed. No section depends on a fixed width, so nothing falls off the side of a phone. Then I checked it in the browsers where the old page had failed and fixed the differences at the source."
-        ]
-      },
-      {
-        "heading": "Who looks after it now",
-        "body": [
-          "This is the smallest project here. I still ask the same question before choosing technology: who will maintain this when I am gone? Here it was a team with a text editor."
+          "A layout that starts from the smallest phone and adds columns as space allows.",
+          "Fixes checked in the browsers where the old page had failed.",
+          "No build step, so changing a headline takes a text editor."
         ]
       }
     ],

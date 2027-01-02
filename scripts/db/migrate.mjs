@@ -164,6 +164,8 @@ async function run() {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
   `;
+  await sql`ALTER TABLE reviews ADD COLUMN IF NOT EXISTS company TEXT NOT NULL DEFAULT ''`;
+  await sql`ALTER TABLE reviews ADD COLUMN IF NOT EXISTS photo TEXT NOT NULL DEFAULT ''`;
 
   await sql`
     CREATE TABLE IF NOT EXISTS messages (
@@ -296,6 +298,18 @@ async function run() {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
   `;
+
+  // CVs made in the dashboard (shape: lib/resume/cv.ts). The live one is shown on /resume.
+  await sql`
+    CREATE TABLE IF NOT EXISTS cvs (
+      id SERIAL PRIMARY KEY,
+      name TEXT NOT NULL,
+      data JSONB NOT NULL,
+      is_live BOOLEAN NOT NULL DEFAULT FALSE,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `;
+  await sql`CREATE UNIQUE INDEX IF NOT EXISTS idx_cvs_one_live ON cvs (is_live) WHERE is_live;`;
 
   console.log("Database migration complete.");
 }

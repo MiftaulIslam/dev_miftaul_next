@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import {
   BookOpenText,
   ExternalLink,
+  FileText,
   Film,
   Layers,
   LayoutDashboard,
@@ -43,6 +44,7 @@ const NAV: { heading: string; items: NavItem[] }[] = [
       { href: "/dashboard/projects", label: "Projects", icon: Film },
       { href: "/dashboard/skills", label: "Skills", icon: Layers },
       { href: "/dashboard/experience", label: "Experience", icon: Wrench },
+      { href: "/dashboard/cv", label: "CV editor", icon: FileText },
       { href: "/dashboard/blog", label: "Blog", icon: BookOpenText },
     ],
   },
@@ -195,7 +197,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         </header>
 
         <main className="min-h-0 flex-1 overflow-y-auto [&::-webkit-scrollbar-thumb]:bg-dash-border-strong [&::-webkit-scrollbar-track]:bg-transparent">
-          <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8">{children}</div>
+          <div className={cn("mx-auto w-full px-4 py-6 sm:px-6", pathname === "/dashboard/cv" ? "max-w-[1700px]" : "max-w-6xl lg:px-10 lg:py-8")}>{children}</div>
         </main>
       </div>
     </div>

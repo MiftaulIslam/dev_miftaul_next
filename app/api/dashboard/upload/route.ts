@@ -22,7 +22,8 @@ import { requireDashboardAuth } from "@/lib/dashboard/api-auth";
  * bug this route exists to fix.
  */
 
-const MAX_BYTES = 5 * 1024 * 1024;
+/** Vercel rejects request bodies over 4.5MB before this route runs. The same limit is in `uploadAsset`. */
+const MAX_BYTES = 4 * 1024 * 1024;
 const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"]);
 
 /** Extension is derived from the MIME type, which is checked; the filename is not. */
@@ -50,7 +51,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No file uploaded." }, { status: 400 });
   }
   if (file.size > MAX_BYTES) {
-    return NextResponse.json({ error: "File too large (max 5MB)." }, { status: 400 });
+    return NextResponse.json({ error: "File too large (max 4MB)." }, { status: 400 });
   }
   if (!ALLOWED.has(file.type)) {
     return NextResponse.json({ error: "Unsupported image type." }, { status: 400 });

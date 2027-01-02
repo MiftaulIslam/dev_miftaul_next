@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, X, ZoomIn, ZoomOut } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 
@@ -10,30 +10,45 @@ type Slide = { image: string; caption: string; focus?: string };
 
 const SECONDS = 5;
 
-/** Project pictures: arrows, swipe, thumbnails, and a change every few seconds until the reader takes over. */
+/** Project pictures: arrows, swipe, thumbnails, and a change every few seconds until the reader takes over.
+ * A click opens the picture full screen: a dialog on a computer, a sheet from the bottom on a phone. */
 export default function Carousel({ name, slides, preload }: { name: string; slides: Slide[]; preload: boolean }) {
   const [index, setIndex] = useState(0);
   // The furthest picture needed so far, so the rest are not downloaded up front.
   const [reach, setReach] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [held, setHeld] = useState(false);
-  const [touch, setTouch] = useState(0);
+  const [touch, setTouch] = useState({ x: 0, y: 0 });
+  const box = useRef<HTMLDialogElement>(null);
+  // Also true while the sheet slides out, so the picture does not vanish first.
+  const [opened, setOpened] = useState(false);
+  const [full, setFull] = useState(false);
+  const [zoom, setZoom] = useState(false);
   const many = slides.length > 1;
 
   const show = (next: number) => {
     const target = (next + slides.length) % slides.length;
     setIndex(target);
+    setZoom(false);
     setReach((current) => Math.max(current, target + 1));
   };
 
   useEffect(() => {
-    if (!many || !playing || held || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!many || !playing || held || full || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setTimeout(() => {
       setIndex((index + 1) % slides.length);
       setReach((current) => Math.max(current, index + 2));
     }, SECONDS * 1000);
     return () => clearTimeout(timer);
-  }, [many, playing, held, index, slides.length]);
+  }, [many, playing, held, full, index, slides.length]);
+
+  const swipe = {
+    onTouchStart: (event: React.TouchEvent) => setTouch({ x: event.touches[0].clientX, y: event.touches[0].clientY }),
+    onTouchEnd: (event: React.TouchEvent) => {
+      const moved = event.changedTouches[0].clientX - touch.x;
+      if (many && Math.abs(moved) > 40) show(index + (moved < 0 ? 1 : -1));
+    },
+  };
 
   const arrow = "absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-line bg-page/85 text-ink backdrop-blur transition-colors hover:bg-accent hover:text-page";
 
@@ -53,11 +68,7 @@ export default function Carousel({ name, slides, preload }: { name: string; slid
     >
       <div
         className="relative aspect-[1.7] touch-pan-y overflow-hidden rounded-xl border border-line bg-card"
-        onTouchStart={(event) => setTouch(event.touches[0].clientX)}
-        onTouchEnd={(event) => {
-          const moved = event.changedTouches[0].clientX - touch;
-          if (many && Math.abs(moved) > 40) show(index + (moved < 0 ? 1 : -1));
-        }}
+        {...swipe}
       >
         {slides.slice(0, reach + 1).map((slide, i) => (
           <Image
@@ -73,6 +84,22 @@ export default function Carousel({ name, slides, preload }: { name: string; slid
             style={{ objectPosition: slide.focus ?? "50% 0%" }}
           />
         ))}
+        <button
+          type="button"
+          aria-label="Open this picture full screen"
+          aria-haspopup="dialog"
+          onClick={() => {
+            setOpened(true);
+            setFull(true);
+            setZoom(false);
+            box.current?.showModal();
+          }}
+          className="group/open absolute inset-0 cursor-zoom-in rounded-xl focus-visible:-outline-offset-4"
+        >
+          <span aria-hidden className="absolute bottom-3 right-3 grid size-9 place-items-center rounded-full border border-line bg-page/85 text-ink backdrop-blur transition-colors group-hover/open:bg-accent group-hover/open:text-page">
+            <Maximize2 className="size-4" />
+          </span>
+        </button>
         {many ? (
           <>
             <button type="button" aria-label="Previous picture" onClick={() => show(index - 1)} className={cn(arrow, "left-3")}>
@@ -118,6 +145,87 @@ export default function Carousel({ name, slides, preload }: { name: string; slid
       <p aria-live={playing ? "off" : "polite"} className={cn("mt-2 text-center text-sm leading-relaxed text-ink-3", many && "min-h-[2lh]")}>
         {slides[index].caption}
       </p>
+
+      <dialog
+        ref={box}
+        aria-label={`${name} pictures, full screen`}
+        className="lightbox"
+        onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
+        onClose={() => setFull(false)}
+        onTransitionEnd={(event) => event.target === event.currentTarget && !event.currentTarget.open && setOpened(false)}
+      >
+        {opened ? (
+          <div
+            className="flex h-full flex-col"
+            onTouchStart={swipe.onTouchStart}
+            onTouchEnd={(event) => {
+              if (zoom) return;
+              // Down closes the sheet, sideways changes the picture.
+              const down = event.changedTouches[0].clientY - touch.y;
+              if (down > 80 && down > Math.abs(event.changedTouches[0].clientX - touch.x)) box.current?.close();
+              else swipe.onTouchEnd(event);
+            }}
+          >
+            <span aria-hidden className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-ink-3/50 md:hidden" />
+            <div className="flex items-center gap-1 py-1 pl-5 pr-2 md:py-3 md:pr-4">
+              <p className="mr-auto text-sm font-semibold tabular-nums text-ink-2">{index + 1} / {slides.length}</p>
+              <button
+                type="button"
+                aria-label={zoom ? "Zoom out" : "Zoom in"}
+                onClick={() => setZoom(!zoom)}
+                className="grid size-11 place-items-center rounded-xl text-ink transition-colors hover:bg-accent/12 hover:text-accent md:hidden"
+              >
+                {zoom ? <ZoomOut className="size-5" aria-hidden /> : <ZoomIn className="size-5" aria-hidden />}
+              </button>
+              <button
+                type="button"
+                aria-label="Close picture"
+                onClick={() => box.current?.close()}
+                className="grid size-11 place-items-center rounded-xl text-ink transition-colors hover:bg-accent/12 hover:text-accent"
+              >
+                <X className="size-5" aria-hidden />
+              </button>
+            </div>
+            <div className="relative md:min-h-0 md:flex-1">
+              <div className={cn("overscroll-contain md:h-full", zoom ? "h-[62dvh] overflow-x-auto" : "aspect-[1.6] md:aspect-auto")}>
+                <div className={cn("relative h-full", zoom && "w-[calc(62dvh*1.6)] md:w-auto")}>
+                  <Image
+                    key={slides[index].image}
+                    src={slides[index].image}
+                    alt={slides[index].caption || `${name} screenshot`}
+                    fill
+                    sizes="(min-width: 768px) 100vw, 250vw"
+                    className="object-contain md:px-20"
+                  />
+                </div>
+              </div>
+              {many ? (
+                <>
+                  <button type="button" aria-label="Previous picture, full screen" onClick={() => show(index - 1)} className={cn(arrow, "left-5 max-md:hidden")}>
+                    <ChevronLeft className="size-5" aria-hidden />
+                  </button>
+                  <button type="button" aria-label="Next picture, full screen" onClick={() => show(index + 1)} className={cn(arrow, "right-5 max-md:hidden")}>
+                    <ChevronRight className="size-5" aria-hidden />
+                  </button>
+                </>
+              ) : null}
+            </div>
+            <div className="flex items-center gap-2 px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 md:justify-center md:pb-5">
+              {many ? (
+                <button type="button" aria-label="Previous picture, full screen" onClick={() => show(index - 1)} className="grid size-11 shrink-0 place-items-center rounded-full border border-line md:hidden">
+                  <ChevronLeft className="size-5" aria-hidden />
+                </button>
+              ) : null}
+              <p aria-live="polite" className="grow text-center text-sm leading-relaxed text-ink-2 md:grow-0 md:text-base">{slides[index].caption}</p>
+              {many ? (
+                <button type="button" aria-label="Next picture, full screen" onClick={() => show(index + 1)} className="grid size-11 shrink-0 place-items-center rounded-full border border-line md:hidden">
+                  <ChevronRight className="size-5" aria-hidden />
+                </button>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+      </dialog>
     </div>
   );
 }

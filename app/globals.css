@@ -73,7 +73,7 @@ html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }
-html:has(.drawer[open]) { overflow: hidden; }
+html:has(.drawer[open], .lightbox[open]) { overflow: hidden; }
 html[data-theme="light"] { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
 body {
@@ -317,6 +317,33 @@ body {
     .drawer[open]::backdrop { opacity: 0; }
   }
 
+  /* One picture: fills the window on a computer, rises from the bottom on a phone. */
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: fit-content;
+    max-height: 96dvh;
+    margin: auto 0 0;
+    border-top: 1px solid var(--line);
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: var(--page);
+    color: var(--ink);
+    translate: 0 100%;
+    transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s, display 0.4s allow-discrete, overlay 0.4s allow-discrete;
+  }
+  .lightbox[open] { translate: 0 0; }
+  .lightbox::backdrop { background: rgb(8 12 18 / 0.7); opacity: 0; transition: opacity 0.4s, display 0.4s allow-discrete, overlay 0.4s allow-discrete; }
+  .lightbox[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .lightbox[open] { translate: 0 100%; }
+    .lightbox[open]::backdrop { opacity: 0; }
+  }
+  @media (min-width: 48rem) {
+    .lightbox { height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; translate: 0 0; opacity: 0; }
+    .lightbox[open] { opacity: 1; }
+    @starting-style { .lightbox[open] { translate: 0 0; opacity: 0; } }
+  }
+
   /* Endless row. The second copy is hidden from assistive tech in the markup. */
   .marquee {
     overflow: hidden;
@@ -380,8 +407,8 @@ body {
   .nav-item, .dock, #site-menu, .nav-slide::before, .card-lift, .drawer { transition: none; }
   .card-lift:hover { translate: none; }
   .marquee-track { animation: none; width: auto; }
-  .marquee-track > * { flex-wrap: wrap; }
-  .marquee-track > [aria-hidden] { display: none; }
+  .marquee-track > * { flex-wrap: wrap; row-gap: 1rem; }
+  .marquee-track > [aria-hidden], .marquee-track > * > [aria-hidden] { display: none; }
 }
 
 /* Navbar links sit in the header at the top of the page, then the dock springs up. */

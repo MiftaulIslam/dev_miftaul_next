@@ -43,7 +43,7 @@ export type SiteContent = {
   projects: Heading;
   services: Heading & { offerings: Offering[] };
   faq: Title & { questions: Question[] };
-  recommendations: Title & { visible: boolean };
+  recommendations: Title;
   contact: Heading & { openTo: string[] };
   offline: Title & { image: string; caption1: string; caption2: string; entries: IconItem[] };
   content: Gallery;
@@ -149,7 +149,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         title: "LLM Engineering",
         image: "/services/llm-engineering.webp",
         text: "Language model features that answer from your own data, with code checking what the model returns.",
-        details: "In CreBrains the model reads offering memorandums and rent rolls into a strict schema, and a calculation engine with no AI in it does the arithmetic. I build most LLM features with that split. A model is good at finding a figure in a long document and unreliable at adding it up.",
+        details: "A model is good at finding a figure in a long document and unreliable at adding it up. I let it read and write, and I keep sums, prices and permissions in ordinary code. CreBrains, Crewline and DevJobsNetwork all have language model features I worked on.",
         points: [
           "Document extraction into a strict schema",
           "Search over your documents, with the source cited",
@@ -159,7 +159,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         sections: [
           {
             title: "Checking what the model returns",
-            text: "Each product needs its own check. CreBrains recalculates net operating income and shows a warning when the model's figure doesn't match. Qrezy renders every AI design and decodes it the way a phone would, and a design that fails can't be saved.",
+            text: "Each product needs its own check. In Crewline a reviewer agent compares each reply with its sources before it is sent. Qrezy renders every AI design and decodes it the way a phone would, and a design that fails can't be saved.",
           },
           {
             title: "Local or hosted models",
@@ -233,7 +233,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         title: "Full Stack Development",
         image: "/services/full-stack-development.webp",
         text: "Web applications in React, Next.js, Node.js and NestJS, owned from database to interface.",
-        details: "I take a feature from the schema to the screen. On CreBrains that means the React app, the GraphQL gateway and the Go services behind extraction, files and payments. One person who knows both ends can fix a problem where it starts.",
+        details: "I take a feature from the schema to the screen. On CreBrains I work on the React app and on the services behind it. One person who knows both ends can fix a problem where it starts.",
         points: ["React and Next.js interfaces in TypeScript", "Node.js, NestJS and Laravel backends", "SQL and document data models", "Payments, calendars, chat and notifications"],
         sections: [
           {
@@ -252,7 +252,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         questions: [
           {
             question: "Can you build the whole product alone?",
-            answer: "For a first version, often yes. I wrote nearly all of the DevJobsNetwork backend, around 45 modules, and built its frontend with a small team. Larger products go faster with more people, and I have led small teams too.",
+            answer: "For a first version, often yes. I wrote nearly all of the DevJobsNetwork backend, around 50 modules, and built its frontend with a small team. Larger products go faster with more people, and I have led small teams too.",
           },
           {
             question: "Do you work in our stack?",
@@ -427,7 +427,7 @@ export const DEFAULT_CONTENT: SiteContent = {
           },
           {
             title: "Jobs that survive a closed tab",
-            text: "Reading a large document takes time. In CreBrains the job keeps running on the server, and a notification arrives when it finishes. If it fails, the screen says so and offers a retry.",
+            text: "Long work belongs on the server, where it continues after the tab is closed. The user gets a notification when it finishes. If it fails, the screen says so and offers a retry.",
           },
           {
             title: "Cleaning up after a crash",
@@ -437,7 +437,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         questions: [
           {
             question: "REST or GraphQL?",
-            answer: "REST for most products, because it is simpler to cache and to debug. GraphQL pays off when many screens need different parts of the same data, as they do in CreBrains.",
+            answer: "REST for most products, because it is simpler to cache and to debug. GraphQL pays off when many screens need different parts of the same data.",
           },
           {
             question: "Which languages do you use on the server?",
@@ -460,7 +460,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         sections: [
           {
             title: "From a requirement to a design",
-            text: "I ask what has to be true for the business before I ask about technology. In CreBrains every figure had to show where it came from. That one requirement decided how fields are stored: each has an append-only history that records whether a document, a person or a formula set the value.",
+            text: "I ask what has to be true for the business before I ask about technology. On DevJobsNetwork rival companies share one platform, so none of them may see another's data. That one requirement decided how queries are written: each one has to name the company it belongs to.",
           },
           {
             title: "Keeping one rule in one place",
@@ -529,7 +529,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         title: "Access Control",
         image: "/services/access-control.webp",
         text: "Role-based permissions scoped to organisations, transactions, tasks and documents.",
-        details: "CreBrains checks permissions at four levels: organisation, transaction, task and document. Buyers, sellers, brokers and legal teams share one deal, and each sees their own part of it.",
+        details: "CreBrains checks access at 4 levels. Buyers, sellers, brokers and legal teams share one deal, and each sees their own part of it.",
         points: ["Role and permission models", "Checks at every level of the data", "Different views and task lists per role", "An audit log for sensitive actions"],
         sections: [
           {
@@ -538,7 +538,7 @@ export const DEFAULT_CONTENT: SiteContent = {
           },
           {
             title: "Separating who writes from who approves",
-            text: "DevJobsNetwork has built-in roles and custom ones. The person who writes a job offer and the person who approves it can be different people, and sensitive actions go into an audit log.",
+            text: "DevJobsNetwork has 41 permissions, 6 built-in roles and custom ones. The person who writes a job offer and the person who approves it can be different people, and sensitive actions go into an audit log.",
           },
           {
             title: "Hiding details until the right moment",
@@ -566,16 +566,16 @@ export const DEFAULT_CONTENT: SiteContent = {
         title: "Cloud & Delivery",
         image: "/services/cloud-delivery.webp",
         text: "AWS, serverless workloads, Docker and CI/CD pipelines.",
-        details: "The CreBrains backend runs on AWS Lambda. I added Go services for its heaviest endpoints, which reduced their response time by 30 to 40 percent. I also handle the AWS deployment of DevJobsNetwork.",
+        details: "On CreBrains I moved the heaviest endpoints to Go, which cut their response time by 30 to 40 percent. I also handle the AWS deployment of DevJobsNetwork.",
         points: ["AWS Lambda and serverless APIs", "Docker containers", "CI/CD pipelines", "Background workers and scheduled jobs"],
         sections: [
           {
             title: "Serverless or a server",
-            text: "Lambda suits work that comes in bursts, such as reading documents in CreBrains. DevJobsNetwork has a real-time layer and a background worker that run all day, and those need a server. Meety runs on Coolify.",
+            text: "Lambda suits work that comes in bursts, such as reading uploaded documents. DevJobsNetwork has a real-time layer and a background worker that run all day, and those need a server. Meety runs on Coolify.",
           },
           {
             title: "Releases without surprises",
-            text: "The PromoHive build fails if a page stops being fully static. CreBrains keeps complete deal scenarios as tests, so a changed number shows up before release. I set up checks like these around whatever would hurt most if it broke.",
+            text: "The PromoHive build fails if a page stops being fully static. Meety has 2,000+ automated tests and Roepo has 1,100+. I set up checks like these around whatever would hurt most if it broke.",
           },
           {
             title: "When something outside fails",
@@ -631,7 +631,6 @@ export const DEFAULT_CONTENT: SiteContent = {
     line1: "Words from people",
     line2: "I've worked with.",
     text: "Feedback from clients and teammates.",
-    visible: false,
   },
   contact: {
     label: "Contact",
