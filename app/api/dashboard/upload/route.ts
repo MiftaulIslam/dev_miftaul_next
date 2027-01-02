@@ -59,15 +59,9 @@ export async function POST(request: Request) {
 
   const ext = EXT_BY_TYPE[file.type] ?? "png";
   const filename = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
-  // The SDK accepts two credentials, and checking only for the token would
-  // refuse a perfectly working store: either BLOB_READ_WRITE_TOKEN, or a
-  // BLOB_STORE_ID paired with the OIDC token Vercel injects into every
-  // deployment. Mirroring both here keeps this gate honest — the alternative is
-  // reporting "not configured" on a deploy where `put()` would have succeeded.
-  const hasBlobCredentials = Boolean(
-    process.env.BLOB_READ_WRITE_TOKEN ||
-      (process.env.BLOB_STORE_ID && process.env.VERCEL_OIDC_TOKEN),
-  );
+  // Either credential works. With only a store id the SDK adds the OIDC token, which Vercel
+  // sends with each request and not as an environment variable, so it can't be checked here.
+  const hasBlobCredentials = Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
   // Every storage failure below returns JSON. The old route let the exception
   // escape, which is why the browser saw a 500 with `Content-Length: 0` and the
