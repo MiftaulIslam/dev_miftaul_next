@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import PostCards from "@/components/blog/PostCards";
 import ProjectGrid from "@/components/site/ProjectGrid";
 import { Contact, Experience, HomeHero, Impact, Recommendations, ServiceCards, SkillRows, SplitHeading } from "@/components/site/Sections";
 import { Section, WorkTogether } from "@/components/site/ui";
 import { getPortfolioProjects } from "@/lib/projects/server";
 import { jsonLd, loadProfile, pageMetadata, personNode, PERSON_ID, SITE_URL, websiteNode, WEBSITE_ID } from "@/lib/seo";
-import { loadContent, loadExperiences, loadReviews, loadSkills } from "@/lib/site-data";
+import { loadContent, loadExperiences, loadPosts, loadReviews, loadSkills } from "@/lib/site-data";
 
 /**
  * Static with a one-minute refresh: dashboard edits show within
@@ -23,13 +24,14 @@ export const metadata: Metadata = {
 
 /** A summary of every page, each part linking to the full version. */
 export default async function Home() {
-  const [profile, content, skills, roles, projects, reviews] = await Promise.all([
+  const [profile, content, skills, roles, projects, reviews, posts] = await Promise.all([
     loadProfile(),
     loadContent(),
     loadSkills(),
     loadExperiences(),
     getPortfolioProjects(),
     loadReviews(),
+    loadPosts(),
   ]);
 
   const graph = {
@@ -63,6 +65,14 @@ export default async function Home() {
       </Section>
       <ServiceCards content={content} />
       <Recommendations content={content} reviews={reviews} />
+      {posts.length ? (
+        <Section id="blog">
+          <SplitHeading heading={{ line1: "Notes from", line2: "the build.", text: "What I learned making these products." }} href="/blog" about="what I've learned" />
+          <div className="mt-12">
+            <PostCards posts={posts.slice(0, 3)} />
+          </div>
+        </Section>
+      ) : null}
       <Contact profile={profile} content={content} />
     </main>
   );

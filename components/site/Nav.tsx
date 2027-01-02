@@ -92,7 +92,8 @@ export default function Nav({ logo, name, title, pages }: { logo: string; name: 
             </span>
           </Link>
           <nav aria-label="Main" data-shown={!docked} inert={docked} className="nav-group nav-slide relative hidden items-center [--from:1.25rem] lg:flex">
-            {links("rounded-lg px-2.5 py-2.5 text-[15px] font-medium xl:px-3.5", "text-accent", false)}
+            {/* On a narrow computer screen the logo is the way home. */}
+            {links("rounded-lg px-2.5 py-2.5 text-[15px] font-medium xl:px-3.5 lg:max-xl:first:hidden", "text-accent", false)}
           </nav>
           <div className="flex items-center gap-2">
             <Link href={RESUME.href} className="btn min-h-11 gap-2 px-3 sm:px-4">

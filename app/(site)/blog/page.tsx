@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import PostCards from "@/components/blog/PostCards";
 import PageHead from "@/components/site/PageHead";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, PERSON_ID, SITE_URL } from "@/lib/seo";
 import { loadPosts } from "@/lib/site-data";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = pageMetadata({
-  title: "Blog",
-  description: "Notes on full stack development, architecture and shipping products by Miftaul Islam Shuvro.",
-  path: "/blog",
-});
+const DESCRIPTION = "Notes on full stack development, AI features, security and shipping products, by Miftaul Islam Shuvro.";
+
+export const metadata: Metadata = pageMetadata({ title: "Blog", description: DESCRIPTION, path: "/blog" });
 
 export default async function BlogPage() {
   const posts = await loadPosts();
@@ -20,19 +18,28 @@ export default async function BlogPage() {
 
   return (
     <main>
-      <PageHead path="/blog" name="Blog" label="Blog" line1="Notes from" line2="the build." />
-      <ul className="wrap grid py-12 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post) => (
-          <li key={post.id} className="relative rounded-xl border border-line bg-card p-6 transition-colors hover:border-accent/40">
-            <h2 className="text-lg font-bold leading-snug tracking-tight">
-              <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
-                {post.title}
-              </Link>
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-2">{post.excerpt}</p>
-          </li>
-        ))}
-      </ul>
+      <PageHead
+        path="/blog"
+        name="Blog"
+        type="Blog"
+        description={DESCRIPTION}
+        label="Blog"
+        line1="Notes from"
+        line2="the build."
+        text="What I learned making the products on this site."
+        schema={{
+          blogPost: posts.map((post) => ({
+            "@type": "BlogPosting",
+            headline: post.title,
+            url: `${SITE_URL}/blog/${post.slug}`,
+            datePublished: post.publishedAt || undefined,
+            author: { "@id": PERSON_ID },
+          })),
+        }}
+      />
+      <div className="wrap py-10 md:py-12">
+        <PostCards posts={posts} lead as="h2" />
+      </div>
     </main>
   );
 }

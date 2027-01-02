@@ -58,7 +58,7 @@ export async function POST(request: Request) {
   }
 
   const created = await createReview(normalized);
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return NextResponse.json(created);
 }
 
@@ -78,7 +78,7 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "Review not found." }, { status: 404 });
   }
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return NextResponse.json(updated);
 }
 
@@ -93,7 +93,7 @@ export async function DELETE(request: Request) {
   }
 
   await deleteReview(id);
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return NextResponse.json({ success: true });
 }
 

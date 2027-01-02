@@ -8,6 +8,7 @@ export type ResumeEntry = {
   headingEmphasis?: string;
   headingSuffix?: string;
   date?: string;
+  location?: string;
   subtitle?: string;
   bullets: string[];
   link?: string;
@@ -44,9 +45,38 @@ export const resumeContent = {
   /** Used when the database is unreachable. The resume normally shows the dashboard's experience records, like the website. */
   experiences: [
     {
+      headingPrefix: "Senior Software Engineer, ",
+      headingEmphasis: "CreBrains",
+      date: "Aug 2026 - Present (Remote)",
+      location: "Frisco, Texas, United States",
+      link: "https://crebrains.com",
+      bullets: [
+        "Built AI underwriting and financial review tools with the team, across the React app and a backend of **60+ Go functions** on AWS Lambda.",
+        "Cut an AI assistant answer from **35s to 5s** by replacing 20 data lookups with 2.",
+        "Built document search for the assistant, which links its answers to the source page. **51 of 53** real questions passed in testing.",
+        "Took the automated tests from **113 to 3,900+** with the team and added them to CI.",
+        "Moved long AI jobs to queues, so they no longer fail at the **29-second** request limit and users can leave the page and come back to the result.",
+        "Built one access-control service with the team for **6 roles and 37 permissions**. A rule change goes live in about a minute, with no redeploy.",
+      ],
+    },
+    {
+      headingPrefix: "Co-Founder, ",
+      headingEmphasis: "DevJobsNetwork",
+      date: "Feb 2026 - Present",
+      link: "https://devjobsnetwork.com",
+      bullets: [
+        "Led development of a tech hiring platform and wrote nearly all of its backend: **50 modules and 700+ API endpoints**.",
+        "Load tested it with 100 users at once: **17,561 requests and 0 failures**, with 95% answered within 0.31 seconds.",
+        "Built a free CV score from **8 fixed checks** without AI, so the same CV always gets the same result.",
+        "Set up access control with **41 permissions and 6 roles**, and kept each company's data separate from the others.",
+        "Deployed it on AWS with Docker, with each release built and shipped through GitHub Actions.",
+      ],
+    },
+    {
       headingPrefix: "Software Engineer, ",
       headingEmphasis: "Web Makers Ltd.",
-      date: "June 2025 - Present (Full-time)",
+      date: "June 2025 - Dec 2026 (Full-time)",
+      location: "Mohammadpur, Dhaka, Bangladesh",
       link: "https://webmakerslimited.com/",
       bullets: [
         "Designed and deployed SaaS applications with a team of **10+ developers**.",
@@ -58,6 +88,7 @@ export const resumeContent = {
     {
       headingPrefix: "Full Stack Developer, Solution Insurance Group",
       date: "Feb 2025 - June 2025 (Contractual)",
+      location: "Remote, Bangladesh",
       bullets: [
         "Cut initial load time from **4.2s to 1.1s** (74%) by adding infinite scroll and virtualization for large datasets.",
         "Built a drag-and-drop form builder that lets non-technical staff create complex forms. Support tickets fell by **80%**.",
@@ -67,6 +98,7 @@ export const resumeContent = {
     {
       headingPrefix: "Full Stack Developer, Freelance",
       date: "2023 - Present (Remote)",
+      location: "Remote, Global",
       bullets: [
         "Designed and deployed **5+ interactive dashboards** for executives in 3 industries, with real-time data over WebSocket and charts in D3.js and Recharts.",
         "Hex Housing: built radius and proximity search for a property platform, used by **10K+ people** to find homes near them.",

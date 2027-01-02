@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 
-import type { CvBlock, CvData, CvRole, CvStyle, Place } from "@/lib/resume/cv";
+import { rolePlace, type CvBlock, type CvData, type CvRole, type CvStyle, type Place } from "@/lib/resume/cv";
 
 /**
  * Draws a CV. It has its own CSS and no hooks, so the editor canvas, /resume and the
@@ -56,6 +56,7 @@ export function cvCss(style: CvStyle) {
 .cv .cv-entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:0 12px}
 .cv .cv-entry h3{font-size:${px(16)};font-weight:700;line-height:1.1}
 .cv .cv-entry h3 a{color:inherit}
+.cv .cv-place{font-weight:400}
 .cv .cv-date,.cv .cv-sub{flex-shrink:0;font-size:${px(14)}}
 .cv .cv-sub{margin-top:3px}
 .cv ul.cv-list{margin-top:4px;padding-left:22px;list-style:disc outside}
@@ -187,10 +188,11 @@ function Block({ block, roles }: { block: Exclude<CvBlock, { type: "columns" }>;
         <Section heading={block.heading}>
           {roles.filter((role) => !block.hidden.includes(role.id)).map((role) => {
             const link = block.companyLinks.find((item) => item.company === role.company)?.link;
+            const place = rolePlace(role);
             return (
               <Entry
                 key={role.id}
-                title={<>{role.title}, {link ? <Anchor link={link}>{role.company}</Anchor> : role.company}</>}
+                title={<>{role.title}, {link ? <Anchor link={link}>{role.company}</Anchor> : role.company}{place ? <span className="cv-place"> · {place}</span> : null}</>}
                 date={role.type ? `${role.duration} (${role.type})` : role.duration}
                 bullets={role.description}
                 bold={block.bold}

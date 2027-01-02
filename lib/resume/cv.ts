@@ -87,7 +87,9 @@ export const DEFAULT_STYLE = {
 export type CvStyle = typeof DEFAULT_STYLE;
 export type CvData = { style: CvStyle; blocks: CvBlock[] };
 /** The part of an Experience record a CV shows and edits. */
-export type CvRole = { id: number; title: string; company: string; duration: string; type: string; description: string[] };
+export type CvRole = { id: number; title: string; company: string; location: string; duration: string; type: string; description: string[] };
+/** Where the job was. Empty when it only repeats the type, as "Remote, Global" does for a remote job. */
+export const rolePlace = ({ location, type }: Pick<CvRole, "location" | "type">) => (type && location.split(",")[0].trim() === type ? "" : location);
 export type CvRecord = { id: number; name: string; live: boolean; updatedAt: string; data: CvData };
 
 const isObject = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -139,6 +141,7 @@ export function normalizeRoles(value: unknown[]): CvRole[] {
     id: Number.isInteger(role.id) ? (role.id as number) : 0,
     title: text(role.title),
     company: text(role.company),
+    location: text(role.location),
     duration: text(role.duration),
     type: text(role.type),
     description: (Array.isArray(role.description) ? role.description : []).map(text).filter(Boolean),

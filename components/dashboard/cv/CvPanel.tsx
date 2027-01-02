@@ -48,6 +48,7 @@ const FIELDS: FieldConfig = {
     stats: "Numbers",
     roles: "Jobs",
     show: "Show on this CV",
+    location: "Location",
     duration: "Dates",
     type: "Type, for example Full-time",
     split: "Column widths",
@@ -60,7 +61,7 @@ const FIELDS: FieldConfig = {
     roles: "These are the jobs on your website. What you change here also changes the Experience page. To delete a job, use Experience in the menu.",
     companyLinks: "Write the company exactly as in the job.",
   },
-  blanks: { ...CV_BLANKS, roles: { id: 0, title: "Job title", company: "Company", duration: "", type: "", description: [""], show: true }, description: "" },
+  blanks: { ...CV_BLANKS, roles: { id: 0, title: "Job title", company: "Company", location: "", duration: "", type: "", description: [""], show: true }, description: "" },
   long: ["text", "bullets", "description", "value", "note"],
   options: CV_OPTIONS,
   ranges: { level: [1, 5, " of 5"], width: [5, 100, "%"], height: [4, 400, "px"], textSize: [75, 125, "%"], spacing: [50, 200, "%"] },
@@ -310,7 +311,7 @@ function Editor({ cvs, saved, savedRoles, onOpen, onSaved, onLive, onDeleted }: 
     const own = Object.fromEntries(Object.entries(block).filter(([key]) => key !== "id" && key !== "type"));
     if (block.type !== "experience") return own;
     delete own.hidden;
-    return { ...own, roles: roles.map(({ id, title, company, duration, type, description }) => ({ id, title, company, duration, type, description, show: !block.hidden.includes(id) })) };
+    return { ...own, roles: roles.map(({ id, title, company, location, duration, type, description }) => ({ id, title, company, location, duration, type, description, show: !block.hidden.includes(id) })) };
   }, [block, roles]);
 
   const changeFields = (next: Record<string, unknown>) => {
@@ -318,8 +319,8 @@ function Editor({ cvs, saved, savedRoles, onOpen, onSaved, onLive, onDeleted }: 
     edit((draft) => {
       if (block.type !== "experience") return { ...draft, data: { ...draft.data, blocks: updateBlock(draft.data.blocks, { ...block, ...next } as CvBlock) } };
       const { roles: rows, ...rest } = next as { roles: (CvRole & { show: boolean })[] };
-      const jobs = rows.map(({ id, title, company, duration, type, description, show }) => ({ show, role: { id: id || -Date.now(), title, company, duration, type, description } }));
-      const changed = JSON.stringify(jobs.map((job) => job.role)) !== JSON.stringify(draft.roles.map(({ id, title, company, duration, type, description }) => ({ id, title, company, duration, type, description })));
+      const jobs = rows.map(({ id, title, company, location, duration, type, description, show }) => ({ show, role: { id: id || -Date.now(), title, company, location, duration, type, description } }));
+      const changed = JSON.stringify(jobs.map((job) => job.role)) !== JSON.stringify(draft.roles.map(({ id, title, company, location, duration, type, description }) => ({ id, title, company, location, duration, type, description })));
       const nextBlock = { ...block, ...rest, hidden: jobs.filter((job) => !job.show).map((job) => job.role.id) } as CvBlock;
       return { ...draft, roles: changed ? jobs.map((job) => job.role) : draft.roles, data: { ...draft.data, blocks: updateBlock(draft.data.blocks, nextBlock) } };
     }, `fields:${block.id}`);

@@ -139,6 +139,8 @@ async function run() {
     );
   `;
 
+  await sql`ALTER TABLE experiences ADD COLUMN IF NOT EXISTS logo TEXT NOT NULL DEFAULT ''`;
+
   await sql`
     CREATE TABLE IF NOT EXISTS blogs (
       id SERIAL PRIMARY KEY,
@@ -150,6 +152,16 @@ async function run() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+  `;
+  await sql`
+    ALTER TABLE blogs
+      ADD COLUMN IF NOT EXISTS body JSONB,
+      ADD COLUMN IF NOT EXISTS cover TEXT NOT NULL DEFAULT '',
+      ADD COLUMN IF NOT EXISTS cover_alt TEXT NOT NULL DEFAULT '',
+      ADD COLUMN IF NOT EXISTS tags JSONB NOT NULL DEFAULT '[]'::jsonb,
+      ADD COLUMN IF NOT EXISTS seo_title TEXT NOT NULL DEFAULT '',
+      ADD COLUMN IF NOT EXISTS seo_description TEXT NOT NULL DEFAULT '',
+      ADD COLUMN IF NOT EXISTS published_at TIMESTAMPTZ
   `;
 
   await sql`
