@@ -2,17 +2,20 @@ import "server-only";
 
 import { getSql } from "@/lib/db";
 import { fallbackProfile } from "@/lib/dashboard/fallback-profile";
+import { normalizeCv, type CvData, type CvRecord, type CvRole } from "@/lib/resume/cv";
+import { DEFAULT_CV } from "@/lib/resume/default-cv";
+import { normalizeContent, type SiteContent } from "@/lib/site-content";
 import type {
   BlogRecord,
   DashboardOverview,
   ExperienceRecord,
   MessageRecord,
   PortfolioSettings,
-  ProjectRecord,
   ReviewRecord,
   SocialLink,
-  StackCategory,
-  StackTool,
+  ProjectRecord,
+  SkillItem,
+  SkillSection,
 } from "@/lib/dashboard/types";
 
 type Row = Record<string, unknown>;
@@ -81,25 +84,6 @@ function mapSettings(row: Row): PortfolioSettings {
   };
 }
 
-function mapProject(row: Row): ProjectRecord {
-  return {
-    id: parseNumber(row.id),
-    title: parseString(row.title),
-    subtitle: parseString(row.subtitle),
-    role: parseString(row.role),
-    description: parseJsonArray<string>(row.description),
-    image: parseString(row.image),
-    images: parseJsonArray<string>(row.images),
-    tech: parseJsonArray<string>(row.tech),
-    github: parseString(row.github),
-    demo: parseString(row.demo),
-    featured: parseBoolean(row.featured),
-    accent: parseString(row.accent, "#3b82f6"),
-    tag: parseString(row.tag),
-    sortOrder: parseNumber(row.sort_order),
-  };
-}
-
 function mapExperience(row: Row): ExperienceRecord {
   return {
     id: parseNumber(row.id),
@@ -133,8 +117,9 @@ function mapReview(row: Row): ReviewRecord {
     id: parseNumber(row.id),
     clientName: parseString(row.client_name),
     clientRole: parseString(row.client_role),
+    company: parseString(row.company),
+    photo: parseString(row.photo),
     quote: parseString(row.quote),
-    rating: parseNumber(row.rating, 5),
     featured: parseBoolean(row.featured),
     updatedAt: toIsoDate(row.updated_at),
   };
@@ -150,16 +135,6 @@ function mapMessage(row: Row): MessageRecord {
     read: parseBoolean(row.read),
     createdAt: toIsoDate(row.created_at),
     updatedAt: toIsoDate(row.updated_at),
-  };
-}
-
-function mapStackTool(row: Row): StackTool {
-  return {
-    id: parseNumber(row.id),
-    categoryId: parseNumber(row.category_id),
-    name: parseString(row.name),
-    color: parseString(row.color, "#94a3b8"),
-    iconName: parseString(row.icon_name),
   };
 }
 
@@ -252,194 +227,205 @@ export async function upsertPortfolioSettings(input: PortfolioSettingsInput) {
   return mapSettings(rows[0] as Row);
 }
 
-export async function listStackCategories() {
+function mapSection(row: Row): SkillSection {
+  return {
+    id: parseNumber(row.id),
+    key: parseString(row.key),
+    title: parseString(row.title),
+    subtitle: parseString(row.subtitle),
+    description: parseString(row.description),
+    layer: parseString(row.layer),
+    accent: parseString(row.accent, "#60a5fa"),
+    sortOrder: parseNumber(row.sort_order),
+    skills: parseJsonArray<SkillItem>(row.skills).map((skill) => ({
+      id: parseNumber(skill?.id),
+      sectionId: parseNumber(skill?.sectionId),
+      name: parseString(skill?.name),
+      title: parseString(skill?.title),
+      icon: parseString(skill?.icon),
+      note: parseString(skill?.note),
+      // 0.55 matches the seed default: mid weight, no visual emphasis either way.
+      weight: parseNumber(skill?.weight, 0.55),
+      sortOrder: parseNumber(skill?.sortOrder),
+    })),
+  };
+}
+
+export async function listSkillSections(): Promise<SkillSection[]> {
   const sql = getSql();
   const rows = await sql`
     SELECT
-      c.id,
-      c.key,
-      c.label,
-      c.accent,
+      s.id,
+      s.key,
+      s.title,
+      s.subtitle,
+      s.description,
+      s.layer,
+      s.accent,
+      s.sort_order,
       COALESCE(
         jsonb_agg(
           jsonb_build_object(
-            'id', t.id,
-            'categoryId', t.category_id,
-            'name', t.name,
-            'color', t.color,
-            'iconName', t.icon_name
+            'id', i.id,
+            'sectionId', i.section_id,
+            'name', i.name,
+            'title', i.title,
+            'icon', i.icon,
+            'note', i.note,
+            'weight', i.weight,
+            'sortOrder', i.sort_order
           )
-          ORDER BY t.id
-        ) FILTER (WHERE t.id IS NOT NULL),
+          ORDER BY i.sort_order, i.id
+        ) FILTER (WHERE i.id IS NOT NULL),
         '[]'::jsonb
-      ) AS tools
-    FROM stack_categories c
-    LEFT JOIN stack_tools t ON t.category_id = c.id
-    GROUP BY c.id
-    ORDER BY c.id
+      ) AS skills
+    FROM v2_skill_sections s
+    LEFT JOIN v2_skill_items i ON i.section_id = s.id
+    GROUP BY s.id
+    ORDER BY s.sort_order, s.id
   `;
 
-  return (rows as Row[]).map((row) => ({
-    id: parseNumber(row.id),
-    key: parseString(row.key),
-    label: parseString(row.label),
-    accent: parseString(row.accent, "#3b82f6"),
-    tools: parseJsonArray<StackTool>(row.tools),
-  })) as StackCategory[];
+  return (rows as Row[]).map(mapSection);
 }
 
-export async function createStackCategory(input: { label: string; accent: string; key?: string }) {
-  const sql = getSql();
-  const key = input.key?.trim() || slugify(input.label);
-  const rows = await sql`
-    INSERT INTO stack_categories (key, label, accent, updated_at)
-    VALUES (${key}, ${input.label}, ${input.accent}, NOW())
-    RETURNING id, key, label, accent
-  `;
-
-  return {
-    id: parseNumber(rows[0]?.id),
-    key: parseString(rows[0]?.key),
-    label: parseString(rows[0]?.label),
-    accent: parseString(rows[0]?.accent),
-    tools: [],
-  } as StackCategory;
+/** Never throws: the reel falls back to its static copy rather than showing an error. */
+export async function listSkillSectionsSafe(): Promise<SkillSection[]> {
+  try {
+    return await listSkillSections();
+  } catch {
+    return [];
+  }
 }
 
-export async function updateStackCategory(
-  id: number,
-  input: { label: string; accent: string; key?: string },
-) {
-  const sql = getSql();
-  const key = input.key?.trim() || slugify(input.label);
-  const rows = await sql`
-    UPDATE stack_categories
-    SET key = ${key}, label = ${input.label}, accent = ${input.accent}, updated_at = NOW()
-    WHERE id = ${id}
-    RETURNING id, key, label, accent
-  `;
-
-  const row = rows[0] as Row | undefined;
-  if (!row) return null;
-  return {
-    id: parseNumber(row.id),
-    key: parseString(row.key),
-    label: parseString(row.label),
-    accent: parseString(row.accent),
-    tools: [],
-  } as StackCategory;
+async function getSection(id: number): Promise<SkillSection | null> {
+  const sections = await listSkillSections();
+  return sections.find((section) => section.id === id) ?? null;
 }
 
-export async function deleteStackCategory(id: number) {
-  const sql = getSql();
-  await sql`DELETE FROM stack_categories WHERE id = ${id}`;
-}
-
-export async function createStackTool(input: {
-  categoryId: number;
-  name: string;
-  color: string;
-  iconName: string;
+export async function createSkillSection(input: {
+  key?: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  layer?: string;
+  accent?: string;
+  sortOrder?: number;
 }) {
   const sql = getSql();
+  const key = input.key?.trim() || slugify(input.title);
   const rows = await sql`
-    INSERT INTO stack_tools (category_id, name, color, icon_name, updated_at)
-    VALUES (${input.categoryId}, ${input.name}, ${input.color}, ${input.iconName}, NOW())
-    RETURNING *
-  `;
-
-  return mapStackTool(rows[0] as Row);
-}
-
-export async function updateStackTool(
-  id: number,
-  input: { name: string; color: string; iconName: string },
-) {
-  const sql = getSql();
-  const rows = await sql`
-    UPDATE stack_tools
-    SET name = ${input.name}, color = ${input.color}, icon_name = ${input.iconName}, updated_at = NOW()
-    WHERE id = ${id}
-    RETURNING *
-  `;
-
-  const row = rows[0] as Row | undefined;
-  return row ? mapStackTool(row) : null;
-}
-
-export async function deleteStackTool(id: number) {
-  const sql = getSql();
-  await sql`DELETE FROM stack_tools WHERE id = ${id}`;
-}
-
-export type ProjectInput = Omit<ProjectRecord, "id" | "sortOrder"> & { sortOrder?: number };
-
-export async function listProjects() {
-  const sql = getSql();
-  const rows = await sql`SELECT * FROM projects ORDER BY sort_order ASC, id ASC`;
-  return (rows as Row[]).map(mapProject);
-}
-
-export async function createProject(input: ProjectInput) {
-  const sql = getSql();
-  const nextOrderRows = await sql`SELECT COALESCE(MAX(sort_order), 0) + 1 AS next_order FROM projects`;
-  const sortOrder = input.sortOrder ?? parseNumber(nextOrderRows[0]?.next_order, 1);
-
-  const rows = await sql`
-    INSERT INTO projects (
-      title, subtitle, role, description, image, images, tech, github, demo, featured, accent, tag, sort_order, updated_at
-    )
+    INSERT INTO v2_skill_sections (key, title, subtitle, description, layer, accent, sort_order, updated_at)
     VALUES (
+      ${key},
       ${input.title},
-      ${input.subtitle},
-      ${input.role},
-      ${JSON.stringify(input.description)}::jsonb,
-      ${input.image},
-      ${JSON.stringify(input.images)}::jsonb,
-      ${JSON.stringify(input.tech)}::jsonb,
-      ${input.github},
-      ${input.demo},
-      ${input.featured},
-      ${input.accent},
-      ${input.tag},
-      ${sortOrder},
+      ${input.subtitle ?? ""},
+      ${input.description ?? ""},
+      ${input.layer ?? ""},
+      ${input.accent ?? "#60a5fa"},
+      ${input.sortOrder ?? 0},
       NOW()
     )
-    RETURNING *
+    RETURNING id
   `;
-  return mapProject(rows[0] as Row);
+  return getSection(parseNumber((rows as Row[])[0]?.id));
 }
 
-export async function updateProject(id: number, input: ProjectInput) {
+export async function updateSkillSection(
+  id: number,
+  input: {
+    key?: string;
+    title: string;
+    subtitle?: string;
+    description?: string;
+    layer?: string;
+    accent?: string;
+    sortOrder?: number;
+  },
+) {
   const sql = getSql();
+  const key = input.key?.trim() || slugify(input.title);
   const rows = await sql`
-    UPDATE projects
+    UPDATE v2_skill_sections
     SET
+      key = ${key},
       title = ${input.title},
-      subtitle = ${input.subtitle},
-      role = ${input.role},
-      description = ${JSON.stringify(input.description)}::jsonb,
-      image = ${input.image},
-      images = ${JSON.stringify(input.images)}::jsonb,
-      tech = ${JSON.stringify(input.tech)}::jsonb,
-      github = ${input.github},
-      demo = ${input.demo},
-      featured = ${input.featured},
-      accent = ${input.accent},
-      tag = ${input.tag},
+      subtitle = ${input.subtitle ?? ""},
+      description = ${input.description ?? ""},
+      layer = ${input.layer ?? ""},
+      accent = ${input.accent ?? "#60a5fa"},
       sort_order = ${input.sortOrder ?? 0},
       updated_at = NOW()
     WHERE id = ${id}
-    RETURNING *
+    RETURNING id
   `;
-
-  const row = rows[0] as Row | undefined;
-  return row ? mapProject(row) : null;
+  if (!(rows as Row[]).length) return null;
+  return getSection(id);
 }
 
-export async function deleteProject(id: number) {
+export async function deleteSkillSection(id: number) {
   const sql = getSql();
-  await sql`DELETE FROM projects WHERE id = ${id}`;
+  // The items go with it via ON DELETE CASCADE.
+  await sql`DELETE FROM v2_skill_sections WHERE id = ${id}`;
+}
+
+export async function createSkillItem(input: {
+  sectionId: number;
+  name: string;
+  title?: string;
+  icon?: string;
+  note?: string;
+  weight?: number;
+  sortOrder?: number;
+}) {
+  const sql = getSql();
+  const rows = await sql`
+    INSERT INTO v2_skill_items (section_id, name, title, icon, note, weight, sort_order, updated_at)
+    VALUES (
+      ${input.sectionId},
+      ${input.name},
+      ${input.title ?? ""},
+      ${input.icon ?? ""},
+      ${input.note ?? ""},
+      ${input.weight ?? 0.55},
+      ${input.sortOrder ?? 0},
+      NOW()
+    )
+    RETURNING id
+  `;
+  return { id: parseNumber((rows as Row[])[0]?.id) };
+}
+
+export async function updateSkillItem(
+  id: number,
+  input: {
+    name: string;
+    title?: string;
+    icon?: string;
+    note?: string;
+    weight?: number;
+    sortOrder?: number;
+  },
+) {
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE v2_skill_items
+    SET
+      name = ${input.name},
+      title = ${input.title ?? ""},
+      icon = ${input.icon ?? ""},
+      note = ${input.note ?? ""},
+      weight = ${input.weight ?? 0.55},
+      sort_order = ${input.sortOrder ?? 0},
+      updated_at = NOW()
+    WHERE id = ${id}
+    RETURNING id
+  `;
+  return (rows as Row[]).length ? { id } : null;
+}
+
+export async function deleteSkillItem(id: number) {
+  const sql = getSql();
+  await sql`DELETE FROM v2_skill_items WHERE id = ${id}`;
 }
 
 export type ExperienceInput = Omit<ExperienceRecord, "id" | "sortOrder"> & { sortOrder?: number };
@@ -560,8 +546,8 @@ export async function listReviews() {
 export async function createReview(input: ReviewInput) {
   const sql = getSql();
   const rows = await sql`
-    INSERT INTO reviews (client_name, client_role, quote, rating, featured, updated_at)
-    VALUES (${input.clientName}, ${input.clientRole}, ${input.quote}, ${input.rating}, ${input.featured}, NOW())
+    INSERT INTO reviews (client_name, client_role, company, photo, quote, featured, updated_at)
+    VALUES (${input.clientName}, ${input.clientRole}, ${input.company}, ${input.photo}, ${input.quote}, ${input.featured}, NOW())
     RETURNING *
   `;
   return mapReview(rows[0] as Row);
@@ -574,8 +560,9 @@ export async function updateReview(id: number, input: ReviewInput) {
     SET
       client_name = ${input.clientName},
       client_role = ${input.clientRole},
+      company = ${input.company},
+      photo = ${input.photo},
       quote = ${input.quote},
-      rating = ${input.rating},
       featured = ${input.featured},
       updated_at = NOW()
     WHERE id = ${id}
@@ -632,25 +619,22 @@ export async function getDashboardOverview(): Promise<DashboardOverview> {
   const sql = getSql();
   const rows = await sql`
     SELECT
-      (SELECT COUNT(*)::int FROM projects) AS projects,
+      (SELECT COUNT(*)::int FROM portfolio_projects) AS projects,
       (SELECT COUNT(*)::int FROM reviews) AS reviews,
       (SELECT COUNT(*)::int FROM experiences) AS experiences,
-      (SELECT COUNT(*)::int FROM stack_categories) AS skills,
+      (SELECT COUNT(*)::int FROM v2_skill_items) AS skills,
       (SELECT COUNT(*)::int FROM blogs) AS blog_posts,
-      (SELECT COUNT(*)::int FROM stack_tools) AS stack_tools,
-      (SELECT COUNT(*)::int FROM messages) AS messages,
+      (SELECT COUNT(*)::int FROM messages WHERE NOT read) AS messages,
       (
         SELECT MAX(updated_at)
         FROM (
           SELECT updated_at FROM portfolio_settings
           UNION ALL
-          SELECT updated_at FROM projects
+          SELECT updated_at FROM portfolio_projects
           UNION ALL
           SELECT updated_at FROM experiences
           UNION ALL
-          SELECT updated_at FROM stack_categories
-          UNION ALL
-          SELECT updated_at FROM stack_tools
+          SELECT updated_at FROM v2_skill_items
           UNION ALL
           SELECT updated_at FROM reviews
           UNION ALL
@@ -668,8 +652,210 @@ export async function getDashboardOverview(): Promise<DashboardOverview> {
     experiences: parseNumber(row.experiences),
     skills: parseNumber(row.skills),
     blogPosts: parseNumber(row.blog_posts),
-    stackTools: parseNumber(row.stack_tools),
     messages: parseNumber(row.messages),
     lastUpdated: row.last_updated ? toIsoDate(row.last_updated) : null,
   };
+}
+
+/* ── Projects ─────────────────────────────────────────────────────────────── */
+
+const BLANK_PROJECT: ProjectInput = {
+  name: "", year: "", discipline: "", role: "", problem: "", outcome: "",
+  builtWith: "", showBuiltWith: true, accent: "#3b82f6",
+  plateSrc: "", plateCaption: "", plateFocus: "", gallery: [],
+  linkLive: "", linkSource: "", cases: [],
+};
+
+/** One JSON document per project: only the address, the order and the homepage switch are queried. */
+function mapProject(row: Row): ProjectRecord {
+  return {
+    ...BLANK_PROJECT,
+    ...(row.data as Partial<ProjectInput>),
+    id: parseNumber(row.id),
+    slug: parseString(row.slug),
+    onHome: Boolean(row.on_home),
+  };
+}
+
+export type ProjectInput = Omit<ProjectRecord, "id" | "slug" | "onHome">;
+
+export async function listProjects(): Promise<ProjectRecord[]> {
+  const sql = getSql();
+  const rows = await sql`SELECT * FROM portfolio_projects ORDER BY sort_order, id`;
+  return (rows as Row[]).map(mapProject);
+}
+
+/** Same list, but a database failure gives an empty one, so the site can use its shipped copy. */
+export async function listProjectsSafe(): Promise<ProjectRecord[]> {
+  try {
+    return await listProjects();
+  } catch {
+    return [];
+  }
+}
+
+/** The slug is a public address: a taken one gets a suffix, never someone else's page. */
+async function uniqueProjectSlug(desired: string, excludeId = 0) {
+  const sql = getSql();
+  const base = slugify(desired) || "project";
+  const rows = await sql`SELECT slug FROM portfolio_projects WHERE id <> ${excludeId}`;
+  const taken = new Set((rows as Row[]).map((row) => row.slug));
+  let slug = base;
+  for (let n = 2; taken.has(slug); n += 1) slug = `${base}-${n}`;
+  return slug;
+}
+
+export async function createProject(slug: string, input: ProjectInput): Promise<ProjectRecord> {
+  const sql = getSql();
+  const rows = await sql`
+    INSERT INTO portfolio_projects (slug, data, sort_order)
+    VALUES (
+      ${await uniqueProjectSlug(slug || input.name)},
+      ${JSON.stringify(input)}::jsonb,
+      (SELECT COALESCE(MAX(sort_order), 0) + 1 FROM portfolio_projects)
+    )
+    RETURNING *
+  `;
+  return mapProject(rows[0] as Row);
+}
+
+/** An empty slug keeps the current one, so renaming a project never breaks a shared link. */
+export async function updateProject(id: number, slug: string, input: ProjectInput): Promise<ProjectRecord | null> {
+  const sql = getSql();
+  const nextSlug = slug ? await uniqueProjectSlug(slug, id) : null;
+  const rows = await sql`
+    UPDATE portfolio_projects
+    SET slug = COALESCE(${nextSlug}::text, slug), data = ${JSON.stringify(input)}::jsonb, updated_at = NOW()
+    WHERE id = ${id}
+    RETURNING *
+  `;
+  return rows[0] ? mapProject(rows[0] as Row) : null;
+}
+
+export async function setProjectOnHome(id: number, onHome: boolean) {
+  const sql = getSql();
+  await sql`UPDATE portfolio_projects SET on_home = ${onHome}, updated_at = NOW() WHERE id = ${id}`;
+}
+
+/** `ids[0]` comes first on the site. Ids not in the list keep their position. */
+export async function reorderProjects(ids: number[]) {
+  const sql = getSql();
+  await sql`
+    UPDATE portfolio_projects AS p
+    SET sort_order = o.ord, updated_at = NOW()
+    FROM unnest(${ids}::int[]) WITH ORDINALITY AS o(id, ord)
+    WHERE p.id = o.id
+  `;
+}
+
+/** Returns the slug of the removed project. */
+export async function deleteProject(id: number): Promise<string | null> {
+  const sql = getSql();
+  const rows = await sql`DELETE FROM portfolio_projects WHERE id = ${id} RETURNING slug`;
+  return rows[0] ? parseString(rows[0].slug) : null;
+}
+
+/* ── Site content ─────────────────────────────────────────────────────────── */
+
+export async function getSiteContent(): Promise<SiteContent> {
+  const sql = getSql();
+  const rows = await sql`SELECT data FROM site_content WHERE id = 1`;
+  return normalizeContent(rows[0]?.data);
+}
+
+/** `42P01` is Postgres for "table does not exist": the migration has not run yet. */
+export function isMissingTable(error: unknown) {
+  return (error as { code?: string } | null)?.code === "42P01";
+}
+
+export async function saveSiteContent(content: SiteContent): Promise<SiteContent> {
+  const sql = getSql();
+  const rows = await sql`
+    INSERT INTO site_content (id, data, updated_at)
+    VALUES (1, ${JSON.stringify(content)}::jsonb, NOW())
+    ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()
+    RETURNING data
+  `;
+  return normalizeContent(rows[0]?.data);
+}
+
+// ── CVs ─────────────────────────────────────────────────────────────────────
+
+const mapCv = (row: Row): CvRecord => ({
+  id: parseNumber(row.id),
+  name: parseString(row.name),
+  live: parseBoolean(row.is_live),
+  updatedAt: toIsoDate(row.updated_at),
+  data: normalizeCv(row.data) ?? DEFAULT_CV,
+});
+
+export async function listCvs(): Promise<CvRecord[]> {
+  const sql = getSql();
+  const rows = await sql`SELECT * FROM cvs ORDER BY is_live DESC, updated_at DESC`;
+  return (rows as Row[]).map(mapCv);
+}
+
+export async function getLiveCv(): Promise<CvData | null> {
+  const sql = getSql();
+  const rows = await sql`SELECT * FROM cvs WHERE is_live`;
+  return rows[0] ? mapCv(rows[0] as Row).data : null;
+}
+
+/** The first CV saved goes live, since the site was showing the built-in one. */
+export async function createCv(name: string, data: CvData): Promise<CvRecord> {
+  const sql = getSql();
+  const rows = await sql`
+    INSERT INTO cvs (name, data, is_live)
+    VALUES (${name}, ${JSON.stringify(data)}::jsonb, NOT EXISTS (SELECT 1 FROM cvs WHERE is_live))
+    RETURNING *
+  `;
+  return mapCv(rows[0] as Row);
+}
+
+export async function updateCv(id: number, name: string, data: CvData): Promise<CvRecord | null> {
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE cvs SET name = ${name}, data = ${JSON.stringify(data)}::jsonb, updated_at = NOW() WHERE id = ${id} RETURNING *
+  `;
+  return rows[0] ? mapCv(rows[0] as Row) : null;
+}
+
+export async function setLiveCv(id: number): Promise<boolean> {
+  const sql = getSql();
+  // Two statements, because the one-live index is checked row by row.
+  const [, rows] = await sql.transaction([
+    sql`UPDATE cvs SET is_live = FALSE WHERE is_live AND EXISTS (SELECT 1 FROM cvs WHERE id = ${id})`,
+    sql`UPDATE cvs SET is_live = TRUE WHERE id = ${id} RETURNING id`,
+  ]);
+  return rows.length > 0;
+}
+
+/** The live CV can't be deleted. */
+export async function deleteCv(id: number): Promise<boolean> {
+  const sql = getSql();
+  const rows = await sql`DELETE FROM cvs WHERE id = ${id} AND NOT is_live RETURNING id`;
+  return rows.length > 0;
+}
+
+/**
+ * Jobs edited in the CV editor, in their new order. Only the fields a CV shows are written,
+ * and nothing is deleted. A job with an id below 1 is new; returns what its id became.
+ */
+export async function saveCvRoles(roles: CvRole[]): Promise<Map<number, number>> {
+  const sql = getSql();
+  const created = new Map<number, number>();
+  for (const [index, role] of roles.entries()) {
+    if (role.id < 1) {
+      const record = await createExperience({ ...role, location: "", tech: [], current: false, accent: "#3b82f6", sortOrder: index + 1 });
+      created.set(role.id, record.id);
+      continue;
+    }
+    await sql`
+      UPDATE experiences SET
+        title = ${role.title}, company = ${role.company}, duration = ${role.duration}, type = ${role.type},
+        description = ${JSON.stringify(role.description)}::jsonb, sort_order = ${index + 1}, updated_at = NOW()
+      WHERE id = ${role.id}
+    `;
+  }
+  return created;
 }

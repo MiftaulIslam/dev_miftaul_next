@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
 import { requireDashboardAuth } from "@/lib/dashboard/api-auth";
@@ -72,6 +73,7 @@ export async function POST(request: Request) {
   }
 
   const created = await createExperience(normalized);
+  revalidatePath("/", "layout");
   return NextResponse.json(created);
 }
 
@@ -91,6 +93,7 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "Experience not found." }, { status: 404 });
   }
 
+  revalidatePath("/", "layout");
   return NextResponse.json(updated);
 }
 
@@ -105,6 +108,7 @@ export async function DELETE(request: Request) {
   }
 
   await deleteExperience(id);
+  revalidatePath("/", "layout");
   return NextResponse.json({ success: true });
 }
 

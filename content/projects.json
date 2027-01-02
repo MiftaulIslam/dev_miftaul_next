@@ -1,0 +1,1264 @@
+[
+  {
+    "id": "crebrains",
+    "name": "CreBrains - CRE Transaction Lifecycle Management",
+    "year": "2025",
+    "discipline": "Platform",
+    "role": "Senior Software Engineer",
+    "problem": "Before anyone can bid on a commercial building, an analyst reads long documents and works out why their numbers disagree.",
+    "outcome": "CreBrains runs a property deal from search to closing. It reads the documents, flags numbers that don't match and shows the source behind each answer.",
+    "builtWith": "React, TypeScript, Node.js, Go, GraphQL, AI/ML",
+    "accent": "#3b82f6",
+    "plate": {
+      "src": "https://lylaa5d2vx5hese8.public.blob.vercel-storage.com/uploads/1798887594648-crebrains-cover.webp",
+      "caption": "Four sections of the public CRE Brains website."
+    },
+    "gallery": [
+      {
+        "image": "/work/crebrains/phases.webp",
+        "caption": "The public site. The product follows a deal through eight phases."
+      },
+      {
+        "image": "/work/crebrains/journey.webp",
+        "caption": "Each step of a purchase, with what CreBrains does in it."
+      },
+      {
+        "image": "/work/crebrains/steps.webp",
+        "caption": "Upload the deal folder, let the platform check the numbers, then read the answers."
+      },
+      {
+        "image": "/work/crebrains/ask.webp",
+        "caption": "Asking a question about a sample deal. The answer names the document it came from."
+      }
+    ],
+    "links": {
+      "live": "https://crebrains.com"
+    },
+    "case": [
+      {
+        "heading": "Results",
+        "body": [
+          "API response time fell by 30 to 40% after I moved the busiest endpoints to Go.",
+          "I led 2+ developers and delivered 5+ core features, from requirements to production.",
+          "The platform covers all 8 phases of a deal."
+        ]
+      },
+      {
+        "heading": "Security",
+        "body": [
+          "Access is checked at 4 levels. Buyers, sellers, brokers and lawyers share one deal, and each sees only their part."
+        ]
+      },
+      {
+        "heading": "My role",
+        "body": [
+          "Senior software engineer and solution architect, working across the React app and the backend."
+        ]
+      },
+      {
+        "heading": "Pictures",
+        "body": [
+          "This is private client work, so the pictures come from the public website and its sample deal."
+        ]
+      }
+    ],
+    "onHome": true
+  },
+  {
+    "id": "meety",
+    "name": "Meety - All-in-One Mentorship Platform",
+    "year": "2025",
+    "discipline": "Platform",
+    "role": "Full Stack Engineer",
+    "problem": "Mentors run their business on a calendar, a payment link, a chat app and a course platform that don't talk to each other.",
+    "outcome": "Meety puts booking, payment, chat, courses and groups in one product. A learner finds a mentor, pays and gets a calendar invite in one flow.",
+    "builtWith": "React, Laravel, Tailwind CSS, Stripe, Coolify",
+    "accent": "#3b82f6",
+    "plate": {
+      "src": "https://lylaa5d2vx5hese8.public.blob.vercel-storage.com/uploads/1791241194344-ddqbrlfa.png",
+      "caption": "Meety: the landing page, the home feed and a booked session.",
+      "focus": "50% 22%"
+    },
+    "gallery": [
+      {
+        "image": "/work/meety/mentors.webp",
+        "caption": "Mentor discovery. Each card shows the field, rating and number of sessions before you open a profile."
+      },
+      {
+        "image": "/work/meety/booking.webp",
+        "caption": "Picking a time. Slots appear in the learner's own time zone."
+      },
+      {
+        "image": "/work/meety/session.webp",
+        "caption": "A confirmed session: fee, payment, both time zones and the meeting link in one place."
+      },
+      {
+        "image": "/work/meety/calendar.webp",
+        "caption": "A mentor's month, with every booked session in place."
+      },
+      {
+        "image": "/work/meety/groups.webp",
+        "caption": "Groups, where mentors run communities around a subject."
+      }
+    ],
+    "links": {
+      "live": "https://trymeety.com"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "The backend architecture, the database, the calendar system and the main frontend flows, in a small team.",
+          "Payment before confirmation, so mentors only see paid requests. Declined bookings are refunded automatically.",
+          "Calendar sync with Google and Microsoft, and live chat over websockets."
+        ]
+      },
+      {
+        "heading": "In numbers",
+        "body": [
+          "2,000+ automated tests cover the API.",
+          "Checkout holds a seat for 35 minutes, and the database stops two people from buying the same one."
+        ]
+      },
+      {
+        "heading": "Security",
+        "body": [
+          "Accounts support passkeys and two-factor sign-in.",
+          "Tokens for connected accounts are stored encrypted.",
+          "A booking counts as paid only after a signed message from Stripe, so nobody can fake a payment."
+        ]
+      }
+    ],
+    "onHome": true
+  },
+  {
+    "id": "devjobsnetwork",
+    "name": "DevJobsNetwork - AI-Powered Tech Hiring Platform",
+    "year": "2025",
+    "discipline": "Platform",
+    "role": "Lead Developer",
+    "problem": "Most job boards store a CV as a PDF. Search is guesswork, and candidates never learn why they were passed over.",
+    "outcome": "DevJobsNetwork stores skills, dates and hiring stages as data. Candidates get a free CV score, and companies hire from job post to accepted offer in one place.",
+    "builtWith": "Next.js, Node.js, Tailwind CSS, AWS",
+    "accent": "#3b82f6",
+    "plate": {
+      "src": "https://lylaa5d2vx5hese8.public.blob.vercel-storage.com/uploads/1791242810861-o4xhxtjn.png",
+      "caption": "DevJobsNetwork: the landing page, the candidate dashboard and the CV check.",
+      "focus": "50% 22%"
+    },
+    "gallery": [
+      {
+        "image": "/work/devjobsnetwork/dashboard.webp",
+        "caption": "The candidate dashboard: who is viewing the profile, new roles, and what companies are asking for."
+      },
+      {
+        "image": "/work/devjobsnetwork/ats-score.webp",
+        "caption": "Left, the CV a person sees. Right, the text a hiring system reads from it."
+      },
+      {
+        "image": "/work/devjobsnetwork/ats-checks.webp",
+        "caption": "Each check is listed with its weight and what it found."
+      },
+      {
+        "image": "/work/devjobsnetwork/assistant.webp",
+        "caption": "The assistant can draft changes for review. It never saves anything by itself."
+      },
+      {
+        "image": "/work/devjobsnetwork/credits.webp",
+        "caption": "The free check sits beside the two paid ones, with the cost and remaining balance stated first."
+      },
+      {
+        "image": "/work/devjobsnetwork/manage-jobs.webp",
+        "caption": "The company workspace, with live roles, salary ranges and openings."
+      },
+      {
+        "image": "/work/devjobsnetwork/applications.webp",
+        "caption": "What a candidate sees: every application and where it stands."
+      }
+    ],
+    "links": {
+      "live": "https://devjobsnetwork.com"
+    },
+    "case": [
+      {
+        "heading": "My role",
+        "body": [
+          "Co-founder and lead developer. I wrote nearly all of the backend and run it on AWS."
+        ]
+      },
+      {
+        "heading": "In numbers",
+        "body": [
+          "Around 50 backend modules and 700 API endpoints.",
+          "Load tested with 100 users at once: 17,561 requests, 0 failures, and 95% answered within 0.31 seconds.",
+          "The CV score runs 8 fixed checks without AI, so the same CV always gets the same result."
+        ]
+      },
+      {
+        "heading": "Security",
+        "body": [
+          "Companies can't see each other's data. Asking for another company's record returns \"not found\".",
+          "41 separate permissions and 6 built-in roles decide who can do what.",
+          "13 request limits slow down password guessing and spam.",
+          "Text inside a CV can't give the AI orders, so a hidden \"rank me first\" does nothing."
+        ]
+      }
+    ],
+    "onHome": true
+  },
+  {
+    "id": "qrezy",
+    "name": "Qrezy - AI QR Code Platform",
+    "year": "2026",
+    "discipline": "Platform",
+    "role": "Full Stack AI Engineer",
+    "problem": "Most QR generators never check whether a styled code scans. People find out after the menus are printed.",
+    "outcome": "Qrezy turns a short brief into 4 branded designs and test-scans each one before it can be saved. Links can be changed after printing.",
+    "builtWith": "Next.js, React, TypeScript, Tailwind CSS, Laravel, PostgreSQL",
+    "accent": "#3B2EFF",
+    "plate": {
+      "src": "/work/qrezy/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Qrezy: the overview, the design step, the page editor and the admin console."
+    },
+    "gallery": [
+      {
+        "image": "/work/qrezy/dashboard.webp",
+        "caption": "The workspace overview for a sample coffee shop."
+      },
+      {
+        "image": "/work/qrezy/design.webp",
+        "caption": "Step two of creating a code. The preview is scored while you change it."
+      },
+      {
+        "image": "/work/qrezy/editor.webp",
+        "caption": "The scan-page editor, with layers on the left and styling on the right."
+      },
+      {
+        "image": "/work/qrezy/scan-pages.webp",
+        "caption": "Three scan pages: a tasting menu, a table booking on WhatsApp and hotel Wi-Fi."
+      },
+      {
+        "image": "/work/qrezy/admin.webp",
+        "caption": "The admin console, where templates are published or hidden."
+      }
+    ],
+    "links": {
+      "live": "https://qrezy.miftaul.com"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "A scan check that reads every design the way a phone would and blocks the ones that fail.",
+          "Codes that can be redirected by device, country or time of day.",
+          "An AI assistant that answers questions about scans and cites its numbers."
+        ]
+      },
+      {
+        "heading": "In numbers",
+        "body": [
+          "92 scan-page templates with a visual editor.",
+          "Around 240 API endpoints behind the app and the admin console."
+        ]
+      },
+      {
+        "heading": "Security",
+        "body": [
+          "Two-factor sign-in, and a limit of 10 sign-in attempts a minute.",
+          "API keys are stored as hashes, so a leaked database would not reveal them.",
+          "Outgoing webhooks are signed, so the receiver can check where they came from."
+        ]
+      },
+      {
+        "heading": "Status",
+        "body": [
+          "Concept product. The marketing site is live, and the app runs locally with sample data."
+        ]
+      }
+    ],
+    "onHome": true
+  },
+  {
+    "id": "eizen",
+    "name": "Eizen - Desktop App for Coding Agents",
+    "year": "2026",
+    "discipline": "Software",
+    "role": "Full Stack AI Engineer",
+    "problem": "Coding agents running side by side overwrite each other's files and wait on approval prompts nobody sees.",
+    "outcome": "Eizen runs Claude Code, Codex and OpenCode in one desktop window. Each thread gets its own copy of the code, port and browser.",
+    "builtWith": "Tauri, Rust, SQLite, React, TypeScript, Node.js, Claude Agent SDK",
+    "accent": "#EF6A52",
+    "plate": {
+      "src": "/work/eizen/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Eizen: agents side by side, a meeting transcript and the built-in browser."
+    },
+    "gallery": [
+      {
+        "image": "/work/eizen/agents.webp",
+        "caption": "Three agents side by side. The middle one is waiting for approval to run a migration."
+      },
+      {
+        "image": "/work/eizen/browser.webp",
+        "caption": "An agent filling in a form in its own browser panel."
+      },
+      {
+        "image": "/work/eizen/diff.webp",
+        "caption": "Uncommitted changes next to the thread that made them."
+      },
+      {
+        "image": "/work/eizen/meetings.webp",
+        "caption": "A transcribed customer interview with decisions and action items."
+      }
+    ],
+    "links": {
+      "live": "https://eizen.miftaul.com"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "The Rust backend, the desktop packaging and new features on top of Offsite, an open project by Nazmus Sayad.",
+          "Separate git worktrees, with a merge that stops before touching the main branch if there is a conflict.",
+          "Meeting notes transcribed on the computer, with speakers labelled."
+        ]
+      },
+      {
+        "heading": "In numbers",
+        "body": [
+          "3 coding agents in one window.",
+          "880+ automated tests on the Rust side."
+        ]
+      },
+      {
+        "heading": "Security",
+        "body": [
+          "Risky commands wait for approval on a card that shows the exact command and the reason.",
+          "The branch is saved after every turn, so any change can be undone."
+        ]
+      }
+    ],
+    "onHome": true
+  },
+  {
+    "id": "roepo",
+    "name": "Roepo - Shift Filling for Staffing Agencies",
+    "year": "2026",
+    "discipline": "Platform",
+    "role": "Full Stack AI Engineer",
+    "problem": "Staffing agencies fill open shifts by phone, and start again when someone cancels.",
+    "outcome": "Roepo finds suitable people for a shift, offers it to them on WhatsApp and books the first one who accepts.",
+    "builtWith": "Laravel, PostgreSQL, pgvector, Next.js, TypeScript, WhatsApp",
+    "accent": "#14493A",
+    "plate": {
+      "src": "/work/roepo/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Roepo: the day view, candidates, an approval and the insights page."
+    },
+    "gallery": [
+      {
+        "image": "/work/roepo/today.webp",
+        "caption": "The planner's morning: shifts that need people, and what needs a decision."
+      },
+      {
+        "image": "/work/roepo/shift.webp",
+        "caption": "One shift, with its offers and its priority score."
+      },
+      {
+        "image": "/work/roepo/candidates.webp",
+        "caption": "Who was checked for a shift, and why each person was ruled out."
+      },
+      {
+        "image": "/work/roepo/approval.webp",
+        "caption": "A booking waiting for approval, with the ranking that led to it."
+      },
+      {
+        "image": "/work/roepo/rescues.webp",
+        "caption": "Cancelled shifts on their way to a replacement."
+      },
+      {
+        "image": "/work/roepo/insights.webp",
+        "caption": "Hours saved and shifts filled, counted from confirmed bookings."
+      }
+    ],
+    "links": {},
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "Matching by role, availability, rest time and certificates. Everyone ruled out has a reason next to their name.",
+          "3 levels of automation, from suggestions only to full autopilot, with one button that pauses everything.",
+          "A planner dashboard in English, French and Arabic."
+        ]
+      },
+      {
+        "heading": "In numbers",
+        "body": [
+          "1,100+ automated tests on the backend."
+        ]
+      },
+      {
+        "heading": "Security",
+        "body": [
+          "Each agency's data is separated by default. A query that doesn't say which agency it is for fails instead of leaking.",
+          "Keys for the planning system and WhatsApp are stored encrypted.",
+          "The AI writes messages and has no say in who is allowed to work."
+        ]
+      },
+      {
+        "heading": "Status",
+        "body": [
+          "Runs locally with a demo agency. The names and figures in the pictures are samples."
+        ]
+      }
+    ],
+    "onHome": true
+  },
+  {
+    "id": "crewline",
+    "name": "Crewline - AI Support Team on Your PC",
+    "year": "2026",
+    "discipline": "Software",
+    "role": "Full Stack AI Engineer",
+    "problem": "Small online shops answer the same questions all day. Cloud helpdesks can help, but they take customer data off the premises.",
+    "outcome": "Crewline is a Windows app with 6 AI agents that answer chat and phone, look up orders and refund small ones by the owner's rules.",
+    "builtWith": "Electron, React, TypeScript, llama.cpp, whisper.cpp, Kokoro, SQLite",
+    "accent": "#F0AE3C",
+    "plate": {
+      "src": "/work/crewline/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Crewline: conversations, the agent map and a flow being tested."
+    },
+    "gallery": [
+      {
+        "image": "/work/crewline/conversations.webp",
+        "caption": "A large refund waiting for the owner, with every step the agents took."
+      },
+      {
+        "image": "/work/crewline/agents.webp",
+        "caption": "How a message moves from chat or phone through the crew."
+      },
+      {
+        "image": "/work/crewline/flow.webp",
+        "caption": "Testing the returns flow on a sample order."
+      },
+      {
+        "image": "/work/crewline/widget.webp",
+        "caption": "The chat widget on the sample shop, answering from the manual."
+      }
+    ],
+    "links": {
+      "live": "https://crewline.miftaul.com"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "6 agents with separate jobs. One of them checks every reply against its sources before it is sent.",
+          "Refund rules the owner writes as plain steps and tests before switching on.",
+          "Voice and chat that run on the shop's own computer."
+        ]
+      },
+      {
+        "heading": "Security",
+        "body": [
+          "Customer messages stay on the shop's computer.",
+          "Refunds over the owner's limit wait for a person. In the demo store that limit is $300.",
+          "Every reply shows the passage it came from."
+        ]
+      },
+      {
+        "heading": "Status",
+        "body": [
+          "In development. The shop in the pictures is a sample store."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "sociolo",
+    "name": "Sociolo - Social Media Workspace",
+    "year": "2026",
+    "discipline": "Platform",
+    "role": "Full Stack AI Engineer",
+    "problem": "Social media teams plan in a spreadsheet, get approval by email and publish from several apps.",
+    "outcome": "Sociolo keeps planning, writing, approval, publishing and reporting in one workspace for 9 networks.",
+    "builtWith": "Next.js, React, TypeScript, Go, AWS Lambda, DynamoDB",
+    "accent": "#F6D33C",
+    "plate": {
+      "src": "/work/sociolo/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Sociolo: the home screen, the composer and the calendar."
+    },
+    "gallery": [
+      {
+        "image": "/work/sociolo/home.webp",
+        "caption": "The start of the day, with failed posts and expiring connections at the top."
+      },
+      {
+        "image": "/work/sociolo/calendar.webp",
+        "caption": "A month across three brands. Empty days and overlapping posts are pointed out."
+      },
+      {
+        "image": "/work/sociolo/composer.webp",
+        "caption": "Writing a post, with the network preview and the checks."
+      },
+      {
+        "image": "/work/sociolo/studio.webp",
+        "caption": "The campaign planner after it has drafted a 30-day plan."
+      },
+      {
+        "image": "/work/sociolo/approvals.webp",
+        "caption": "Posts waiting for a manager or a client."
+      },
+      {
+        "image": "/work/sociolo/analytics.webp",
+        "caption": "Results by network, with a box for asking questions about them."
+      }
+    ],
+    "links": {},
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "One post adapted to each network, with a live preview of each version.",
+          "Checks for caption length, missing alt text and expired connections, each with a one-click fix.",
+          "A planner that turns a goal into a 30-day plan and drafts."
+        ]
+      },
+      {
+        "heading": "Control",
+        "body": [
+          "Clients approve by link, with no account needed.",
+          "The AI drafts, and a person accepts each stage before the next one starts."
+        ]
+      },
+      {
+        "heading": "Status",
+        "body": [
+          "The interface runs on demo data. The Go backend is written and still has to be connected."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "mosaic-millenia",
+    "name": "Mosaic Millenia - Home Services Marketplace",
+    "year": "2026",
+    "discipline": "Platform",
+    "role": "Full Stack Engineer",
+    "problem": "Homeowners pay deposits to contractors they have just met, and contractors do the work and wait for the money.",
+    "outcome": "Homeowners compare bids from checked contractors. The money is held and released one stage at a time, after the homeowner approves the work.",
+    "builtWith": "Next.js, TypeScript, PostgreSQL, Drizzle ORM, Stripe, Tailwind CSS",
+    "accent": "#1B4FD8",
+    "plate": {
+      "src": "/work/mosaic-millenia/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Mosaic Millenia: comparing bids, the admin dashboard, the ledger and contractor earnings."
+    },
+    "gallery": [
+      {
+        "image": "/work/mosaic-millenia/compare.webp",
+        "caption": "Three bids side by side, with price, timeline and rating."
+      },
+      {
+        "image": "/work/mosaic-millenia/release.webp",
+        "caption": "Approving a milestone, with the amounts stated before the money moves."
+      },
+      {
+        "image": "/work/mosaic-millenia/messages.webp",
+        "caption": "Messages before a contract. Contact details are still hidden."
+      },
+      {
+        "image": "/work/mosaic-millenia/earnings.webp",
+        "caption": "A contractor's payouts, including one that was blocked and why."
+      },
+      {
+        "image": "/work/mosaic-millenia/admin.webp",
+        "caption": "The operations dashboard."
+      },
+      {
+        "image": "/work/mosaic-millenia/ledger.webp",
+        "caption": "The payment ledger for one project."
+      },
+      {
+        "image": "/work/mosaic-millenia/verification.webp",
+        "caption": "Checking a contractor's licence."
+      }
+    ],
+    "links": {
+      "live": "https://mosaicmillenia.com"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "Accounts, projects and bidding on a real API and database.",
+          "Bidding that stays open for up to 21 days, with a private maximum contractors never see.",
+          "An admin console for licence checks, disputes and failed payouts."
+        ]
+      },
+      {
+        "heading": "Security",
+        "body": [
+          "Phone numbers, emails and links are removed from messages until a project is awarded and funded.",
+          "Sign-in locks for 15 minutes after 10 wrong passwords, and a code allows 5 tries.",
+          "Passwords and sessions are stored as hashes.",
+          "Two people can't accept different bids on one project, because the database locks it."
+        ]
+      },
+      {
+        "heading": "Status",
+        "body": [
+          "Accounts and bidding work today. Payments and the admin console are finished as screens, with sample amounts."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "bindu",
+    "name": "Bindu - Blood Donation App",
+    "year": "2026",
+    "discipline": "Platform",
+    "role": "Full Stack Engineer",
+    "problem": "In Bangladesh, families who need blood post on Facebook and wait. The post mostly reaches people who are far away or have the wrong blood group.",
+    "outcome": "Bindu alerts compatible donors nearby, closest first, and widens the circle until someone agrees. It works in Bangla, and a request can be spoken.",
+    "builtWith": "React Native, Expo, NestJS, MySQL, Drizzle ORM, TypeScript",
+    "accent": "#B3122B",
+    "plate": {
+      "src": "/work/bindu/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Bindu: home, a new request, a request in detail, the bedside code and the donor passport."
+    },
+    "gallery": [
+      {
+        "image": "/work/bindu/request.webp",
+        "caption": "Asking for blood. The form can be filled in by voice."
+      },
+      {
+        "image": "/work/bindu/donor.webp",
+        "caption": "The donor's side: the request, the bedside code and the passport."
+      },
+      {
+        "image": "/work/bindu/community.webp",
+        "caption": "A donation circle, the Rh-negative network and a chat."
+      },
+      {
+        "image": "/work/bindu/reach.webp",
+        "caption": "Paying for a wider alert, supporting the service, and settings."
+      }
+    ],
+    "links": {},
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "Alerts that grow from 3 to 10, 30 and 60 km, by app, SMS and phone call.",
+          "Voice requests in Bangla that fill in the blood group, bags, hospital and time.",
+          "Donor circles for patients who need blood every few weeks."
+        ]
+      },
+      {
+        "heading": "In numbers",
+        "body": [
+          "130+ API endpoints and 230+ automated tests.",
+          "Donors are contacted only after their rest period: 90 days for men, 120 for women."
+        ]
+      },
+      {
+        "heading": "Security",
+        "body": [
+          "A 6-digit code confirms each donation at the bedside.",
+          "Donors who come from a shared link confirm a code before they see the family's phone number. Wrong guesses are limited.",
+          "Messages that ask for money are flagged. Donors are never paid."
+        ]
+      },
+      {
+        "heading": "Status",
+        "body": [
+          "Built and not yet in the app stores. The people in the pictures are demo accounts."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "qrezy-landing",
+    "name": "Qrezy Landing Page",
+    "year": "2026",
+    "discipline": "Landing page",
+    "role": "Frontend Engineer",
+    "problem": "A page that says \"our QR codes scan\" asks visitors to take it on trust.",
+    "outcome": "The Qrezy site lets visitors try it: write a prompt, get 4 designs and watch one fail the scan check.",
+    "builtWith": "Next.js, React, TypeScript, Tailwind CSS, Lenis",
+    "accent": "#3B2EFF",
+    "plate": {
+      "src": "/work/qrezy-landing/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Six sections of the Qrezy landing page."
+    },
+    "gallery": [
+      {
+        "image": "/work/qrezy-landing/hero.webp",
+        "caption": "The opening section, with a code being styled."
+      },
+      {
+        "image": "/work/qrezy-landing/studio.webp",
+        "caption": "Four designs from one prompt. The last one fails the scan check."
+      },
+      {
+        "image": "/work/qrezy-landing/customise.webp",
+        "caption": "Patterns, eyes, frames and brand colours."
+      },
+      {
+        "image": "/work/qrezy-landing/templates.webp",
+        "caption": "Templates for menus, portfolios, packaging and events."
+      },
+      {
+        "image": "/work/qrezy-landing/analytics.webp",
+        "caption": "The analytics section, with sample figures."
+      },
+      {
+        "image": "/work/qrezy-landing/steps.webp",
+        "caption": "The three steps from an idea to a printed code."
+      }
+    ],
+    "links": {
+      "live": "https://qrezy.miftaul.com"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "A working demo that reads the codes with a real decoder in the browser.",
+          "A side-by-side of static and dynamic codes that says which one to print.",
+          "Motion that runs only on screen and stops for visitors who ask for less of it."
+        ]
+      },
+      {
+        "heading": "Status",
+        "body": [
+          "Live in demo mode. Customer names and figures are placeholders."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "eizen-landing",
+    "name": "Eizen Landing Page",
+    "year": "2026",
+    "discipline": "Landing page",
+    "role": "Frontend Engineer",
+    "problem": "Git worktrees are hard to explain, and developers close pages that read like advertising.",
+    "outcome": "The Eizen site explains parallel agents with diagrams that run. Three branches leave main, one stops at a conflict and two merge.",
+    "builtWith": "Next.js, React, TypeScript, CSS",
+    "accent": "#F0A53A",
+    "plate": {
+      "src": "/work/eizen-landing/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Six sections of the Eizen landing page."
+    },
+    "gallery": [
+      {
+        "image": "/work/eizen-landing/hero.webp",
+        "caption": "The opening section, with three threads on separate ports."
+      },
+      {
+        "image": "/work/eizen-landing/lanes.webp",
+        "caption": "Three agents on three branches. One would conflict, so it stops."
+      },
+      {
+        "image": "/work/eizen-landing/features.webp",
+        "caption": "What every thread gets."
+      },
+      {
+        "image": "/work/eizen-landing/idea.webp",
+        "caption": "The idea behind the name."
+      },
+      {
+        "image": "/work/eizen-landing/memory.webp",
+        "caption": "Click a line of code to read why it was written."
+      },
+      {
+        "image": "/work/eizen-landing/night-shift.webp",
+        "caption": "Queueing work for the night."
+      }
+    ],
+    "links": {
+      "live": "https://eizen.miftaul.com"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "Explainers that play the real steps, with one section visitors can operate themselves.",
+          "A page for each feature, so each can be found in search.",
+          "An llms.txt file, so AI assistants can read the site.",
+          "Full content without scripts or motion."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "crewline-landing",
+    "name": "Crewline Landing Page",
+    "year": "2026",
+    "discipline": "Landing page",
+    "role": "Frontend Engineer",
+    "problem": "Shop owners have seen plenty of chatbots and worry about handing one their refunds.",
+    "outcome": "The Crewline site starts from the owner's inbox, then shows what the agents may do alone and what waits for a person.",
+    "builtWith": "Next.js, React, TypeScript, CSS",
+    "accent": "#F0AE3C",
+    "plate": {
+      "src": "/work/crewline-landing/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Crewline landing page: the opening, the five questions and the agents."
+    },
+    "gallery": [
+      {
+        "image": "/work/crewline-landing/hero.webp",
+        "caption": "The opening section, over archive switchboard film."
+      },
+      {
+        "image": "/work/crewline-landing/questions.webp",
+        "caption": "The five questions most shops answer all day."
+      },
+      {
+        "image": "/work/crewline-landing/shops.webp",
+        "caption": "The kinds of shop it was made for."
+      },
+      {
+        "image": "/work/crewline-landing/agents.webp",
+        "caption": "Six agents and what each one does."
+      },
+      {
+        "image": "/work/crewline-landing/privacy.webp",
+        "caption": "What stays on the owner's computer."
+      },
+      {
+        "image": "/work/crewline-landing/rules.webp",
+        "caption": "A refund rule, as the owner would read it."
+      }
+    ],
+    "links": {
+      "live": "https://crewline.miftaul.com"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "Small live versions of approvals, photo checks, routing and the refund limit.",
+          "A telephone-exchange theme, with a red cord that runs down the page.",
+          "A plain section on what stays on the computer and what gets downloaded."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "sociolo-landing",
+    "name": "Sociolo Landing Page",
+    "year": "2026",
+    "discipline": "Landing page",
+    "role": "Frontend Engineer",
+    "problem": "Social media tools sell with long feature lists, and the lists look alike.",
+    "outcome": "The Sociolo site follows one post from idea to result, with the real product on screen at each step.",
+    "builtWith": "Next.js, React, TypeScript, Tailwind CSS, Motion",
+    "accent": "#F6D33C",
+    "plate": {
+      "src": "/work/sociolo-landing/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Sociolo landing page: the opening, the planner and the five steps."
+    },
+    "gallery": [
+      {
+        "image": "/work/sociolo-landing/hero.webp",
+        "caption": "The opening section."
+      },
+      {
+        "image": "/work/sociolo-landing/steps.webp",
+        "caption": "The five steps, with the app in view."
+      },
+      {
+        "image": "/work/sociolo-landing/planner.webp",
+        "caption": "The campaign planner section."
+      },
+      {
+        "image": "/work/sociolo-landing/details.webp",
+        "caption": "Smaller features, each shown with a piece of the interface."
+      },
+      {
+        "image": "/work/sociolo-landing/mobile.webp",
+        "caption": "The phone version, for fixing a failed post on the move."
+      },
+      {
+        "image": "/work/sociolo-landing/pricing.webp",
+        "caption": "Four plans. People who only approve posts are free."
+      }
+    ],
+    "links": {},
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "5 steps in one sticky section. The text moves while the product window changes.",
+          "Product pictures captured from the running app.",
+          "Separate pages for features, teams, pricing, help and a blog, each with its own metadata."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "promohive-landing",
+    "name": "PromoHive Website",
+    "year": "2026",
+    "discipline": "Landing page",
+    "role": "Full Stack Engineer",
+    "problem": "PromoHive needed to show what the team can do before its clients had approved any write-ups.",
+    "outcome": "The site proves it with 5 free tools that run in the browser, and explains how a project goes from brief to release.",
+    "builtWith": "Next.js, React, TypeScript, Tailwind CSS, Neon Postgres",
+    "accent": "#FFAE2B",
+    "plate": {
+      "src": "/work/promohive-landing/cover.webp",
+      "focus": "50% 50%",
+      "caption": "PromoHive website: the opening, the services and the free tools."
+    },
+    "gallery": [
+      {
+        "image": "/work/promohive-landing/hero.webp",
+        "caption": "The opening section, with the tools along the bottom."
+      },
+      {
+        "image": "/work/promohive-landing/services.webp",
+        "caption": "Services, all starting from one brief."
+      },
+      {
+        "image": "/work/promohive-landing/tools.webp",
+        "caption": "The five free tools."
+      },
+      {
+        "image": "/work/promohive-landing/habits.webp",
+        "caption": "Habits the team holds every project to."
+      },
+      {
+        "image": "/work/promohive-landing/process.webp",
+        "caption": "How a brief becomes a release."
+      },
+      {
+        "image": "/work/promohive-landing/faq.webp",
+        "caption": "Questions people ask before starting."
+      }
+    ],
+    "links": {
+      "live": "https://promohive.org"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "5 free tools: uptime, cron, colour palette, UTM links and ad copy.",
+          "An admin for the team, work and tools. Publishing refreshes only the pages that changed.",
+          "Dialogs that become bottom sheets on phones and can be dragged away."
+        ]
+      },
+      {
+        "heading": "Speed and search",
+        "body": [
+          "Every page is static, and the build fails if one stops being static.",
+          "Every page has its own title, description and share image. AI assistants get a Markdown version."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "mosaic-millenia-landing",
+    "name": "Mosaic Millenia Landing Page",
+    "year": "2026",
+    "discipline": "Landing page",
+    "role": "Frontend Engineer",
+    "problem": "Homeowners worry about being cheated, and contractors worry about not being paid.",
+    "outcome": "One page speaks to both by following the money, from the first bid to the last released payment.",
+    "builtWith": "Next.js, React, TypeScript, Tailwind CSS",
+    "accent": "#1B4FD8",
+    "plate": {
+      "src": "/work/mosaic-millenia-landing/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Mosaic Millenia landing page: the opening, the categories and the safety section."
+    },
+    "gallery": [
+      {
+        "image": "/work/mosaic-millenia-landing/hero.webp",
+        "caption": "The opening section, with a sample project and its bids."
+      },
+      {
+        "image": "/work/mosaic-millenia-landing/steps.webp",
+        "caption": "The four steps from idea to finished job."
+      },
+      {
+        "image": "/work/mosaic-millenia-landing/safety.webp",
+        "caption": "How both sides are protected."
+      },
+      {
+        "image": "/work/mosaic-millenia-landing/categories.webp",
+        "caption": "Work people can post."
+      }
+    ],
+    "links": {
+      "live": "https://mosaicmillenia.com"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "A sample kitchen project with bids and the amount held, visible before any reading.",
+          "4 steps: post, compare, fund and approve.",
+          "Contractor checks, held payments and dispute review in one section, because both sides ask about them."
+        ]
+      },
+      {
+        "heading": "Status",
+        "body": [
+          "Live. Testimonials are placeholders until the marketplace has members."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "bindu-landing",
+    "name": "Bindu Landing Page",
+    "year": "2026",
+    "discipline": "Landing page",
+    "role": "Frontend Engineer",
+    "problem": "Visitors may need blood right now or may be deciding whether to donate. Both need an answer quickly, in Bangla.",
+    "outcome": "The Bindu site shows how a request spreads from the hospital bed, and tells donors when they can give.",
+    "builtWith": "Next.js, React, TypeScript, Tailwind CSS, Motion",
+    "accent": "#FF5B72",
+    "plate": {
+      "src": "/work/bindu-landing/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Bindu landing page: the opening, donation circles and the blood group checker."
+    },
+    "gallery": [
+      {
+        "image": "/work/bindu-landing/hero.webp",
+        "caption": "The opening section, in English."
+      },
+      {
+        "image": "/work/bindu-landing/waves.webp",
+        "caption": "The second wave: 10 km, with SMS."
+      },
+      {
+        "image": "/work/bindu-landing/bedside.webp",
+        "caption": "Confirming a donation with a code."
+      },
+      {
+        "image": "/work/bindu-landing/compatibility.webp",
+        "caption": "Who can give to whom."
+      },
+      {
+        "image": "/work/bindu-landing/app.webp",
+        "caption": "Screens from the app, in Bangla."
+      },
+      {
+        "image": "/work/bindu-landing/circles.webp",
+        "caption": "Circles for patients who need blood every few weeks."
+      }
+    ],
+    "links": {},
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "A map that grows from 3 to 60 km as the reader scrolls.",
+          "Bangla first and English second, each with its own address for search engines.",
+          "A blood group checker that shows who can give to whom."
+        ]
+      },
+      {
+        "heading": "Status",
+        "body": [
+          "The site collects emails for the launch. The stories are examples and say so."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "roepo-landing",
+    "name": "Roepo Landing Page",
+    "year": "2026",
+    "discipline": "Landing page",
+    "role": "Frontend Engineer",
+    "problem": "Agency owners hear \"AI books your staff\" and picture a system they can't check.",
+    "outcome": "The Roepo site shows what the assistant does at each step, who it asked and where a planner stays in charge.",
+    "builtWith": "Next.js, React, TypeScript, CSS",
+    "accent": "#14493A",
+    "plate": {
+      "src": "/work/roepo-landing/cover.webp",
+      "focus": "50% 50%",
+      "caption": "Roepo landing page: the opening, the roles and the employee section."
+    },
+    "gallery": [
+      {
+        "image": "/work/roepo-landing/hero.webp",
+        "caption": "The opening section, with an offer being accepted."
+      },
+      {
+        "image": "/work/roepo-landing/jobs.webp",
+        "caption": "The four jobs Roepo takes over."
+      },
+      {
+        "image": "/work/roepo-landing/roles.webp",
+        "caption": "The roles agencies fill."
+      },
+      {
+        "image": "/work/roepo-landing/employees.webp",
+        "caption": "What an employee sees."
+      },
+      {
+        "image": "/work/roepo-landing/control.webp",
+        "caption": "The three levels of automation."
+      }
+    ],
+    "links": {},
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "A WhatsApp offer, the answer and the booking on the first screen.",
+          "Separate sections for planners and for employees.",
+          "Structured data for the product, pricing, questions and video chapters."
+        ]
+      },
+      {
+        "heading": "Status",
+        "body": [
+          "Figures come from the demo agency, and the page says so."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "heobz",
+    "name": "Heobz",
+    "year": "2024",
+    "discipline": "Storefront",
+    "role": "Full Stack Developer",
+    "problem": "A fresh-food store in Vietnam charged every order its own courier, so two neighbours paid twice for one trip.",
+    "outcome": "Orders near each other now split one delivery fee, and the cart survives a dropped connection.",
+    "builtWith": "React, Node.js, Redux, Tailwind CSS",
+    "accent": "#f59e0b",
+    "plate": {
+      "src": "/heobz_image.webp",
+      "caption": "The Heobz storefront."
+    },
+    "gallery": [],
+    "links": {},
+    "case": [
+      {
+        "heading": "Results",
+        "body": [
+          "Checkout completion went up by 25%.",
+          "Load time went down by 35%."
+        ]
+      },
+      {
+        "heading": "What I built",
+        "body": [
+          "A shipping engine that groups nearby orders and splits the fee by distance.",
+          "A cart that is still there when a phone loses signal during checkout.",
+          "Lighter pages for mid-range phones on mobile data."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "hex-housing",
+    "name": "Hex Housing",
+    "year": "2023",
+    "discipline": "Search",
+    "role": "Full Stack Developer",
+    "problem": "Tenants had to create an account before they could find out whether anything was listed near them.",
+    "outcome": "Rental search now starts from the visitor's location, with no sign-up.",
+    "builtWith": "Next.js, Tailwind CSS, NextUI, SWR",
+    "accent": "#10b981",
+    "plate": {
+      "src": "/hexhousing_image.webp",
+      "caption": "Rental search by location."
+    },
+    "gallery": [],
+    "links": {},
+    "case": [
+      {
+        "heading": "Results",
+        "body": [
+          "10,000+ people have used it to find homes near them.",
+          "Search latency came down by 40%."
+        ]
+      },
+      {
+        "heading": "What I built",
+        "body": [
+          "Search by radius from the browser's location.",
+          "A query that rules out far-away listings first and measures only the rest.",
+          "Smaller responses with just the fields a result card shows."
+        ]
+      }
+    ],
+    "onHome": false
+  },
+  {
+    "id": "ancient-origins",
+    "name": "Ancient Origins",
+    "year": "2023",
+    "discipline": "Landing page",
+    "role": "Frontend Developer",
+    "problem": "The old landing page looked different in each browser and fell apart below tablet width.",
+    "outcome": "A responsive rebuild in plain HTML and CSS that the client's own team can edit.",
+    "builtWith": "HTML, CSS, Bootstrap",
+    "accent": "#8b5cf6",
+    "plate": {
+      "src": "/image_Ancient_Origins.webp",
+      "caption": "The Ancient Origins landing page."
+    },
+    "gallery": [
+      {
+        "image": "/work/ancient-origins/hero.webp",
+        "caption": "The top of the page."
+      },
+      {
+        "image": "/work/ancient-origins/plans.webp",
+        "caption": "The three membership plans."
+      },
+      {
+        "image": "/work/ancient-origins/magazine.webp",
+        "caption": "The magazine section."
+      }
+    ],
+    "links": {
+      "live": "https://mazharulislam4.github.io/Ancient_Origins/"
+    },
+    "case": [
+      {
+        "heading": "What I built",
+        "body": [
+          "A layout that starts from the smallest phone and adds columns as space allows.",
+          "Fixes checked in the browsers where the old page had failed.",
+          "No build step, so changing a headline takes a text editor."
+        ]
+      }
+    ],
+    "onHome": false
+  }
+]

@@ -1,90 +1,51 @@
 import type { Metadata } from "next";
-import ResumeDocument from "@/components/resume/ResumeDocument";
+import CvDocument, { fontHref, pageSize } from "@/components/resume/CvDocument";
 import ResumeToolbar from "@/components/resume/ResumeToolbar";
-import ResumeIntroReset from "@/components/resume/ResumeIntroReset";
+import { loadLiveCv } from "@/lib/resume/load";
+import { jsonLd, loadProfile, pageMetadata, personNode, PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/seo";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://miftaul.com";
-const RESUME_URL = `${SITE_URL}/resume`;
+export const revalidate = 60;
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
-export const metadata: Metadata = {
-  title: "Miftaul Islam Shuvro Resume | Full Stack Developer",
+export const metadata: Metadata = pageMetadata({
+  title: "Resume: Full Stack AI Engineer",
   description:
-    "Official resume of Miftaul Islam Shuvro, Full Stack Developer with expertise in React, Next.js, Node.js, NestJS, AWS, and scalable SaaS architecture.",
-  keywords: [
-    "Miftaul Islam Shuvro resume",
-    "Full Stack Developer resume",
-    "React Next.js Node.js developer",
-    "NestJS AWS developer",
-    "Bangladesh software engineer",
-  ],
-  alternates: {
-    canonical: RESUME_URL,
-  },
-  openGraph: {
-    title: "Miftaul Islam Shuvro Resume | Full Stack Developer",
-    description:
-      "Explore the resume of Miftaul Islam Shuvro: projects, experience, skills, and education.",
-    url: RESUME_URL,
-    siteName: "Miftaul Islam Shuvro Portfolio",
-    type: "profile",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Miftaul Islam Shuvro Resume | Full Stack Developer",
-    description:
-      "Projects, experience, skills, and education of Miftaul Islam Shuvro.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
-};
+    "Resume of Miftaul Islam Shuvro, full stack AI engineer in Dhaka: roles at Web Makers Ltd. and Solution Insurance Group, plus CreBrains, Meetyy and Axivo.",
+  path: "/resume",
+  type: "profile",
+});
 
-export default function ResumePage() {
+export default async function ResumePage() {
+  const [profile, { cv, roles, version }] = await Promise.all([loadProfile(), loadLiveCv()]);
+  const font = fontHref(cv.style);
+  const { mm } = pageSize(cv.style);
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    name: "Miftaul Islam Shuvro Resume",
-    url: RESUME_URL,
-    mainEntity: {
-      "@type": "Person",
-      name: "Miftaul Islam Shuvro",
-      jobTitle: "Full Stack Developer",
-      url: SITE_URL,
-      email: "mailto:miftaulislam005@gmail.com",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Dhaka",
-        addressCountry: "Bangladesh",
+    "@graph": [
+      personNode(profile),
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE_URL}/resume`,
+        url: `${SITE_URL}/resume`,
+        name: "Resume of Miftaul Islam Shuvro",
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": PERSON_ID },
       },
-      sameAs: [
-        "https://github.com/miftaulislam",
-        "https://www.linkedin.com/in/miftaulislam/",
-      ],
-    },
+    ],
   };
 
   return (
-    <main className="min-h-screen bg-slate-200 print:bg-white">
-      <ResumeIntroReset />
+    <main className="min-h-screen bg-slate-200 text-slate-900 [color-scheme:light] print:bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }}
       />
-      <ResumeToolbar />
-      <div className="px-4 py-6 print:p-0">
-        <ResumeDocument />
+      {font ? <link rel="stylesheet" href={font} precedence="default" /> : null}
+      <style>{`@page{size:${mm.width}mm ${mm.height}mm;margin:${mm.y}mm ${mm.x}mm}`}</style>
+      <ResumeToolbar version={version} />
+      <div className="cv-fluid px-4 py-6 print:p-0">
+        <div id="cv-print-root" className="mx-auto w-full max-w-[1200px] bg-white px-5 py-7 shadow-[0_16px_42px_rgba(15,23,42,0.16)] sm:px-[78px] sm:py-[40px] print:max-w-none print:p-0 print:shadow-none">
+          <CvDocument cv={cv} roles={roles} />
+        </div>
       </div>
     </main>
   );

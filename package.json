@@ -8,21 +8,21 @@
     "start": "next start",
     "lint": "eslint",
     "db:migrate": "node scripts/db/migrate.mjs",
-    "db:seed": "node scripts/db/seed.mjs"
+    "db:seed": "node scripts/db/seed.mjs",
+    "db:seed:skills": "node scripts/db/seed-skills-v2.mjs",
+    "db:seed:projects": "node scripts/db/seed-projects.mjs",
+    "db:migrate:uploads": "node scripts/db/migrate-uploads-to-blob.mjs"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
     "@neondatabase/serverless": "^1.0.2",
-    "@splinetool/react-spline": "^4.1.0",
+    "@sparticuz/chromium": "148.0.0",
+    "@vercel/blob": "^2.8.0",
     "framer-motion": "^12.38.0",
-    "gsap": "^3.15.0",
-    "lenis": "^1.3.23",
     "lucide-react": "^1.8.0",
     "next": "16.2.3",
     "nodemailer": "^8.0.5",
     "puppeteer": "^24.41.0",
     "react": "19.2.4",
-    "react-countup": "^6.5.3",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.72.1"
   },

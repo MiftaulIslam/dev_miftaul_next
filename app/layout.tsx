@@ -1,57 +1,43 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import LenisProvider from "@/components/LenisProvider";
-import Navbar from "@/components/navbar/Navbar";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], display: "swap" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
+// Only small labels use it, so it does not compete with the hero for bandwidth.
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  title: "Miftaul Islam Shuvro — Full Stack Developer",
+  // Resolves relative canonical, og:url and og:image paths against production.
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Miftaul Islam Shuvro, Full Stack AI Engineer", template: `%s | ${SITE_NAME}` },
   description:
-    "Full Stack Developer with 3+ years of experience building high-performance web applications, SaaS platforms, and microservices. React, Next.js, Node.js, NestJS, AWS.",
-  keywords: [
-    "Full Stack Developer",
-    "React",
-    "Next.js",
-    "NestJS",
-    "AWS",
-    "Miftaul Islam Shuvro",
-  ],
-  authors: [{ name: "Miftaul Islam Shuvro", url: "https://miftaul.dev" }],
-  icons: {
-    icon: "/ariyan.webp",
-    apple: "/ariyan.webp",
-  },
-  openGraph: {
-    title: "Miftaul Islam Shuvro — Full Stack Developer",
-    description: "Premium portfolio — React, Next.js, NestJS, AWS and more.",
-    type: "website",
-  },
+    "Full stack AI engineer in Dhaka building SaaS and AI products with React, Next.js, Node.js, NestJS, GraphQL and AWS.",
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f5f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0f14" },
+  ],
+  viewportFit: "cover",
+};
+
+/** Applies a saved theme before first paint, so a reload never flashes the other one. */
+const THEME_SCRIPT = `try{var t=localStorage.theme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
-    >
-      <body className="min-h-full bg-background text-foreground overflow-x-hidden intro-active">
-        <Navbar />
-        <LenisProvider>{children}</LenisProvider>
-      </body>
+    // data-scroll-behavior lets Next turn smooth scrolling off during route changes.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${spaceGrotesk.variable} ${geistMono.variable} antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="min-h-dvh bg-page text-ink">{children}</body>
     </html>
   );
 }

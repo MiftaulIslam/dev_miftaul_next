@@ -3,8 +3,10 @@ import path from "node:path";
 
 import { neon } from "@neondatabase/serverless";
 
-function loadLocalEnv() {
-  const envPath = path.resolve(process.cwd(), ".env.local");
+import { V2_SKILL_SECTIONS } from "./data/skills-v2.mjs";
+
+function loadEnvFile(fileName) {
+  const envPath = path.resolve(process.cwd(), fileName);
   if (!existsSync(envPath)) return;
 
   const content = readFileSync(envPath, "utf8");
@@ -30,7 +32,7 @@ const settings = {
   totalProjects: 7,
   yearsOfExperience: 3,
   availability: "Open to Opportunities",
-  designations: ["Full Stack Developer", "Software Engineer", "Solution Architect"],
+  designations: ["Full Stack AI Engineer", "Software Engineer", "Solution Architect"],
   shortSummary:
     "I build high-performance **full stack applications** from elegant ***React interfaces*** to scalable ***Node.js / NestJS backends***.",
   primaryAvatar: "/ariyan_2.jpg",
@@ -47,7 +49,7 @@ const settings = {
   happyClients: 5,
   currentlyFocusedOn: ["NestJS Microservices", "AWS Architecture", "Golang", "System Design"],
   detailedSummary:
-    "I'm a Full Stack Developer with **3+ years** of experience crafting high-performance web applications and scalable backend systems.\n\nCurrently building ***enterprise SaaS*** at **Web Makers LTD** while taking on select freelance projects. I care deeply about **clean architecture, developer experience**, and shipping things that matter to users.",
+    "I'm a Full Stack AI Engineer with **3+ years** of experience crafting high-performance web applications and scalable backend systems.\n\nCurrently building ***enterprise SaaS*** at **Web Makers LTD** while taking on select freelance projects. I care deeply about **clean architecture, developer experience**, and shipping things that matter to users.",
 };
 
 const stackCategories = [
@@ -201,16 +203,16 @@ const projects = [
 
 const experiences = [
   {
-    title: "Full Stack Developer",
-    company: "Web Makers LTD",
+    title: "Software Engineer",
+    company: "Web Makers Ltd.",
     location: "Mohammadpur, Dhaka, Bangladesh",
     duration: "June 2025 - Present",
     type: "Full-time",
     description: [
-      "Developing ***SaaS applications*** in collaboration with a **10+ developer team**.",
-      "Architecting scalable microservices on ***AWS with NestJS and Golang***.",
-      "Leading front-end module development with **Next.js and React**.",
-      "Implementing **CI/CD pipelines** with Docker and cloud infrastructure.",
+      "Designed and deployed SaaS applications with a team of **10+ developers**.",
+      "Cut security incidents by **85%** with rate limiting and input validation, with no breaches in 6 months.",
+      "Brought API response time down from **800ms to 300ms** with queues and caching.",
+      "Worked as solution architect on the main features, from requirements to production.",
     ],
     tech: ["React", "Next.js", "NestJS", "Golang", "AWS", "Docker", "SQL", "NoSQL"],
     current: true,
@@ -223,10 +225,9 @@ const experiences = [
     duration: "Feb 2025 - June 2025",
     type: "Contractual",
     description: [
-      "Developed **3+ sub-projects** related to the core insurance application.",
-      "Improved application performance by **40%** through optimisation.",
-      "Built responsive UIs with **pixel-perfect design implementation**.",
-      "Collaborated with **2+ developers** on robust application delivery.",
+      "Cut initial load time from **4.2s to 1.1s** (74%) by adding infinite scroll and virtualization for large datasets.",
+      "Built a drag-and-drop form builder that lets non-technical staff create complex forms. Support tickets fell by **80%**.",
+      "Built **2+ smaller projects** around the core application.",
     ],
     tech: ["React", "Next.js", "Supabase", "TypeScript"],
     current: false,
@@ -234,15 +235,14 @@ const experiences = [
   },
   {
     title: "Full Stack Developer",
-    company: "Freelancer",
+    company: "Freelance",
     location: "Remote, Global",
     duration: "2023 - Present",
-    type: "Remote · Freelance",
+    type: "Remote",
     description: [
-      "Designed **5+ interactive dashboards** with real-time data visualisation.",
-      "Integrated ***GEO location features*** improving property search for **10K+ users**.",
-      "Delivered **full-stack solutions** for clients across real estate and analytics.",
-      "Built ***REST and GraphQL APIs*** with Node.js, NestJS, and Asp.Net Core.",
+      "Designed and deployed **5+ interactive dashboards** for executives in 3 industries, with real-time data over WebSocket and charts in D3.js and Recharts.",
+      "Hex Housing: built radius and proximity search for a property platform, used by **10K+ people** to find homes near them.",
+      "Homz eCommerce: built the store in Next.js and Supabase. Distance-based and shared delivery fees raised the checkout completion rate by **25%**, and load time fell by **35%**.",
     ],
     tech: ["React", "Next.js", "Node.js", "Asp.Net Core", "SQL", "NoSQL", "Docker"],
     current: true,
@@ -269,26 +269,24 @@ const blogs = [
   },
 ];
 
+// Samples for the dashboard. Never shown on the website.
 const reviews = [
   {
     clientName: "A. Rahman",
     clientRole: "Product Manager, Real Estate SaaS",
     quote: "Miftaul translated complex requirements into a smooth and reliable platform.",
-    rating: 5,
-    featured: true,
+    featured: false,
   },
   {
     clientName: "N. Hoang",
     clientRole: "Founder, eCommerce Startup",
     quote: "Fast execution, clear communication, and production-quality code from day one.",
-    rating: 5,
-    featured: true,
+    featured: false,
   },
   {
     clientName: "M. Karim",
     clientRole: "Engineering Lead",
     quote: "Strong backend ownership with thoughtful frontend delivery and clean architecture.",
-    rating: 5,
     featured: false,
   },
 ];
@@ -337,16 +335,21 @@ const messages = [
 ];
 
 async function run() {
-  loadLocalEnv();
+  // `.env.local` first so it keeps precedence over `.env`, matching how Next
+  // layers them. This repo actually keeps DATABASE_URL in `.env`.
+  loadEnvFile(".env.local");
+  loadEnvFile(".env");
 
   if (!process.env.DATABASE_URL) {
-    throw new Error("DATABASE_URL is missing. Add it to .env.local or your environment.");
+    throw new Error("DATABASE_URL is missing. Add it to .env.local, .env, or your environment.");
   }
 
   const sql = neon(process.env.DATABASE_URL);
 
   await sql`
     TRUNCATE TABLE
+      v2_skill_items,
+      v2_skill_sections,
       stack_tools,
       stack_categories,
       projects,
@@ -417,6 +420,44 @@ async function run() {
     }
   }
 
+  // The v2 reel reads its own tables — authored copy per section and per skill,
+  // which the flat v1 stack above does not model. Same content as
+  // `npm run db:seed:skills`, shared from one data module so a full seed and a
+  // skills-only seed can never disagree.
+  for (const [index, section] of V2_SKILL_SECTIONS.entries()) {
+    const sectionRows = await sql`
+      INSERT INTO v2_skill_sections (key, title, subtitle, description, layer, accent, sort_order, updated_at)
+      VALUES (
+        ${section.key},
+        ${section.title},
+        ${section.subtitle ?? ""},
+        ${section.description ?? ""},
+        ${section.layer ?? ""},
+        ${section.accent ?? "#60a5fa"},
+        ${section.sortOrder ?? index},
+        NOW()
+      )
+      RETURNING id;
+    `;
+    const sectionId = Number(sectionRows[0].id);
+
+    for (const [k, skill] of (section.skills ?? []).entries()) {
+      await sql`
+        INSERT INTO v2_skill_items (section_id, name, title, icon, note, weight, sort_order, updated_at)
+        VALUES (
+          ${sectionId},
+          ${skill.name},
+          ${skill.title ?? ""},
+          ${skill.icon ?? ""},
+          ${skill.note ?? ""},
+          ${Number(skill.weight) || 0.55},
+          ${skill.sortOrder ?? k},
+          NOW()
+        );
+      `;
+    }
+  }
+
   for (const [index, project] of projects.entries()) {
     await sql`
       INSERT INTO projects (
@@ -471,12 +512,11 @@ async function run() {
 
   for (const review of reviews) {
     await sql`
-      INSERT INTO reviews (client_name, client_role, quote, rating, featured, updated_at)
+      INSERT INTO reviews (client_name, client_role, quote, featured, updated_at)
       VALUES (
         ${review.clientName},
         ${review.clientRole},
         ${review.quote},
-        ${review.rating},
         ${review.featured},
         NOW()
       );

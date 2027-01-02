@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import {
-  dashboardCookieOptions,
+  createDashboardCookie,
   DASHBOARD_COOKIE,
   verifyDashboardPassword,
 } from "@/lib/dashboard/auth";
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   }
 
   const response = NextResponse.json({ success: true });
-  response.cookies.set(dashboardCookieOptions);
+  response.cookies.set(createDashboardCookie(password));
   return response;
 }
 

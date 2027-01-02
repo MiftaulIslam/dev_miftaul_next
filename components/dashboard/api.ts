@@ -25,6 +25,8 @@ export async function requestJson<T>(
 }
 
 export async function uploadAsset(file: File): Promise<{ url: string }> {
+  // Over this the host answers before the upload route can say why.
+  if (file.size > 4 * 1024 * 1024) throw new Error("This file is over 4MB. Choose a smaller one.");
   const body = new FormData();
   body.append("file", file);
   const response = await fetch("/api/dashboard/upload", {
