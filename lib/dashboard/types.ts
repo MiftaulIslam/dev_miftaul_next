@@ -1,3 +1,5 @@
+import type { Doc } from "../blog/doc";
+
 export interface SocialLink {
   iconName: string;
   link: string;
@@ -72,6 +74,7 @@ export interface ExperienceRecord {
   tech: string[];
   current: boolean;
   accent: string;
+  logo: string;
   sortOrder: number;
 }
 
@@ -80,8 +83,19 @@ export interface BlogRecord {
   title: string;
   slug: string;
   excerpt: string;
+  /** The body as plain text, for search and word counts. */
   content: string;
+  body: Doc;
+  /** Banner picture. */
+  cover: string;
+  coverAlt: string;
+  tags: string[];
+  /** Empty means the title and the excerpt. */
+  seoTitle: string;
+  seoDescription: string;
   published: boolean;
+  /** ISO date, or empty for a post that was never published. A future date keeps the post hidden until then. */
+  publishedAt: string;
   updatedAt: string;
 }
 

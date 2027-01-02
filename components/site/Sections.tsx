@@ -9,6 +9,7 @@ import PeekList from "@/components/site/PeekList";
 import { MoreLink, Points, Section, SectionHeading, Tags, WorkTogether } from "@/components/site/ui";
 import { cn } from "@/lib/cn";
 import { renderSummaryWithHighlights as rich } from "@/lib/dashboard/render-summary-highlights";
+import { rolePlace } from "@/lib/resume/cv";
 import type { ExperienceRecord, PortfolioSettings, ReviewRecord, SkillSection } from "@/lib/dashboard/types";
 import type { Heading, IconItem, Offering, Question, SiteContent, Title } from "@/lib/site-content";
 import { servicePath } from "@/lib/site-pages";
@@ -257,15 +258,23 @@ export function Experience({ roles, heading }: { roles: ExperienceRecord[]; head
               aria-hidden
               className={cn("absolute left-0 top-2.5 size-[11px] rounded-full border border-accent md:left-[7px]", role.current ? "bg-accent" : "bg-page")}
             />
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <Company className="text-2xl font-bold tracking-tight">{role.company}</Company>
-              <span className={cn("rounded-full px-3 py-1 text-[13px] font-semibold", role.current ? "bg-accent text-page" : "bg-open/12 text-open")}>
-                {role.current ? "Current" : role.location.split(",")[0]}
-              </span>
+            <div className="flex items-start gap-4 border-b border-line pb-5">
+              {role.logo ? (
+                <Image src={role.logo} alt="" width={96} height={96} className="size-12 shrink-0 rounded-xl border border-line bg-white object-contain" />
+              ) : (
+                <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-xl border border-line bg-card text-lg font-bold text-ink-2">{role.company.charAt(0)}</span>
+              )}
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <Company className="text-2xl font-bold tracking-tight">{role.company}</Company>
+                  {role.current ? <span className="rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-page">Current</span> : null}
+                </div>
+                <p className="mt-1 leading-relaxed text-ink-2">
+                  {role.title} <span className="text-ink-3">· {role.type ? `${role.type} · ` : ""}</span> <span className="whitespace-nowrap font-medium text-accent">{role.duration}</span>
+                </p>
+                {rolePlace(role) ? <p className="text-sm text-ink-3">{rolePlace(role)}</p> : null}
+              </div>
             </div>
-            <p className="mt-1.5 border-b border-line pb-5 leading-relaxed text-ink-2">
-              {role.title} <span className="text-ink-3">· {role.type} ·</span> <span className="font-medium text-accent">{role.duration}</span>
-            </p>
             <div className="mt-5">
               <Points items={role.description} render={rich} />
             </div>
@@ -407,7 +416,7 @@ export function ContactBand({ content }: { content: SiteContent }) {
   );
 }
 
-function ReviewCard({ review, className }: { review: ReviewRecord; className?: string }) {
+export function ReviewCard({ review, className }: { review: ReviewRecord; className?: string }) {
   return (
     <figure className={cn("flex flex-col rounded-xl border border-line bg-card p-5 sm:p-8", className)}>
       <Quote className="size-6 text-accent" aria-hidden />
@@ -434,7 +443,7 @@ export function Recommendations({ content, reviews }: { content: SiteContent; re
   if (!reviews.length) return null;
   return (
     <Section id="recommendations">
-      <SectionHeading {...content.recommendations} />
+      <SplitHeading heading={content.recommendations} href="/reviews" about="my reviews" />
       {reviews.length < 4 ? (
         <div className="mt-12 grid gap-4 sm:gap-6 lg:auto-cols-fr lg:grid-flow-col">
           {reviews.map((review) => (

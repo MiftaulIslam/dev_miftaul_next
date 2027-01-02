@@ -89,7 +89,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
     }
   };
 
-  const current = NAV.flatMap((g) => g.items).find((item) => item.href === pathname);
+  const current = NAV.flatMap((g) => g.items).find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
 
   const sidebar = (
     <div className="flex h-full flex-col">
@@ -109,7 +109,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
             <ul className="space-y-0.5">
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const active = pathname === item.href;
+                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
                   <li key={item.href}>
                     <Link
@@ -197,7 +197,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         </header>
 
         <main className="min-h-0 flex-1 overflow-y-auto [&::-webkit-scrollbar-thumb]:bg-dash-border-strong [&::-webkit-scrollbar-track]:bg-transparent">
-          <div className={cn("mx-auto w-full px-4 py-6 sm:px-6", pathname === "/dashboard/cv" ? "max-w-[1700px]" : "max-w-6xl lg:px-10 lg:py-8")}>{children}</div>
+          <div className={cn("mx-auto w-full px-4 py-6 sm:px-6", /^\/dashboard\/(cv|blog\/.+)$/.test(pathname) ? "max-w-[1700px]" : "max-w-6xl lg:px-10 lg:py-8")}>{children}</div>
         </main>
       </div>
     </div>

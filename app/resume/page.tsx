@@ -9,7 +9,7 @@ export const revalidate = 60;
 export const metadata: Metadata = pageMetadata({
   title: "Resume: Full Stack AI Engineer",
   description:
-    "Resume of Miftaul Islam Shuvro, full stack AI engineer in Dhaka: roles at Web Makers Ltd. and Solution Insurance Group, plus CreBrains, Meetyy and Axivo.",
+    "Resume of Miftaul Islam Shuvro, full stack AI engineer in Dhaka: roles at CreBrains, DevJobsNetwork, Web Makers Ltd. and Solution Insurance Group, plus Meetyy and Axivo.",
   path: "/resume",
   type: "profile",
 });

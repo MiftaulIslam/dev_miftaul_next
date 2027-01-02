@@ -134,7 +134,7 @@
   {
     "id": "devjobsnetwork",
     "name": "DevJobsNetwork - AI-Powered Tech Hiring Platform",
-    "year": "2025",
+    "year": "2026",
     "discipline": "Platform",
     "role": "Lead Developer",
     "problem": "Most job boards store a CV as a PDF. Search is guesswork, and candidates never learn why they were passed over.",
@@ -657,7 +657,7 @@
       {
         "heading": "What I built",
         "body": [
-          "Alerts that grow from 3 to 10, 30 and 60 km, by app, SMS and phone call.",
+          "Alerts that grow from 3 to 7, 15 and 50 km, by app, SMS and phone call.",
           "Voice requests in Bangla that fill in the blood group, bags, hospital and time.",
           "Donor circles for patients who need blood every few weeks."
         ]
@@ -1054,7 +1054,7 @@
       },
       {
         "image": "/work/bindu-landing/waves.webp",
-        "caption": "The second wave: 10 km, with SMS."
+        "caption": "The second wave: 7 km, with SMS."
       },
       {
         "image": "/work/bindu-landing/bedside.webp",
@@ -1078,7 +1078,7 @@
       {
         "heading": "What I built",
         "body": [
-          "A map that grows from 3 to 60 km as the reader scrolls.",
+          "A map that grows from 3 to 50 km as the reader scrolls.",
           "Bangla first and English second, each with its own address for search engines.",
           "A blood group checker that shows who can give to whom."
         ]

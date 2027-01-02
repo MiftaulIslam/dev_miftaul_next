@@ -49,7 +49,7 @@ const settings = {
   happyClients: 5,
   currentlyFocusedOn: ["NestJS Microservices", "AWS Architecture", "Golang", "System Design"],
   detailedSummary:
-    "I'm a Full Stack AI Engineer with **3+ years** of experience crafting high-performance web applications and scalable backend systems.\n\nCurrently building ***enterprise SaaS*** at **Web Makers LTD** while taking on select freelance projects. I care deeply about **clean architecture, developer experience**, and shipping things that matter to users.",
+    "I'm a Full Stack AI Engineer with **3+ years** of experience crafting high-performance web applications and scalable backend systems.\n\nCurrently building ***commercial real estate software*** at **CreBrains** while taking on select freelance projects. I care deeply about **clean architecture, developer experience**, and shipping things that matter to users.",
 };
 
 const stackCategories = [
@@ -203,10 +203,47 @@ const projects = [
 
 const experiences = [
   {
+    title: "Senior Software Engineer",
+    company: "CreBrains",
+    location: "Frisco, Texas, United States",
+    duration: "Aug 2026 - Present",
+    type: "Remote",
+    description: [
+      "Built AI underwriting and financial review tools with the team, across the React app and a backend of **60+ Go functions** on AWS Lambda.",
+      "Cut an AI assistant answer from **35s to 5s** by replacing 20 data lookups with 2.",
+      "Built document search for the assistant, which links its answers to the source page. **51 of 53** real questions passed in testing.",
+      "Took the automated tests from **113 to 3,900+** with the team and added them to CI.",
+      "Moved long AI jobs to queues, so they no longer fail at the **29-second** request limit and users can leave the page and come back to the result.",
+      "Built one access-control service with the team for **6 roles and 37 permissions**. A rule change goes live in about a minute, with no redeploy.",
+    ],
+    tech: ["React", "TypeScript", "Go", "Node.js", "GraphQL", "AWS Lambda", "DynamoDB", "Claude API"],
+    current: true,
+    accent: "#1d4ed8",
+    logo: "/logos/crebrains.webp",
+  },
+  {
+    title: "Co-Founder",
+    company: "DevJobsNetwork",
+    location: "",
+    duration: "Feb 2026 - Present",
+    type: "",
+    description: [
+      "Led development of a tech hiring platform and wrote nearly all of its backend: **50 modules and 700+ API endpoints**.",
+      "Load tested it with 100 users at once: **17,561 requests and 0 failures**, with 95% answered within 0.31 seconds.",
+      "Built a free CV score from **8 fixed checks** without AI, so the same CV always gets the same result.",
+      "Set up access control with **41 permissions and 6 roles**, and kept each company's data separate from the others.",
+      "Deployed it on AWS with Docker, with each release built and shipped through GitHub Actions.",
+    ],
+    tech: ["Next.js", "Node.js", "TypeScript", "PostgreSQL", "Redis", "Socket.IO", "Docker", "AWS"],
+    current: true,
+    accent: "#190046",
+    logo: "/logos/devjobsnetwork.webp",
+  },
+  {
     title: "Software Engineer",
     company: "Web Makers Ltd.",
     location: "Mohammadpur, Dhaka, Bangladesh",
-    duration: "June 2025 - Present",
+    duration: "June 2025 - Dec 2026",
     type: "Full-time",
     description: [
       "Designed and deployed SaaS applications with a team of **10+ developers**.",
@@ -215,8 +252,9 @@ const experiences = [
       "Worked as solution architect on the main features, from requirements to production.",
     ],
     tech: ["React", "Next.js", "NestJS", "Golang", "AWS", "Docker", "SQL", "NoSQL"],
-    current: true,
+    current: false,
     accent: "#3b82f6",
+    logo: "/logos/webmakers.webp",
   },
   {
     title: "Full Stack Developer",
@@ -485,7 +523,7 @@ async function run() {
   for (const [index, experience] of experiences.entries()) {
     await sql`
       INSERT INTO experiences (
-        title, company, location, duration, type, description, tech, current, accent, sort_order, updated_at
+        title, company, location, duration, type, description, tech, current, accent, logo, sort_order, updated_at
       )
       VALUES (
         ${experience.title},
@@ -497,6 +535,7 @@ async function run() {
         ${JSON.stringify(experience.tech)}::jsonb,
         ${experience.current},
         ${experience.accent},
+        ${experience.logo ?? ""},
         ${index + 1},
         NOW()
       );

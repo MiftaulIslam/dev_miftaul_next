@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cleanDoc, docFromText } from "@/lib/blog/doc";
 import { getSql } from "@/lib/db";
 import { fallbackProfile } from "@/lib/dashboard/fallback-profile";
 import { normalizeCv, type CvData, type CvRecord, type CvRole } from "@/lib/resume/cv";
@@ -96,6 +97,7 @@ function mapExperience(row: Row): ExperienceRecord {
     tech: parseJsonArray<string>(row.tech),
     current: parseBoolean(row.current),
     accent: parseString(row.accent, "#3b82f6"),
+    logo: parseString(row.logo),
     sortOrder: parseNumber(row.sort_order),
   };
 }
@@ -107,7 +109,14 @@ function mapBlog(row: Row): BlogRecord {
     slug: parseString(row.slug),
     excerpt: parseString(row.excerpt),
     content: parseString(row.content),
+    body: row.body ? cleanDoc(row.body) : docFromText(parseString(row.content)),
+    cover: parseString(row.cover),
+    coverAlt: parseString(row.cover_alt),
+    tags: parseJsonArray<string>(row.tags),
+    seoTitle: parseString(row.seo_title),
+    seoDescription: parseString(row.seo_description),
     published: parseBoolean(row.published),
+    publishedAt: row.published_at ? new Date(row.published_at as string).toISOString() : "",
     updatedAt: toIsoDate(row.updated_at),
   };
 }
@@ -444,7 +453,7 @@ export async function createExperience(input: ExperienceInput) {
 
   const rows = await sql`
     INSERT INTO experiences (
-      title, company, location, duration, type, description, tech, current, accent, sort_order, updated_at
+      title, company, location, duration, type, description, tech, current, accent, logo, sort_order, updated_at
     )
     VALUES (
       ${input.title},
@@ -456,6 +465,7 @@ export async function createExperience(input: ExperienceInput) {
       ${JSON.stringify(input.tech)}::jsonb,
       ${input.current},
       ${input.accent},
+      ${input.logo},
       ${sortOrder},
       NOW()
     )
@@ -478,6 +488,7 @@ export async function updateExperience(id: number, input: ExperienceInput) {
       tech = ${JSON.stringify(input.tech)}::jsonb,
       current = ${input.current},
       accent = ${input.accent},
+      logo = ${input.logo},
       sort_order = ${input.sortOrder ?? 0},
       updated_at = NOW()
     WHERE id = ${id}
@@ -497,15 +508,24 @@ export type BlogInput = Omit<BlogRecord, "id" | "updatedAt">;
 
 export async function listBlogs() {
   const sql = getSql();
-  const rows = await sql`SELECT * FROM blogs ORDER BY updated_at DESC, id DESC`;
+  const rows = await sql`SELECT * FROM blogs ORDER BY COALESCE(published_at, updated_at) DESC, id DESC`;
   return (rows as Row[]).map(mapBlog);
+}
+
+export async function getBlog(id: number) {
+  const sql = getSql();
+  const rows = await sql`SELECT * FROM blogs WHERE id = ${id}`;
+  return rows[0] ? mapBlog(rows[0] as Row) : null;
 }
 
 export async function createBlog(input: BlogInput) {
   const sql = getSql();
   const rows = await sql`
-    INSERT INTO blogs (title, slug, excerpt, content, published, updated_at)
-    VALUES (${input.title}, ${input.slug}, ${input.excerpt}, ${input.content}, ${input.published}, NOW())
+    INSERT INTO blogs (title, slug, excerpt, content, body, cover, cover_alt, tags, seo_title, seo_description, published, published_at, updated_at)
+    VALUES (
+      ${input.title}, ${input.slug}, ${input.excerpt}, ${input.content}, ${JSON.stringify(input.body)}::jsonb, ${input.cover}, ${input.coverAlt},
+      ${JSON.stringify(input.tags)}::jsonb, ${input.seoTitle}, ${input.seoDescription}, ${input.published}, ${input.publishedAt || null}, NOW()
+    )
     RETURNING *
   `;
   return mapBlog(rows[0] as Row);
@@ -520,7 +540,14 @@ export async function updateBlog(id: number, input: BlogInput) {
       slug = ${input.slug},
       excerpt = ${input.excerpt},
       content = ${input.content},
+      body = ${JSON.stringify(input.body)}::jsonb,
+      cover = ${input.cover},
+      cover_alt = ${input.coverAlt},
+      tags = ${JSON.stringify(input.tags)}::jsonb,
+      seo_title = ${input.seoTitle},
+      seo_description = ${input.seoDescription},
       published = ${input.published},
+      published_at = ${input.publishedAt || null},
       updated_at = NOW()
     WHERE id = ${id}
     RETURNING *
@@ -846,13 +873,13 @@ export async function saveCvRoles(roles: CvRole[]): Promise<Map<number, number>>
   const created = new Map<number, number>();
   for (const [index, role] of roles.entries()) {
     if (role.id < 1) {
-      const record = await createExperience({ ...role, location: "", tech: [], current: false, accent: "#3b82f6", sortOrder: index + 1 });
+      const record = await createExperience({ ...role, tech: [], current: false, accent: "#3b82f6", logo: "", sortOrder: index + 1 });
       created.set(role.id, record.id);
       continue;
     }
     await sql`
       UPDATE experiences SET
-        title = ${role.title}, company = ${role.company}, duration = ${role.duration}, type = ${role.type},
+        title = ${role.title}, company = ${role.company}, location = ${role.location}, duration = ${role.duration}, type = ${role.type},
         description = ${JSON.stringify(role.description)}::jsonb, sort_order = ${index + 1}, updated_at = NOW()
       WHERE id = ${role.id}
     `;

@@ -8,7 +8,7 @@ import { loadContent, loadExperiences } from "@/lib/site-data";
 export const revalidate = 60;
 
 const DESCRIPTION =
-  "Work history of Miftaul Islam Shuvro: Web Makers Ltd., Solution Insurance Group and freelance work, with measured results in performance and security.";
+  "Work history of Miftaul Islam Shuvro: CreBrains, DevJobsNetwork, Web Makers Ltd., Solution Insurance Group and freelance work, with measured results in performance and security.";
 
 export const metadata: Metadata = pageMetadata({ title: "Work Experience", description: DESCRIPTION, path: "/experience" });
 

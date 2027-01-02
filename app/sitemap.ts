@@ -8,9 +8,9 @@ import { servicePath } from "@/lib/site-pages";
 export const revalidate = 3600;
 
 /**
- * Canonical, indexable URLs only. No `lastModified`: nothing here tracks a
- * real edit date, and a "now" stamp on every fetch teaches crawlers to ignore
- * the field.
+ * Canonical, indexable URLs only. `lastModified` is on posts alone: nothing
+ * else tracks a real edit date, and a "now" stamp on every fetch teaches
+ * crawlers to ignore the field.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, pages, posts, content] = await Promise.all([getPortfolioProjects(), loadPages(), loadPosts(), loadContent()]);
@@ -25,7 +25,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: projectUrl(project),
       images: project.plate.src ? [absoluteUrl(project.plate.src)] : undefined,
     })),
-    ...posts.map((post) => ({ url: `${SITE_URL}/blog/${post.slug}` })),
+    ...posts.map((post) => ({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: post.updatedAt,
+      images: post.cover ? [absoluteUrl(post.cover)] : undefined,
+    })),
     { url: `${SITE_URL}/resume` },
   ];
 }
